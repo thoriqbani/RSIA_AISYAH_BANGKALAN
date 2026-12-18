@@ -279,6 +279,22 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     private DlgPermintaanLaboratorium permintaanlab;
     private DlgPermintaanRadiologi permintaanradiologi;
     private RMDataResumePasien resume;
+    // IMUNISASI
+    private DlgCariImunisasi cariImunisasi;
+    private javax.swing.table.DefaultTableModel tabModeImunisasi;
+    private widget.InternalFrame internalFrame16;
+    private widget.TextBox TKdImunisasi, TNmImunisasi, TBBImunisasi, TTbImunisasi, TPbImunisasi, TJadwalBerikutnya;
+    private javax.swing.JComboBox<String> cmbIxImunisasi;
+    private widget.TextBox TKdDokterImunisasi, TNmDokterImunisasi, TNipDokterImunisasi;
+    private widget.TextBox TKdPerawatImunisasi, TNmPerawatImunisasi;
+    private widget.Table tbImunisasi;
+    private widget.TextBox TDosisImunisasi, TLotImunisasi, TProdusenImunisasi;
+    private widget.ComboBox cmbSatuanImunisasi, cmbRuteImunisasi, cmbLokasiImunisasi;
+    private widget.Tanggal DTPExpImunisasi;
+    private javax.swing.JPanel panelAwalKepBayi;
+    private javax.swing.table.DefaultTableModel tabModeAwalKepBayi;
+    private widget.Table tbAwalKepBayi;
+    private javax.swing.JLabel lblInfoAwalKepBayi;
 
     /** Creates new form DlgPerawatan
      * @param parent
@@ -3378,6 +3394,23 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
 
         TabRawat.addTab("Catatan Dokter", internalFrame8);
 
+        // ===== TAB IMUNISASI =====
+        initTabImunisasi();
+        TabRawat.addTab("Imunisasi", internalFrame16);
+        TabRawat.addChangeListener(e -> {
+            if (TabRawat.getSelectedComponent() == internalFrame16) {
+                BtnSimpan.setEnabled(akses.gettindakan_ralan());
+                BtnHapus.setEnabled(akses.gettindakan_ralan());
+                BtnEdit.setEnabled(akses.gettindakan_ralan());
+                BtnPrint.setEnabled(akses.gettindakan_ralan());
+                BtnTambahTindakan.setVisible(false);
+                TCari.setPreferredSize(new Dimension(240,23));
+                TCariPasien.setText(TNoRM.getText());
+                tampilImunisasi();
+            }
+        });
+        // ===== END TAB IMUNISASI =====
+
         internalFrame1.add(TabRawat, java.awt.BorderLayout.CENTER);
 
         FormInput.setName("FormInput"); 
@@ -5174,6 +5207,10 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
     }
     
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
+        if (TabRawat.getSelectedComponent() == internalFrame16) {
+            simpanImunisasi();
+            return;
+        }
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"No.Rawat");
         }else{
@@ -5262,6 +5299,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TCavumDouglas.setText("");
         Catatan.setText("");
         cmbKesadaran.setSelectedIndex(0);
+        if (TabRawat.getSelectedComponent() == internalFrame16) {
+            bersihFormImunisasi();
+        }
         TNoRw.requestFocus();
 }//GEN-LAST:event_BtnBatalActionPerformed
 
@@ -5797,6 +5837,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                     }
                     LCount.setText(""+TabModeCatatan.getRowCount());
                 }   break;
+            case 8:
+                hapusImunisasi();
+                break;
             default:
                 break;
         }
@@ -5813,6 +5856,11 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnHapusKeyPressed
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
+        if (TabRawat.getSelectedComponent() == internalFrame16) {
+            CetakRiwayatImunisasi.cetak(this, Sequel, Valid, TNoRM.getText(), TPasien.getText(),
+                    Valid.SetTgl(DTPCari1.getSelectedItem() + ""), Valid.SetTgl(DTPCari2.getSelectedItem() + ""));
+            return;
+        }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(! TCari.getText().trim().equals("")){
             BtnCariActionPerformed(evt);
@@ -8080,6 +8128,9 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                 case 5:
                     tbPemeriksaanGinekologi.requestFocus();
                     break;
+                case 8:
+                    tbImunisasi.requestFocus();
+                    break;
                 default:
                     break;
             }
@@ -8182,6 +8233,16 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
                 if(akses.getcatatan_perawatan()==true){
                     runBackground(() ->tampilCatatan());
                 } 
+                break;
+            case 8:
+                BtnSimpan.setEnabled(akses.gettindakan_ralan());
+                BtnHapus.setEnabled(akses.gettindakan_ralan());
+                BtnEdit.setEnabled(akses.gettindakan_ralan());
+                BtnPrint.setEnabled(akses.gettindakan_ralan());
+                BtnTambahTindakan.setVisible(false);
+                TCari.setPreferredSize(new Dimension(240,23));
+                TCariPasien.setText(TNoRM.getText());
+                tampilImunisasi();
                 break;
             default:
                 break;
@@ -8290,6 +8351,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 }//GEN-LAST:event_ChkInputActionPerformed
 
 private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
+        if (TabRawat.getSelectedComponent() == internalFrame16) {
+            editImunisasi();
+            return;
+        }
         if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"No.Rawat");
         }else{
@@ -15171,6 +15236,9 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     runBackground(() ->tampilCatatan());
                 }  
                 break;
+            case 8:
+                tampilImunisasi();
+                break;
             default:
                 break;
         }
@@ -16794,6 +16862,19 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         PopupSOAP.add(MnSOAPDokter);
         PopupSOAP.add(MnSOAPPetugas);
         PopupSOAP.add(MnCopySOAP);
+
+        javax.swing.JMenuItem ppPenolakanVaksin = new javax.swing.JMenuItem("Penolakan Imunisasi / Vaksinasi");
+        ppPenolakanVaksin.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppPenolakanVaksin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        ppPenolakanVaksin.addActionListener(evt -> bukaPenolakanVaksin());
+        PopupSOAP.add(ppPenolakanVaksin);
+
+        javax.swing.JMenuItem ppObservasiVaksin = new javax.swing.JMenuItem("Observasi Pasca-Vaksin / KIPI");
+        ppObservasiVaksin.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppObservasiVaksin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        ppObservasiVaksin.addActionListener(evt -> bukaObservasiVaksin());
+        PopupSOAP.add(ppObservasiVaksin);
+
         PopupPemeriksaan.add(MnPasteSOAP);
         
         FormMenu.add(BtnRiwayat);
@@ -17199,10 +17280,1141 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     }
                 }
                 break;
+            case 8:
+                simpanImunisasi();
+                break;
             default:
                 break;
         } 
     }
+
+    // MODUL IMUNISASI - RS Esto Ebhu
+    // =====================================================================
+    private void initTabImunisasi() {
+        internalFrame16 = new widget.InternalFrame();
+        internalFrame16.setLayout(new java.awt.BorderLayout(1, 1));
+
+        // --- Panel Header (form input) ---
+        final widget.PanelBiasa panelHeader = new widget.PanelBiasa();
+        panelHeader.setLayout(null);
+        panelHeader.setPreferredSize(new java.awt.Dimension(800, 195));
+
+        int lx = 5, ly = 8, lw = 100, fh = 23;
+        int r2 = ly + 30, r3 = ly + 60, r4 = ly + 90, r5 = ly + 120, r6 = ly + 150;
+
+        // Baris 1: vaksin + tombol khusus tab (Simpan/Baru/Hapus/Ganti memakai tombol utama jendela)
+        javax.swing.JLabel lbl1 = new javax.swing.JLabel("Imunisasi :");
+        lbl1.setBounds(lx, ly, lw, fh);
+        panelHeader.add(lbl1);
+        TKdImunisasi = new widget.TextBox();
+        TKdImunisasi.setBounds(lx + lw, ly, 60, fh);
+        TKdImunisasi.setName("TKdImunisasi");
+        TKdImunisasi.setEditable(false);
+        panelHeader.add(TKdImunisasi);
+        TNmImunisasi = new widget.TextBox();
+        TNmImunisasi.setBounds(lx + lw + 65, ly, 190, fh);
+        TNmImunisasi.setName("TNmImunisasi");
+        TNmImunisasi.setEditable(false);
+        panelHeader.add(TNmImunisasi);
+        widget.Button BtnCariImunisasi = new widget.Button();
+        BtnCariImunisasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png")));
+        BtnCariImunisasi.setBounds(lx + lw + 260, ly, 28, fh);
+        BtnCariImunisasi.setName("BtnCariImunisasi");
+        BtnCariImunisasi.addActionListener(e -> {
+            cariImunisasi = new DlgCariImunisasi(null, false);
+            cariImunisasi.emptTeks();
+            cariImunisasi.isCek();
+            cariImunisasi.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override public void windowClosed(java.awt.event.WindowEvent e) {
+                    if (cariImunisasi.getTable().getSelectedRow() != -1) {
+                        TKdImunisasi.setText(cariImunisasi.getTable().getValueAt(cariImunisasi.getTable().getSelectedRow(), 0).toString());
+                        TNmImunisasi.setText(cariImunisasi.getTable().getValueAt(cariImunisasi.getTable().getSelectedRow(), 1).toString());
+                        cmbIxImunisasi.setSelectedItem(ParserJadwalImunisasiSOAP.hitungDosisBerikutnya(TNoRM.getText().trim(), TKdImunisasi.getText(), koneksi));
+                        isiDefaultImunisasi(TKdImunisasi.getText());
+                    }
+                }
+            });
+            cariImunisasi.setSize(internalFrame1.getWidth() - 20, 350);
+            cariImunisasi.setLocationRelativeTo(internalFrame1);
+            cariImunisasi.setVisible(true);
+        });
+        panelHeader.add(BtnCariImunisasi);
+
+        widget.Button BtnQuickJadwal = new widget.Button();
+        BtnQuickJadwal.setText("JADWAL SELANJUTNYA");
+        BtnQuickJadwal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Agenda-1-16x16.png")));
+        BtnQuickJadwal.setBounds(lx + lw + 300, ly, 175, fh);
+        BtnQuickJadwal.setToolTipText("Deteksi rencana/jadwal imunisasi berikutnya dari kolom Plan (P) SOAP DPJP");
+        BtnQuickJadwal.addActionListener(e -> tarikSOAPImunisasi());
+        panelHeader.add(BtnQuickJadwal);
+
+        widget.Button BtnRekapJadwalAnak = new widget.Button();
+        BtnRekapJadwalAnak.setText("REKAP JADWAL POLI ANAK");
+        BtnRekapJadwalAnak.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png")));
+        BtnRekapJadwalAnak.setBounds(lx + lw + 480, ly, 200, fh);
+        BtnRekapJadwalAnak.setToolTipText("Buka Dashboard Rekap & Pengingat Jadwal Imunisasi Pasien Poli Anak (1-6 Bulan ke Depan)");
+        BtnRekapJadwalAnak.addActionListener(e -> bukaRekapJadwalAnak());
+        panelHeader.add(BtnRekapJadwalAnak);
+
+        widget.Button btnTolakVaksin = new widget.Button();
+        btnTolakVaksin.setText("Tolak Vaksin");
+        btnTolakVaksin.setMnemonic('T');
+        btnTolakVaksin.setToolTipText("Alt+T");
+        btnTolakVaksin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png")));
+        btnTolakVaksin.setBounds(lx + lw + 685, ly, 120, fh);
+        btnTolakVaksin.addActionListener(e -> bukaPenolakanVaksin());
+        panelHeader.add(btnTolakVaksin);
+
+        widget.Button btnObsVaksin = new widget.Button();
+        btnObsVaksin.setText("Observasi / KIPI");
+        btnObsVaksin.setMnemonic('O');
+        btnObsVaksin.setToolTipText("Alt+O");
+        btnObsVaksin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png")));
+        btnObsVaksin.setBounds(lx + lw + 810, ly, 135, fh);
+        btnObsVaksin.addActionListener(e -> bukaObservasiVaksin());
+        panelHeader.add(btnObsVaksin);
+
+        // Baris 2: Imunisasi ke- (Ix) + rencana SOAP (melebar mengikuti jendela)
+        javax.swing.JLabel lblIx = new javax.swing.JLabel("Imunisasi ke :");
+        lblIx.setBounds(lx, r2, lw, fh);
+        panelHeader.add(lblIx);
+        cmbIxImunisasi = new javax.swing.JComboBox<>(new String[]{"1","2","3","4","5","Booster"});
+        cmbIxImunisasi.setBounds(lx + lw, r2, 80, fh);
+        cmbIxImunisasi.setName("cmbIxImunisasi");
+        panelHeader.add(cmbIxImunisasi);
+
+        javax.swing.JLabel lblJadwal = new javax.swing.JLabel("Rencana SOAP DPJP :");
+        lblJadwal.setBounds(200, r2, 135, fh);
+        panelHeader.add(lblJadwal);
+        TJadwalBerikutnya = new widget.TextBox();
+        TJadwalBerikutnya.setBounds(340, r2, 440, fh);
+        TJadwalBerikutnya.setName("TJadwalBerikutnya");
+        TJadwalBerikutnya.setEditable(false);
+        TJadwalBerikutnya.setFont(new java.awt.Font("Tahoma", java.awt.Font.BOLD, 11));
+        TJadwalBerikutnya.setForeground(new java.awt.Color(0, 102, 51));
+        TJadwalBerikutnya.setBackground(new java.awt.Color(255, 255, 220));
+        TJadwalBerikutnya.setToolTipText("Rencana / Jadwal Imunisasi berikutnya yang diekstrak otomatis dari Plan (P) SOAP DPJP");
+        panelHeader.add(TJadwalBerikutnya);
+        panelHeader.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override public void componentResized(java.awt.event.ComponentEvent e) {
+                TJadwalBerikutnya.setSize(Math.max(440, panelHeader.getWidth() - 345), 23);
+            }
+        });
+
+        // Baris 3: BB, Tb, PB
+        javax.swing.JLabel lbl2 = new javax.swing.JLabel("Berat Badan :");
+        lbl2.setBounds(lx, r3, lw, fh);
+        panelHeader.add(lbl2);
+        TBBImunisasi = new widget.TextBox();
+        TBBImunisasi.setBounds(lx + lw, r3, 50, fh);
+        TBBImunisasi.setName("TBBImunisasi");
+        panelHeader.add(TBBImunisasi);
+        javax.swing.JLabel lbl_kg2354 = new javax.swing.JLabel("kg"); lbl_kg2354.setBounds(158, r3, 25, fh); panelHeader.add(lbl_kg2354);
+
+        javax.swing.JLabel lbl3 = new javax.swing.JLabel("Tb :");
+        lbl3.setBounds(195, r3, 30, fh);
+        panelHeader.add(lbl3);
+        TTbImunisasi = new widget.TextBox();
+        TTbImunisasi.setBounds(228, r3, 50, fh);
+        TTbImunisasi.setName("TTbImunisasi");
+        panelHeader.add(TTbImunisasi);
+        javax.swing.JLabel lbl_cm2967 = new javax.swing.JLabel("cm"); lbl_cm2967.setBounds(281, r3, 25, fh); panelHeader.add(lbl_cm2967);
+
+        javax.swing.JLabel lbl4 = new javax.swing.JLabel("Panjang Badan :");
+        lbl4.setBounds(315, r3, 105, fh);
+        panelHeader.add(lbl4);
+        TPbImunisasi = new widget.TextBox();
+        TPbImunisasi.setBounds(423, r3, 50, fh);
+        TPbImunisasi.setName("TPbImunisasi");
+        panelHeader.add(TPbImunisasi);
+        javax.swing.JLabel lbl_cm5578 = new javax.swing.JLabel("cm"); lbl_cm5578.setBounds(476, r3, 25, fh); panelHeader.add(lbl_cm5578);
+
+        // Baris 4: takaran, rute, lokasi suntik (bawaan dari master_imunisasi, boleh diubah)
+        javax.swing.JLabel lblDosis = new javax.swing.JLabel("Dosis :");
+        lblDosis.setBounds(lx, r4, lw, fh);
+        panelHeader.add(lblDosis);
+        TDosisImunisasi = new widget.TextBox();
+        TDosisImunisasi.setBounds(lx + lw, r4, 60, fh);
+        TDosisImunisasi.setName("TDosisImunisasi");
+        TDosisImunisasi.setDocument(new fungsi.batasInput((byte) 6).getKata(TDosisImunisasi));
+        TDosisImunisasi.setToolTipText("Takaran per pemberian, contoh 0,5 atau 2");
+        panelHeader.add(TDosisImunisasi);
+        cmbSatuanImunisasi = new widget.ComboBox();
+        cmbSatuanImunisasi.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"mL", "tetes"}));
+        cmbSatuanImunisasi.setBounds(lx + lw + 65, r4, 70, fh);
+        cmbSatuanImunisasi.setName("cmbSatuanImunisasi");
+        panelHeader.add(cmbSatuanImunisasi);
+        javax.swing.JLabel lblRute = new javax.swing.JLabel("Rute :");
+        lblRute.setBounds(255, r4, 40, fh);
+        panelHeader.add(lblRute);
+        cmbRuteImunisasi = new widget.ComboBox();
+        cmbRuteImunisasi.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"", "IM - Intramuskular", "SC - Subkutan", "ID - Intrakutan", "PO - Oral"}));
+        cmbRuteImunisasi.setBounds(298, r4, 140, fh);
+        cmbRuteImunisasi.setName("cmbRuteImunisasi");
+        panelHeader.add(cmbRuteImunisasi);
+        javax.swing.JLabel lblLokasi = new javax.swing.JLabel("Lokasi :");
+        lblLokasi.setBounds(455, r4, 50, fh);
+        panelHeader.add(lblLokasi);
+        cmbLokasiImunisasi = new widget.ComboBox();
+        cmbLokasiImunisasi.setModel(new javax.swing.DefaultComboBoxModel(new String[]{"", "LA - Lengan kiri", "RA - Lengan kanan", "LT - Paha kiri", "RT - Paha kanan"}));
+        cmbLokasiImunisasi.setBounds(508, r4, 150, fh);
+        cmbLokasiImunisasi.setName("cmbLokasiImunisasi");
+        panelHeader.add(cmbLokasiImunisasi);
+
+        // Baris 5: lot, kedaluwarsa, produsen (diisi petugas tiap pemberian)
+        javax.swing.JLabel lblLot = new javax.swing.JLabel("No. Lot :");
+        lblLot.setBounds(lx, r5, lw, fh);
+        panelHeader.add(lblLot);
+        TLotImunisasi = new widget.TextBox();
+        TLotImunisasi.setBounds(lx + lw, r5, 140, fh);
+        TLotImunisasi.setName("TLotImunisasi");
+        TLotImunisasi.setDocument(new fungsi.batasInput((byte) 40).getKata(TLotImunisasi));
+        panelHeader.add(TLotImunisasi);
+        javax.swing.JLabel lblExp = new javax.swing.JLabel("Kedaluwarsa :");
+        lblExp.setBounds(255, r5, 90, fh);
+        panelHeader.add(lblExp);
+        DTPExpImunisasi = new widget.Tanggal();
+        DTPExpImunisasi.setDisplayFormat("dd-MM-yyyy");
+        DTPExpImunisasi.setDate(new java.util.Date());
+        DTPExpImunisasi.setBounds(348, r5, 100, fh);
+        DTPExpImunisasi.setName("DTPExpImunisasi");
+        panelHeader.add(DTPExpImunisasi);
+        javax.swing.JLabel lblProd = new javax.swing.JLabel("Produsen :");
+        lblProd.setBounds(455, r5, 65, fh);
+        panelHeader.add(lblProd);
+        TProdusenImunisasi = new widget.TextBox();
+        TProdusenImunisasi.setBounds(523, r5, 200, fh);
+        TProdusenImunisasi.setName("TProdusenImunisasi");
+        TProdusenImunisasi.setDocument(new fungsi.batasInput((byte) 60).getKata(TProdusenImunisasi));
+        panelHeader.add(TProdusenImunisasi);
+
+        // Baris 6: Dokter DPJP
+        javax.swing.JLabel lbl5 = new javax.swing.JLabel("Dokter DPJP :");
+        lbl5.setBounds(lx, r6, 95, fh);
+        panelHeader.add(lbl5);
+        TKdDokterImunisasi = new widget.TextBox();
+        TKdDokterImunisasi.setBounds(105, r6, 55, fh);
+        TKdDokterImunisasi.setName("TKdDokterImunisasi");
+        TKdDokterImunisasi.setEditable(false);
+        panelHeader.add(TKdDokterImunisasi);
+        TNmDokterImunisasi = new widget.TextBox();
+        TNmDokterImunisasi.setBounds(163, r6, 160, fh);
+        TNmDokterImunisasi.setName("TNmDokterImunisasi");
+        TNmDokterImunisasi.setEditable(false);
+        panelHeader.add(TNmDokterImunisasi);
+        TNipDokterImunisasi = new widget.TextBox();
+        TNipDokterImunisasi.setBounds(326, r6, 90, fh);
+        TNipDokterImunisasi.setName("TNipDokterImunisasi");
+        TNipDokterImunisasi.setEditable(false);
+        panelHeader.add(TNipDokterImunisasi);
+        widget.Button BtnCariDokterImunisasi = new widget.Button();
+        BtnCariDokterImunisasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png")));
+        BtnCariDokterImunisasi.setBounds(419, r6, 28, fh);
+        BtnCariDokterImunisasi.addActionListener(e -> {
+            DlgCariDokter dlgDok = new DlgCariDokter(null, false);
+            dlgDok.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override public void windowClosed(java.awt.event.WindowEvent e) {
+                    if (dlgDok.getTable().getSelectedRow() != -1) {
+                        TKdDokterImunisasi.setText(dlgDok.getTable().getValueAt(dlgDok.getTable().getSelectedRow(), 0).toString());
+                        TNmDokterImunisasi.setText(dlgDok.getTable().getValueAt(dlgDok.getTable().getSelectedRow(), 1).toString());
+                        TNipDokterImunisasi.setText(Sequel.cariIsi("SELECT pegawai.no_ktp FROM dokter INNER JOIN pegawai ON pegawai.nik=dokter.kd_dokter WHERE dokter.kd_dokter=?", TKdDokterImunisasi.getText()));
+                    }
+                }
+            });
+            dlgDok.emptTeks(); dlgDok.isCek();
+            dlgDok.setSize(internalFrame1.getWidth()-20, internalFrame1.getHeight()-20);
+            dlgDok.setLocationRelativeTo(internalFrame1);
+            dlgDok.setVisible(true);
+        });
+        panelHeader.add(BtnCariDokterImunisasi);
+
+        // Perawat/Bidan
+        javax.swing.JLabel lbl6 = new javax.swing.JLabel("Perawat/Bidan :");
+        lbl6.setBounds(455, r6, 100, fh);
+        panelHeader.add(lbl6);
+        TKdPerawatImunisasi = new widget.TextBox();
+        TKdPerawatImunisasi.setBounds(558, r6, 55, fh);
+        TKdPerawatImunisasi.setName("TKdPerawatImunisasi");
+        TKdPerawatImunisasi.setEditable(false);
+        panelHeader.add(TKdPerawatImunisasi);
+        TNmPerawatImunisasi = new widget.TextBox();
+        TNmPerawatImunisasi.setBounds(616, r6, 140, fh);
+        TNmPerawatImunisasi.setName("TNmPerawatImunisasi");
+        TNmPerawatImunisasi.setEditable(false);
+        panelHeader.add(TNmPerawatImunisasi);
+        widget.Button BtnCariPerawatImunisasi = new widget.Button();
+        BtnCariPerawatImunisasi.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png")));
+        BtnCariPerawatImunisasi.setBounds(759, r6, 28, fh);
+        BtnCariPerawatImunisasi.addActionListener(e -> {
+            kepegawaian.DlgCariPetugas dlgPtg = new kepegawaian.DlgCariPetugas(null, false);
+            dlgPtg.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override public void windowClosed(java.awt.event.WindowEvent e) {
+                    if (dlgPtg.getTable().getSelectedRow() != -1) {
+                        TKdPerawatImunisasi.setText(dlgPtg.getTable().getValueAt(dlgPtg.getTable().getSelectedRow(), 0).toString());
+                        TNmPerawatImunisasi.setText(dlgPtg.getTable().getValueAt(dlgPtg.getTable().getSelectedRow(), 1).toString());
+                    }
+                }
+            });
+            dlgPtg.emptTeks(); dlgPtg.isCek();
+            dlgPtg.setSize(internalFrame1.getWidth()-20, internalFrame1.getHeight()-20);
+            dlgPtg.setLocationRelativeTo(internalFrame1);
+            dlgPtg.setVisible(true);
+        });
+        panelHeader.add(BtnCariPerawatImunisasi);
+
+        // --- Tabel riwayat ---
+        // Kolom model 0-16 tetap; 17-23 (takaran, lot, dst.) ditambahkan di belakang agar indeks lama tidak bergeser.
+        tabModeImunisasi = new javax.swing.table.DefaultTableModel(null, new String[]{
+            "No.Rawat", "No.RM", "Nama Pasien", "Tanggal", "Jam",
+            "Kode Imunisasi", "Nama Imunisasi", "Imunisasi ke",
+            "Berat Badan", "Tb", "Panjang Badan",
+            "Kd Dokter", "NIP Dokter", "Nama Dokter",
+            "Kd Perawat", "Nama Perawat", "Status Kirim",
+            "Dosis", "Satuan", "Rute", "Lokasi", "No.Lot", "Kedaluwarsa", "Produsen"
+        }) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+        tbImunisasi = new widget.Table();
+        tbImunisasi.setModel(tabModeImunisasi);
+        tbImunisasi.setName("tbImunisasi");
+        tbImunisasi.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        String[] namaKolom = {"No.Rawat", "No.RM", "Nama Pasien", "Tanggal", "Jam", "Kode Imunisasi", "Nama Imunisasi", "Imunisasi ke",
+            "Berat Badan", "Tb", "Panjang Badan", "Kd Dokter", "NIP Dokter", "Nama Dokter", "Kd Perawat", "Nama Perawat", "Status Kirim",
+            "Dosis", "Satuan", "Rute", "Lokasi", "No.Lot", "Kedaluwarsa", "Produsen"};
+        int[] lebarKolom = {130, 80, 150, 80, 55, 60, 150, 90, 80, 45, 100, 70, 100, 150, 70, 150, 80, 50, 55, 45, 50, 100, 90, 120};
+        for (int i = 0; i < namaKolom.length; i++) {
+            tbImunisasi.getColumn(namaKolom[i]).setPreferredWidth(lebarKolom[i]);
+        }
+        // Kolom kode internal disembunyikan dari tampilan (tetap di model untuk getData/hapus/edit);
+        // No.RM & Nama Pasien tetap tampil agar jelas saat mode "Semua".
+        String[] sembunyi = {"Kode Imunisasi", "Kd Dokter", "NIP Dokter", "Kd Perawat"};
+        for (String nm : sembunyi) {
+            tbImunisasi.removeColumn(tbImunisasi.getColumn(nm));
+        }
+        // Tampilan: kolom takaran/lot dipindah ke samping "Imunisasi ke"
+        int targetCol = tbImunisasi.getColumnModel().getColumnIndex("Imunisasi ke") + 1;
+        for (String nm : new String[]{"Dosis", "Satuan", "Rute", "Lokasi", "No.Lot", "Kedaluwarsa", "Produsen"}) {
+            tbImunisasi.moveColumn(tbImunisasi.getColumnModel().getColumnIndex(nm), targetCol++);
+        }
+        tbImunisasi.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                getDataImunisasi();
+            }
+        });
+
+        javax.swing.JScrollPane scrollImunisasi = new javax.swing.JScrollPane(tbImunisasi);
+        scrollImunisasi.setHorizontalScrollBarPolicy(javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollImunisasi.setVerticalScrollBarPolicy(javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+
+        // --- Penanda pasif Awal Keperawatan Bayi (muncul hanya jika ada data yang perlu diisi/dilengkapi) ---
+        panelAwalKepBayi = new javax.swing.JPanel(new java.awt.BorderLayout(2, 2));
+        panelAwalKepBayi.setBackground(new java.awt.Color(255, 250, 225));
+        panelAwalKepBayi.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+            javax.swing.BorderFactory.createMatteBorder(1, 0, 1, 0, new java.awt.Color(225, 185, 90)),
+            javax.swing.BorderFactory.createEmptyBorder(3, 6, 4, 6)
+        ));
+        panelAwalKepBayi.setPreferredSize(new java.awt.Dimension(800, 96));
+        panelAwalKepBayi.setVisible(false);
+
+        lblInfoAwalKepBayi = new javax.swing.JLabel("Awal Keperawatan Bayi — data perlu diisi/dilengkapi di Imunisasi (klik baris untuk muat ke form):");
+        lblInfoAwalKepBayi.setFont(new java.awt.Font("Tahoma", java.awt.Font.BOLD, 11));
+        lblInfoAwalKepBayi.setForeground(new java.awt.Color(145, 80, 0));
+        panelAwalKepBayi.add(lblInfoAwalKepBayi, java.awt.BorderLayout.PAGE_START);
+
+        tabModeAwalKepBayi = new javax.swing.table.DefaultTableModel(null, new String[]{
+            "Jenis", "No.Rawat", "Tanggal", "Kode", "Imunisasi", "Ke", "BB (kg)", "TB (cm)", "Keterangan"
+        }) {
+            @Override public boolean isCellEditable(int r, int c) { return false; }
+        };
+        tbAwalKepBayi = new widget.Table();
+        tbAwalKepBayi.setModel(tabModeAwalKepBayi);
+        tbAwalKepBayi.setName("tbAwalKepBayi");
+        tbAwalKepBayi.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+        tbAwalKepBayi.setDefaultRenderer(Object.class, new javax.swing.table.DefaultTableCellRenderer() {
+            @Override
+            public java.awt.Component getTableCellRendererComponent(javax.swing.JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                java.awt.Component comp = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                if (!isSelected) {
+                    comp.setBackground(row % 2 == 1 ? new java.awt.Color(255, 245, 205) : new java.awt.Color(255, 252, 235));
+                    comp.setForeground(new java.awt.Color(95, 55, 0));
+                }
+                return comp;
+            }
+        });
+        String[] kolAwal = {"Jenis", "No.Rawat", "Tanggal", "Kode", "Imunisasi", "Ke", "BB (kg)", "TB (cm)", "Keterangan"};
+        int[] lebarAwal = {70, 125, 115, 50, 175, 55, 55, 55, 360};
+        for (int i = 0; i < kolAwal.length; i++) {
+            tbAwalKepBayi.getColumn(kolAwal[i]).setPreferredWidth(lebarAwal[i]);
+        }
+        tbAwalKepBayi.removeColumn(tbAwalKepBayi.getColumn("Jenis"));
+        tbAwalKepBayi.removeColumn(tbAwalKepBayi.getColumn("Kode"));
+        tbAwalKepBayi.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override public void mouseClicked(java.awt.event.MouseEvent e) {
+                pilihDataAwalKepBayi();
+            }
+        });
+        javax.swing.JScrollPane scrollAwalKepBayi = new javax.swing.JScrollPane(tbAwalKepBayi);
+        scrollAwalKepBayi.setHorizontalScrollBarPolicy(javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
+        scrollAwalKepBayi.setVerticalScrollBarPolicy(javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+        panelAwalKepBayi.add(scrollAwalKepBayi, java.awt.BorderLayout.CENTER);
+
+        javax.swing.JPanel panelCenterImunisasi = new javax.swing.JPanel(new java.awt.BorderLayout(0, 2));
+        panelCenterImunisasi.add(panelAwalKepBayi, java.awt.BorderLayout.PAGE_START);
+        panelCenterImunisasi.add(scrollImunisasi, java.awt.BorderLayout.CENTER);
+
+        internalFrame16.add(panelHeader, java.awt.BorderLayout.PAGE_START);
+        internalFrame16.add(panelCenterImunisasi, java.awt.BorderLayout.CENTER);
+    }
+
+    private void tampilImunisasi() {
+        Valid.tabelKosong(tabModeImunisasi);
+        String rmFilter = TCariPasien.getText().trim();
+        String key = TCari.getText().trim();
+        java.sql.PreparedStatement ps2 = null;
+        java.sql.ResultSet rs2 = null;
+        try {
+            String where = rmFilter.isEmpty()
+                    ? "WHERE ri.tgl_imunisasi BETWEEN ? AND ? "
+                    : "WHERE ri.no_rkm_medis LIKE ? ";
+            if (!key.isEmpty()) {
+                where += "AND (ri.no_rawat LIKE ? OR ri.no_rkm_medis LIKE ? OR p.nm_pasien LIKE ? "
+                        + "OR IFNULL(mi.nama_imunisasi,'') LIKE ? OR IFNULL(ri.nm_dokter,'') LIKE ? "
+                        + "OR IFNULL(ri.nm_perawat,'') LIKE ? OR IFNULL(ri.no_lot,'') LIKE ? "
+                        + "OR IFNULL(ri.produsen,'') LIKE ?) ";
+            }
+            where += "AND IFNULL(ri.sumber,'TINDAKAN')='TINDAKAN' ";
+            ps2 = koneksi.prepareStatement(
+                "SELECT ri.no_rawat, ri.no_rkm_medis, p.nm_pasien, " +
+                "ri.tgl_imunisasi, ri.jam_imunisasi, ri.kode_imunisasi, " +
+                "mi.nama_imunisasi, ri.no_imunisasi, ri.berat_badan, ri.tb, ri.panjang_badan, " +
+                "ri.kd_dokter, ri.nip_dokter, ri.nm_dokter, ri.kd_perawat, ri.nm_perawat, ri.status_kirim, " +
+                "ri.dosis_volume, ri.dosis_satuan, ri.rute, ri.lokasi_suntik, ri.no_lot, ri.tgl_expired, ri.produsen " +
+                "FROM riwayat_imunisasi ri " +
+                "INNER JOIN pasien p ON p.no_rkm_medis=ri.no_rkm_medis " +
+                "LEFT JOIN master_imunisasi mi ON mi.kode_imunisasi=ri.kode_imunisasi " +
+                where +
+                "ORDER BY ri.tgl_imunisasi DESC, ri.jam_imunisasi DESC"
+            );
+            int idx = 1;
+            if (rmFilter.isEmpty()) {
+                ps2.setString(idx++, Valid.SetTgl(DTPCari1.getSelectedItem() + ""));
+                ps2.setString(idx++, Valid.SetTgl(DTPCari2.getSelectedItem() + ""));
+            } else {
+                ps2.setString(idx++, "%" + rmFilter + "%");
+            }
+            if (!key.isEmpty()) {
+                String pat = "%" + key + "%";
+                for (int k = 0; k < 8; k++) {
+                    ps2.setString(idx++, pat);
+                }
+            }
+            rs2 = ps2.executeQuery();
+            while (rs2.next()) {
+                java.math.BigDecimal vol = rs2.getBigDecimal("dosis_volume");
+                tabModeImunisasi.addRow(new Object[]{
+                    java.util.Objects.toString(rs2.getString("no_rawat"), ""),
+                    java.util.Objects.toString(rs2.getString("no_rkm_medis"), ""),
+                    java.util.Objects.toString(rs2.getString("nm_pasien"), ""),
+                    java.util.Objects.toString(rs2.getString("tgl_imunisasi"), ""),
+                    java.util.Objects.toString(rs2.getString("jam_imunisasi"), ""),
+                    java.util.Objects.toString(rs2.getString("kode_imunisasi"), ""),
+                    java.util.Objects.toString(rs2.getString("nama_imunisasi"), ""),
+                    java.util.Objects.toString(rs2.getString("no_imunisasi"), ""),
+                    java.util.Objects.toString(rs2.getString("berat_badan"), ""),
+                    java.util.Objects.toString(rs2.getString("tb"), ""),
+                    java.util.Objects.toString(rs2.getString("panjang_badan"), ""),
+                    java.util.Objects.toString(rs2.getString("kd_dokter"), ""),
+                    java.util.Objects.toString(rs2.getString("nip_dokter"), ""),
+                    java.util.Objects.toString(rs2.getString("nm_dokter"), ""),
+                    java.util.Objects.toString(rs2.getString("kd_perawat"), ""),
+                    java.util.Objects.toString(rs2.getString("nm_perawat"), ""),
+                    java.util.Objects.toString(rs2.getString("status_kirim"), ""),
+                    vol == null ? "" : vol.stripTrailingZeros().toPlainString(),
+                    java.util.Objects.toString(rs2.getString("dosis_satuan"), ""),
+                    java.util.Objects.toString(rs2.getString("rute"), ""),
+                    java.util.Objects.toString(rs2.getString("lokasi_suntik"), ""),
+                    java.util.Objects.toString(rs2.getString("no_lot"), ""),
+                    java.util.Objects.toString(rs2.getString("tgl_expired"), ""),
+                    java.util.Objects.toString(rs2.getString("produsen"), "")
+                });
+            }
+        } catch (Exception e) {
+            System.out.println("tampilImunisasi error: " + e);
+        } finally {
+            try { if (rs2 != null) rs2.close(); } catch (Exception e) {}
+            try { if (ps2 != null) ps2.close(); } catch (Exception e) {}
+        }
+        LCount.setText("" + tabModeImunisasi.getRowCount());
+        muatTandaAwalKepBayi();
+        autoIsiRencanaImunisasi();
+    }
+
+    private void getDataImunisasi() {
+        int row = tbImunisasi.getSelectedRow();
+        if (row == -1) return;
+        String norwt = java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 0), "");
+        if (!norwt.isEmpty()) {
+            String rmBaru = java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 1), "");
+            boolean gantiRm = !rmBaru.equals(TNoRM.getText());
+            TNoRw.setText(norwt);
+            TNoRM.setText(rmBaru);
+            TPasien.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 2), ""));
+            if (gantiRm) {
+                muatTandaAwalKepBayi();
+            }
+        }
+        TKdImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 5), ""));
+        TNmImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 6), ""));
+        Object ixObj = tabModeImunisasi.getValueAt(row, 7);
+        if (ixObj != null) {
+            String ixStr = ixObj.toString().equals("9") ? "Booster" : ixObj.toString();
+            cmbIxImunisasi.setSelectedItem(ixStr);
+        }
+        TBBImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 8), ""));
+        TTbImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 9), ""));
+        TPbImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 10), ""));
+        TKdDokterImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 11), ""));
+        TNipDokterImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 12), ""));
+        TNmDokterImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 13), ""));
+        TKdPerawatImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 14), ""));
+        TNmPerawatImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 15), ""));
+        TDosisImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 17), ""));
+        String satuan = java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 18), "");
+        cmbSatuanImunisasi.setSelectedItem(satuan.isEmpty() ? "mL" : satuan);
+        pilihComboImunisasi(cmbRuteImunisasi, java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 19), ""));
+        pilihComboImunisasi(cmbLokasiImunisasi, java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 20), ""));
+        TLotImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 21), ""));
+        String exp = java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 22), "");
+        try {
+            DTPExpImunisasi.setDate(exp.isEmpty() ? new java.util.Date() : java.sql.Date.valueOf(exp));
+        } catch (Exception e) {
+            DTPExpImunisasi.setDate(new java.util.Date());
+        }
+        TProdusenImunisasi.setText(java.util.Objects.toString(tabModeImunisasi.getValueAt(row, 23), ""));
+    }
+
+    private void kosongkanDosisImunisasi() {
+        TDosisImunisasi.setText("");
+        cmbSatuanImunisasi.setSelectedIndex(0);
+        cmbRuteImunisasi.setSelectedIndex(0);
+        cmbLokasiImunisasi.setSelectedIndex(0);
+        TLotImunisasi.setText("");
+        DTPExpImunisasi.setDate(new java.util.Date());
+        TProdusenImunisasi.setText("");
+    }
+
+    /** Isi takaran/rute/lokasi bawaan dari master_imunisasi; petugas tetap bisa mengubahnya. */
+    private void isiDefaultImunisasi(String kode) {
+        TDosisImunisasi.setText("");
+        cmbSatuanImunisasi.setSelectedIndex(0);
+        cmbRuteImunisasi.setSelectedIndex(0);
+        cmbLokasiImunisasi.setSelectedIndex(0);
+        if (kode == null || kode.trim().isEmpty()) return;
+        java.sql.PreparedStatement psD = null;
+        java.sql.ResultSet rsD = null;
+        try {
+            psD = koneksi.prepareStatement("SELECT dosis_volume_default, dosis_satuan_default, rute_default, lokasi_default, nama_imunisasi FROM master_imunisasi WHERE kode_imunisasi=?");
+            psD.setString(1, kode.trim());
+            rsD = psD.executeQuery();
+            if (rsD.next()) {
+                java.math.BigDecimal vol = rsD.getBigDecimal(1);
+                if (vol != null) {
+                    TDosisImunisasi.setText(vol.stripTrailingZeros().toPlainString());
+                    if (rsD.getString(2) != null) cmbSatuanImunisasi.setSelectedItem(rsD.getString(2));
+                }
+                pilihComboImunisasi(cmbRuteImunisasi, rsD.getString(3) == null ? "" : rsD.getString(3));
+                pilihComboImunisasi(cmbLokasiImunisasi, rsD.getString(4) == null ? "" : rsD.getString(4));
+                isiLotDariFarmasi(rsD.getString(5));
+            }
+        } catch (Exception e) {
+            System.out.println("isiDefaultImunisasi error: " + e);
+        } finally {
+            try { if (rsD != null) rsD.close(); } catch (Exception e) {}
+            try { if (psD != null) psD.close(); } catch (Exception e) {}
+        }
+    }
+
+    /** Lot/kedaluwarsa/produsen dari pemberian obat farmasi untuk no. rawat ini; hanya bila belum diisi petugas. */
+    private void isiLotDariFarmasi(String namaImunisasi) {
+        if (!TLotImunisasi.getText().trim().isEmpty()) return;
+        ImunisasiLotFarmasi.Hasil h = ImunisasiLotFarmasi.cari(koneksi, TNoRw.getText(), namaImunisasi);
+        if (h == null) return;
+        TLotImunisasi.setText(h.noBatch);
+        try {
+            if (!h.tglKadaluarsa.isEmpty()) DTPExpImunisasi.setDate(java.sql.Date.valueOf(h.tglKadaluarsa));
+        } catch (Exception e) {
+            System.out.println("isiLotDariFarmasi tgl: " + e);
+        }
+        if (TProdusenImunisasi.getText().trim().isEmpty()) TProdusenImunisasi.setText(h.produsen);
+    }
+
+    /** Kode di depan " - " pada item combo rute/lokasi; "" bila kosong. */
+    private String kodeComboImunisasi(javax.swing.JComboBox<?> cmb) {
+        Object o = cmb.getSelectedItem();
+        if (o == null) return "";
+        String t = o.toString();
+        int i = t.indexOf(" - ");
+        return i > 0 ? t.substring(0, i).trim() : t.trim();
+    }
+
+    private void pilihComboImunisasi(javax.swing.JComboBox<?> cmb, String kode) {
+        cmb.setSelectedIndex(0);
+        if (kode == null || kode.isEmpty()) return;
+        for (int i = 0; i < cmb.getItemCount(); i++) {
+            if (cmb.getItemAt(i).toString().startsWith(kode + " - ")) {
+                cmb.setSelectedIndex(i);
+                break;
+            }
+        }
+    }
+
+    /** "" bila kosong, angka berformat titik bila valid, null bila bukan angka / <= 0. */
+    private String dosisBersihImunisasi() {
+        String t = TDosisImunisasi.getText().trim().replace(",", ".");
+        if (t.isEmpty()) return "";
+        try {
+            return Double.parseDouble(t) > 0 ? t : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    private void bersihFormImunisasi() {
+        TKdImunisasi.setText(""); TNmImunisasi.setText("");
+        cmbIxImunisasi.setSelectedIndex(0);
+        TBBImunisasi.setText(""); TTbImunisasi.setText(""); TPbImunisasi.setText("");
+        TKdDokterImunisasi.setText(""); TNmDokterImunisasi.setText(""); TNipDokterImunisasi.setText("");
+        TKdPerawatImunisasi.setText(""); TNmPerawatImunisasi.setText("");
+        kosongkanDosisImunisasi();
+        if (TJadwalBerikutnya != null) TJadwalBerikutnya.setText("");
+        TKdImunisasi.requestFocus();
+    }
+
+    private void simpanImunisasi() {
+        if (TNoRw.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih pasien terlebih dahulu!");
+            return;
+        }
+        if (TKdImunisasi.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih jenis imunisasi terlebih dahulu!");
+            TKdImunisasi.requestFocus();
+            return;
+        }
+        String dosis = dosisBersihImunisasi();
+        if (dosis == null) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Dosis harus berupa angka lebih dari 0 (contoh 0,5)!");
+            TDosisImunisasi.requestFocus();
+            return;
+        }
+        String lot = TLotImunisasi.getText().trim();
+        String exp = null;
+        if (lot.isEmpty()) {
+            if (javax.swing.JOptionPane.showConfirmDialog(null,
+                    "No. lot vaksin belum diisi. Tetap simpan tanpa nomor lot?", "Konfirmasi",
+                    javax.swing.JOptionPane.YES_NO_OPTION) != javax.swing.JOptionPane.YES_OPTION) {
+                TLotImunisasi.requestFocus();
+                return;
+            }
+        } else {
+            exp = Valid.SetTgl(DTPExpImunisasi.getSelectedItem() + "");
+            if (java.time.LocalDate.parse(exp).isBefore(java.time.LocalDate.now())) {
+                javax.swing.JOptionPane.showMessageDialog(null, "Vaksin sudah kedaluwarsa (" + exp + "), tidak bisa disimpan!");
+                DTPExpImunisasi.requestFocus();
+                return;
+            }
+        }
+        try {
+            String ixVal = cmbIxImunisasi.getSelectedItem().toString();
+            int ixInt = ixVal.equals("Booster") ? 9 : Integer.parseInt(ixVal);
+
+            String sumberAda = "";
+            try (java.sql.PreparedStatement psCek = koneksi.prepareStatement(
+                    "SELECT IFNULL(sumber,'TINDAKAN') FROM riwayat_imunisasi WHERE no_rkm_medis=? AND kode_imunisasi=? AND no_imunisasi=?")) {
+                psCek.setString(1, TNoRM.getText());
+                psCek.setString(2, TKdImunisasi.getText());
+                psCek.setInt(3, ixInt);
+                try (java.sql.ResultSet rsCek = psCek.executeQuery()) {
+                    if (rsCek.next()) {
+                        sumberAda = rsCek.getString(1);
+                    }
+                }
+            }
+            if ("TINDAKAN".equalsIgnoreCase(sumberAda)) {
+                javax.swing.JOptionPane.showMessageDialog(null, "Data imunisasi ini sudah tercatat sebagai tindakan. Pilih baris pada tabel untuk mengubah.");
+                return;
+            }
+
+            int ok;
+            if ("ANAMNESIS".equalsIgnoreCase(sumberAda)) {
+                try (java.sql.PreparedStatement psUpdAnam = koneksi.prepareStatement(
+                        "UPDATE riwayat_imunisasi SET no_rawat=?, tgl_imunisasi=CURDATE(), jam_imunisasi=CURTIME(), " +
+                        "berat_badan=?, tb=?, panjang_badan=?, kd_dokter=?, nm_dokter=?, nip_dokter=?, " +
+                        "kd_perawat=?, nm_perawat=?, status_kirim=0, user=?, dosis_volume=?, dosis_satuan=?, " +
+                        "rute=?, lokasi_suntik=?, no_lot=?, tgl_expired=?, produsen=?, sumber='TINDAKAN' " +
+                        "WHERE no_rkm_medis=? AND kode_imunisasi=? AND no_imunisasi=? AND sumber='ANAMNESIS'")) {
+                    int idx = setParameterUmumImunisasi(psUpdAnam, 1, dosis, lot, exp);
+                    psUpdAnam.setString(idx++, TNoRM.getText());
+                    psUpdAnam.setString(idx++, TKdImunisasi.getText());
+                    psUpdAnam.setInt(idx, ixInt);
+                    ok = psUpdAnam.executeUpdate();
+                }
+            } else {
+                try (java.sql.PreparedStatement psIns = koneksi.prepareStatement(
+                        "INSERT INTO riwayat_imunisasi (no_rkm_medis, kode_imunisasi, no_imunisasi, " +
+                        "no_rawat, tgl_imunisasi, jam_imunisasi, berat_badan, tb, panjang_badan, " +
+                        "kd_dokter, nm_dokter, nip_dokter, kd_perawat, nm_perawat, status_kirim, user, " +
+                        "dosis_volume, dosis_satuan, rute, lokasi_suntik, no_lot, tgl_expired, produsen, sumber) " +
+                        "VALUES (?,?,?,?,CURDATE(),CURTIME(),?,?,?,?,?,?,?,?,0,?,?,?,?,?,?,?,?,'TINDAKAN')")) {
+                    psIns.setString(1, TNoRM.getText());
+                    psIns.setString(2, TKdImunisasi.getText());
+                    psIns.setInt(3, ixInt);
+                    setParameterUmumImunisasi(psIns, 4, dosis, lot, exp);
+                    ok = psIns.executeUpdate();
+                }
+            }
+            if (ok > 0) {
+                javax.swing.JOptionPane.showMessageDialog(null, "Data imunisasi berhasil disimpan.");
+                bersihFormImunisasi();
+                tampilImunisasi();
+            }
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Gagal simpan: " + e.getMessage());
+            System.out.println("simpanImunisasi error: " + e);
+        }
+    }
+
+    private void hapusImunisasi() {
+        int row = tbImunisasi.getSelectedRow();
+        if (row == -1) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih data yang akan dihapus!");
+            return;
+        }
+        String kdIm = tabModeImunisasi.getValueAt(row, 5) + "";
+        Object noImObj = tabModeImunisasi.getValueAt(row, 7);
+        int noIm = (noImObj != null && !noImObj.toString().equals("null")) ? Integer.parseInt(noImObj.toString()) : 0;
+        String noRm = tabModeImunisasi.getValueAt(row, 1) + "";
+        String statusKirim = tabModeImunisasi.getValueAt(row, 16) + "";
+        if (statusKirim.equals("1")) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Data sudah terkirim ke SatuSehat, tidak bisa dihapus!");
+            return;
+        }
+        int konfirm = javax.swing.JOptionPane.showConfirmDialog(null,
+            "Yakin hapus data imunisasi ini?", "Konfirmasi Hapus",
+            javax.swing.JOptionPane.YES_NO_OPTION);
+        if (konfirm != javax.swing.JOptionPane.YES_OPTION) return;
+        try {
+            java.sql.Connection kon = koneksi;
+            java.sql.PreparedStatement psDel = kon.prepareStatement(
+                "DELETE FROM riwayat_imunisasi WHERE no_rkm_medis=? AND kode_imunisasi=? AND no_imunisasi=? AND IFNULL(sumber,'TINDAKAN')='TINDAKAN'"
+            );
+            psDel.setString(1, noRm);
+            psDel.setString(2, kdIm);
+            psDel.setInt(3, noIm);
+            psDel.executeUpdate();
+            psDel.close();
+            bersihFormImunisasi();
+            tampilImunisasi();
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Gagal hapus: " + e.getMessage());
+        }
+    }
+
+    private void editImunisasi() {
+        int row = tbImunisasi.getSelectedRow();
+        if (row == -1) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih data yang akan diedit!");
+            return;
+        }
+        String statusKirim = tabModeImunisasi.getValueAt(row, 16) + "";
+        if (statusKirim.equals("1")) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Data sudah terkirim ke SatuSehat, tidak bisa diedit!");
+            return;
+        }
+        String dosis = dosisBersihImunisasi();
+        if (dosis == null) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Dosis harus berupa angka lebih dari 0 (contoh 0,5)!");
+            TDosisImunisasi.requestFocus();
+            return;
+        }
+        String lot = TLotImunisasi.getText().trim();
+        String exp = null;
+        if (!lot.isEmpty()) {
+            exp = Valid.SetTgl(DTPExpImunisasi.getSelectedItem() + "");
+            String expLama = tabModeImunisasi.getValueAt(row, 22) + "";
+            if (!exp.equals(expLama) && java.time.LocalDate.parse(exp).isBefore(java.time.LocalDate.now())) {
+                javax.swing.JOptionPane.showMessageDialog(null, "Vaksin sudah kedaluwarsa (" + exp + "), tidak bisa disimpan!");
+                DTPExpImunisasi.requestFocus();
+                return;
+            }
+        }
+        String kdIm = tabModeImunisasi.getValueAt(row, 5) + "";
+        Object noImObj2 = tabModeImunisasi.getValueAt(row, 7);
+        int noIm = (noImObj2 != null && !noImObj2.toString().equals("null")) ? Integer.parseInt(noImObj2.toString()) : 0;
+        String noRm = tabModeImunisasi.getValueAt(row, 1) + "";
+        try {
+            java.sql.Connection kon = koneksi;
+            java.sql.PreparedStatement psUpd = kon.prepareStatement(
+                "UPDATE riwayat_imunisasi SET berat_badan=?, tb=?, panjang_badan=?, " +
+                "kd_dokter=?, nm_dokter=?, nip_dokter=?, kd_perawat=?, nm_perawat=?, " +
+                "dosis_volume=?, dosis_satuan=?, rute=?, lokasi_suntik=?, no_lot=?, tgl_expired=?, produsen=? " +
+                "WHERE no_rkm_medis=? AND kode_imunisasi=? AND no_imunisasi=? AND IFNULL(sumber,'TINDAKAN')='TINDAKAN'"
+            );
+            psUpd.setString(1, TBBImunisasi.getText().isEmpty() ? null : TBBImunisasi.getText());
+            psUpd.setString(2, TTbImunisasi.getText().isEmpty() ? null : TTbImunisasi.getText());
+            psUpd.setString(3, TPbImunisasi.getText().isEmpty() ? null : TPbImunisasi.getText());
+            psUpd.setString(4, TKdDokterImunisasi.getText());
+            psUpd.setString(5, TNmDokterImunisasi.getText());
+            psUpd.setString(6, TNipDokterImunisasi.getText());
+            psUpd.setString(7, TKdPerawatImunisasi.getText());
+            psUpd.setString(8, TNmPerawatImunisasi.getText());
+            psUpd.setString(9, dosis.isEmpty() ? null : dosis);
+            psUpd.setString(10, dosis.isEmpty() ? null : cmbSatuanImunisasi.getSelectedItem().toString());
+            psUpd.setString(11, kodeComboImunisasi(cmbRuteImunisasi).isEmpty() ? null : kodeComboImunisasi(cmbRuteImunisasi));
+            psUpd.setString(12, kodeComboImunisasi(cmbLokasiImunisasi).isEmpty() ? null : kodeComboImunisasi(cmbLokasiImunisasi));
+            psUpd.setString(13, lot.isEmpty() ? null : lot);
+            psUpd.setString(14, exp);
+            psUpd.setString(15, TProdusenImunisasi.getText().trim().isEmpty() ? null : TProdusenImunisasi.getText().trim());
+            psUpd.setString(16, noRm);
+            psUpd.setString(17, kdIm);
+            psUpd.setInt(18, noIm);
+            psUpd.executeUpdate();
+            psUpd.close();
+            javax.swing.JOptionPane.showMessageDialog(null, "Data berhasil diupdate.");
+            bersihFormImunisasi();
+            tampilImunisasi();
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Gagal edit: " + e.getMessage());
+        }
+    }
+
+    private String rmAutoIsiImunisasi = "", kdAutoIsiImunisasi = "";
+
+    private void autoIsiRencanaImunisasi() {
+        String noRM = TNoRM.getText().trim();
+        if (!noRM.equals(rmAutoIsiImunisasi)) {
+            if (!kdAutoIsiImunisasi.isEmpty() && TKdImunisasi.getText().equals(kdAutoIsiImunisasi)) {
+                TKdImunisasi.setText(""); TNmImunisasi.setText("");
+                cmbIxImunisasi.setSelectedIndex(0);
+                TKdDokterImunisasi.setText(""); TNmDokterImunisasi.setText(""); TNipDokterImunisasi.setText("");
+                kosongkanDosisImunisasi();
+            }
+            kdAutoIsiImunisasi = "";
+            rmAutoIsiImunisasi = noRM;
+        }
+        if (TJadwalBerikutnya != null) TJadwalBerikutnya.setText("");
+        if (noRM.isEmpty()) return;
+
+        try {
+            java.util.List<ParserJadwalImunisasiSOAP.HasilDeteksi> daftar =
+                ParserJadwalImunisasiSOAP.cariRencanaImunisasi(noRM, koneksi);
+
+            if (daftar != null && !daftar.isEmpty()) {
+                ParserJadwalImunisasiSOAP.HasilDeteksi h = daftar.get(0);
+                String infoJadwal = (h.estimasiTanggalJadwal.isEmpty() ? "Tgl belum ditentukan" : h.estimasiTanggalJadwal)
+                    + " | " + h.namaVaksin + " (Dosis " + h.dosis + ")"
+                    + " | SOAP " + h.asalSOAP + " " + h.tglPerawatan + " oleh " + h.nmPenulis
+                    + (daftar.size() > 1 ? " | +" + (daftar.size() - 1) + " rencana lain" : "")
+                    + " [\"" + h.teksAsliPlan + "\"]";
+                if (TJadwalBerikutnya != null) {
+                    TJadwalBerikutnya.setText(infoJadwal);
+                    TJadwalBerikutnya.setCaretPosition(0);
+                }
+                if (TKdImunisasi.getText().trim().isEmpty()) {
+                    TKdImunisasi.setText(h.kodeVaksin);
+                    TNmImunisasi.setText(h.namaVaksin);
+                    cmbIxImunisasi.setSelectedItem(h.dosis);
+                    if (!h.kdDokter.isEmpty()) {
+                        TKdDokterImunisasi.setText(h.kdDokter);
+                        TNmDokterImunisasi.setText(h.nmDokter);
+                        TNipDokterImunisasi.setText(h.nipDokter);
+                    }
+                    kdAutoIsiImunisasi = h.kodeVaksin;
+                    isiDefaultImunisasi(h.kodeVaksin);
+                }
+            } else {
+                if (TJadwalBerikutnya != null) TJadwalBerikutnya.setText("- Tidak ada rencana imunisasi yang belum dilaksanakan di SOAP pasien ini -");
+            }
+        } catch (Exception e) {
+            System.out.println("autoIsiRencanaImunisasi error: " + e);
+        }
+    }
+
+    private void tarikSOAPImunisasi() {
+        if (TNoRM.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih pasien terlebih dahulu!");
+            return;
+        }
+        TKdImunisasi.setText(""); TNmImunisasi.setText("");
+        autoIsiRencanaImunisasi();
+        if (TKdImunisasi.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Tidak ditemukan catatan rencana/jadwal imunisasi pada kolom Plan (P) SOAP pasien ini.");
+        } else {
+            TBBImunisasi.requestFocus();
+        }
+    }
+
+    private int setParameterUmumImunisasi(java.sql.PreparedStatement ps, int startIdx,
+            String dosis, String lot, String exp) throws java.sql.SQLException {
+        int i = startIdx;
+        ps.setString(i++, TNoRw.getText());
+        ps.setString(i++, TBBImunisasi.getText().isEmpty() ? null : TBBImunisasi.getText());
+        ps.setString(i++, TTbImunisasi.getText().isEmpty() ? null : TTbImunisasi.getText());
+        ps.setString(i++, TPbImunisasi.getText().isEmpty() ? null : TPbImunisasi.getText());
+        ps.setString(i++, TKdDokterImunisasi.getText());
+        ps.setString(i++, TNmDokterImunisasi.getText());
+        ps.setString(i++, TNipDokterImunisasi.getText());
+        ps.setString(i++, TKdPerawatImunisasi.getText());
+        ps.setString(i++, TNmPerawatImunisasi.getText());
+        ps.setString(i++, akses.getkode());
+        ps.setString(i++, dosis.isEmpty() ? null : dosis);
+        ps.setString(i++, dosis.isEmpty() ? null : cmbSatuanImunisasi.getSelectedItem().toString());
+        ps.setString(i++, kodeComboImunisasi(cmbRuteImunisasi).isEmpty() ? null : kodeComboImunisasi(cmbRuteImunisasi));
+        ps.setString(i++, kodeComboImunisasi(cmbLokasiImunisasi).isEmpty() ? null : kodeComboImunisasi(cmbLokasiImunisasi));
+        ps.setString(i++, lot.isEmpty() ? null : lot);
+        ps.setString(i++, exp);
+        ps.setString(i++, TProdusenImunisasi.getText().trim().isEmpty() ? null : TProdusenImunisasi.getText().trim());
+        return i;
+    }
+
+    /** Muat penanda pasif dari Pengkajian Awal Keperawatan Bayi tanpa pop-up/notif. */
+    private void muatTandaAwalKepBayi() {
+        if (tabModeAwalKepBayi == null || TabRawat == null) return;
+        final String noRM = TNoRM.getText().trim();
+        final String noRw = TNoRw.getText().trim();
+        final java.util.List<Object[]> rows = new java.util.ArrayList<>();
+        boolean adaAnamnesisNoRwAktif = false;
+
+        if (!noRM.isEmpty()) {
+            try (java.sql.PreparedStatement psA = koneksi.prepareStatement(
+                    "SELECT ri.no_rawat, " +
+                    "CONCAT(IFNULL(ri.tgl_imunisasi,''), IF(IFNULL(ri.jam_imunisasi,'')='', '', CONCAT(' ', ri.jam_imunisasi))) AS tgl, " +
+                    "ri.kode_imunisasi, IFNULL(mi.nama_imunisasi, ri.kode_imunisasi) AS nama_imunisasi, ri.no_imunisasi, " +
+                    "IFNULL(pak.bb,'') AS bb, IFNULL(pak.tb,'') AS tb, " +
+                    "COALESCE(NULLIF(ptg.nama,''), NULLIF(ri.user,''), '') AS pengisi " +
+                    "FROM riwayat_imunisasi ri " +
+                    "LEFT JOIN master_imunisasi mi ON mi.kode_imunisasi = ri.kode_imunisasi " +
+                    "LEFT JOIN penilaian_awal_keperawatan_ralan_bayi pak ON pak.no_rawat = ri.no_rawat " +
+                    "LEFT JOIN petugas ptg ON ptg.nip = pak.nip " +
+                    "WHERE ri.no_rkm_medis = ? AND ri.sumber = 'ANAMNESIS' " +
+                    "ORDER BY ri.tgl_imunisasi DESC, ri.jam_imunisasi DESC")) {
+                psA.setString(1, noRM);
+                try (java.sql.ResultSet rsA = psA.executeQuery()) {
+                    while (rsA.next()) {
+                        String rowNoRw = java.util.Objects.toString(rsA.getString("no_rawat"), "");
+                        if (!noRw.isEmpty() && noRw.equals(rowNoRw)) {
+                            adaAnamnesisNoRwAktif = true;
+                        }
+                        int noIm = rsA.getInt("no_imunisasi");
+                        String keStr = noIm == 9 ? "Booster" : String.valueOf(noIm);
+                        String pengisi = java.util.Objects.toString(rsA.getString("pengisi"), "").trim();
+                        String ket = "Riwayat Awal Kep. Bayi" + (pengisi.isEmpty() ? "" : " (" + pengisi + ")") + " — klik untuk lengkapi di Imunisasi";
+                        rows.add(new Object[]{
+                            "ANAMNESIS",
+                            rowNoRw,
+                            java.util.Objects.toString(rsA.getString("tgl"), ""),
+                            java.util.Objects.toString(rsA.getString("kode_imunisasi"), ""),
+                            java.util.Objects.toString(rsA.getString("nama_imunisasi"), ""),
+                            keStr,
+                            java.util.Objects.toString(rsA.getString("bb"), ""),
+                            java.util.Objects.toString(rsA.getString("tb"), ""),
+                            ket
+                        });
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("muatTandaAwalKepBayi anamnesis error: " + e);
+            }
+        }
+
+        if (!noRw.isEmpty() && !adaAnamnesisNoRwAktif) {
+            try (java.sql.PreparedStatement psP = koneksi.prepareStatement(
+                    "SELECT pak.no_rawat, DATE_FORMAT(pak.tanggal, '%Y-%m-%d %H:%i') AS tgl, " +
+                    "IFNULL(pak.bb,'') AS bb, IFNULL(pak.tb,'') AS tb, IFNULL(ptg.nama,'') AS pengisi " +
+                    "FROM penilaian_awal_keperawatan_ralan_bayi pak " +
+                    "LEFT JOIN petugas ptg ON ptg.nip = pak.nip " +
+                    "WHERE pak.no_rawat = ? " +
+                    "AND NOT EXISTS (SELECT 1 FROM riwayat_imunisasi ri WHERE ri.no_rawat = pak.no_rawat AND IFNULL(ri.sumber,'TINDAKAN') = 'TINDAKAN') " +
+                    "LIMIT 1")) {
+                psP.setString(1, noRw);
+                try (java.sql.ResultSet rsP = psP.executeQuery()) {
+                    if (rsP.next()) {
+                        String pengisi = java.util.Objects.toString(rsP.getString("pengisi"), "").trim();
+                        String ket = "Asesmen Awal Kep. Bayi terisi" + (pengisi.isEmpty() ? "" : " (" + pengisi + ")") + " — tindakan imunisasi belum diisi";
+                        rows.add(new Object[]{
+                            "ASESMEN",
+                            java.util.Objects.toString(rsP.getString("no_rawat"), ""),
+                            java.util.Objects.toString(rsP.getString("tgl"), ""),
+                            "",
+                            "(Belum ada tindakan imunisasi)",
+                            "",
+                            java.util.Objects.toString(rsP.getString("bb"), ""),
+                            java.util.Objects.toString(rsP.getString("tb"), ""),
+                            ket
+                        });
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("muatTandaAwalKepBayi asesmen error: " + e);
+            }
+        }
+
+        Runnable uiTask = () -> terapkanUiTandaAwalKepBayi(rows);
+        if (javax.swing.SwingUtilities.isEventDispatchThread()) {
+            uiTask.run();
+        } else {
+            javax.swing.SwingUtilities.invokeLater(uiTask);
+        }
+    }
+
+    private void terapkanUiTandaAwalKepBayi(java.util.List<Object[]> rows) {
+        if (tabModeAwalKepBayi == null || TabRawat == null) return;
+        Valid.tabelKosong(tabModeAwalKepBayi);
+        for (Object[] r : rows) {
+            tabModeAwalKepBayi.addRow(r);
+        }
+        int jumlah = tabModeAwalKepBayi.getRowCount();
+        panelAwalKepBayi.setVisible(jumlah > 0);
+        if (jumlah > 0) {
+            lblInfoAwalKepBayi.setText("Awal Keperawatan Bayi (" + jumlah + " data perlu diisi/dilengkapi di Imunisasi — klik baris untuk muat ke form):");
+        }
+        int idxTab = TabRawat.indexOfComponent(internalFrame16);
+        if (idxTab >= 0) {
+            if (jumlah > 0) {
+                TabRawat.setTitleAt(idxTab, "Imunisasi (" + jumlah + ")");
+                TabRawat.setForegroundAt(idxTab, new java.awt.Color(170, 90, 0));
+                TabRawat.setToolTipTextAt(idxTab, "Ada " + jumlah + " data dari Awal Keperawatan Bayi yang perlu diisi/dilengkapi di Imunisasi");
+            } else {
+                TabRawat.setTitleAt(idxTab, "Imunisasi");
+                TabRawat.setForegroundAt(idxTab, new java.awt.Color(50, 50, 50));
+                TabRawat.setToolTipTextAt(idxTab, null);
+            }
+        }
+        internalFrame16.revalidate();
+        internalFrame16.repaint();
+    }
+
+    private void pilihDataAwalKepBayi() {
+        int row = tbAwalKepBayi.getSelectedRow();
+        if (row == -1) return;
+        String jenis = java.util.Objects.toString(tabModeAwalKepBayi.getValueAt(row, 0), "");
+        String kode = java.util.Objects.toString(tabModeAwalKepBayi.getValueAt(row, 3), "");
+        String nama = java.util.Objects.toString(tabModeAwalKepBayi.getValueAt(row, 4), "");
+        String ke = java.util.Objects.toString(tabModeAwalKepBayi.getValueAt(row, 5), "");
+        String bb = java.util.Objects.toString(tabModeAwalKepBayi.getValueAt(row, 6), "").trim();
+        String tb = java.util.Objects.toString(tabModeAwalKepBayi.getValueAt(row, 7), "").trim();
+
+        if ("ANAMNESIS".equals(jenis) && !kode.isEmpty()) {
+            TKdImunisasi.setText(kode);
+            TNmImunisasi.setText(nama);
+            if (!ke.isEmpty()) {
+                boolean adaDiCombo = false;
+                for (int c = 0; c < cmbIxImunisasi.getItemCount(); c++) {
+                    if (ke.equals(cmbIxImunisasi.getItemAt(c))) {
+                        adaDiCombo = true;
+                        break;
+                    }
+                }
+                if (!adaDiCombo) {
+                    cmbIxImunisasi.addItem(ke);
+                }
+                cmbIxImunisasi.setSelectedItem(ke);
+            }
+            isiDefaultImunisasi(kode);
+        }
+        isiAntropometriDokterDariKunjungan(bb, tb);
+        if ("ANAMNESIS".equals(jenis)) {
+            if (TBBImunisasi.getText().trim().isEmpty()) {
+                TBBImunisasi.requestFocus();
+            } else {
+                TLotImunisasi.requestFocus();
+            }
+        } else {
+            TKdImunisasi.requestFocus();
+        }
+    }
+
+    private void isiAntropometriDokterDariKunjungan(String bbAwal, String tbAwal) {
+        String bb = bbAwal;
+        String tb = tbAwal;
+        String noRw = TNoRw.getText().trim();
+        if (!noRw.isEmpty() && (bb.isEmpty() || "-".equals(bb) || tb.isEmpty() || "-".equals(tb))) {
+            try (java.sql.PreparedStatement psPak = koneksi.prepareStatement(
+                    "SELECT IFNULL(bb,'') AS bb, IFNULL(tb,'') AS tb FROM penilaian_awal_keperawatan_ralan_bayi WHERE no_rawat=? LIMIT 1")) {
+                psPak.setString(1, noRw);
+                try (java.sql.ResultSet rsPak = psPak.executeQuery()) {
+                    if (rsPak.next()) {
+                        if (bb.isEmpty() || "-".equals(bb)) bb = java.util.Objects.toString(rsPak.getString("bb"), "").trim();
+                        if (tb.isEmpty() || "-".equals(tb)) tb = java.util.Objects.toString(rsPak.getString("tb"), "").trim();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("isiAntropometriDokterDariKunjungan pak error: " + e);
+            }
+        }
+        if (TBBImunisasi.getText().trim().isEmpty() && !bb.isEmpty() && !"-".equals(bb)) {
+            TBBImunisasi.setText(bb);
+        }
+        if (TTbImunisasi.getText().trim().isEmpty() && !tb.isEmpty() && !"-".equals(tb)) {
+            TTbImunisasi.setText(tb);
+        }
+        if (!noRw.isEmpty() && TKdDokterImunisasi.getText().trim().isEmpty()) {
+            try (java.sql.PreparedStatement psDok = koneksi.prepareStatement(
+                    "SELECT d.kd_dokter, d.nm_dokter, IFNULL(p.no_ktp,'') AS nip " +
+                    "FROM reg_periksa rp INNER JOIN dokter d ON d.kd_dokter=rp.kd_dokter " +
+                    "LEFT JOIN pegawai p ON p.nik=d.kd_dokter WHERE rp.no_rawat=? LIMIT 1")) {
+                psDok.setString(1, noRw);
+                try (java.sql.ResultSet rsDok = psDok.executeQuery()) {
+                    if (rsDok.next()) {
+                        TKdDokterImunisasi.setText(java.util.Objects.toString(rsDok.getString("kd_dokter"), ""));
+                        TNmDokterImunisasi.setText(java.util.Objects.toString(rsDok.getString("nm_dokter"), ""));
+                        TNipDokterImunisasi.setText(java.util.Objects.toString(rsDok.getString("nip"), ""));
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("isiAntropometriDokterDariKunjungan dokter error: " + e);
+            }
+        }
+    }
+
+    private void bukaRekapJadwalAnak() {
+        DlgJadwalImunisasiPoliAnak dlg = new DlgJadwalImunisasiPoliAnak(null, false);
+        dlg.setSize(internalFrame1.getWidth() - 20, internalFrame1.getHeight() - 20);
+        dlg.setLocationRelativeTo(internalFrame1);
+        dlg.setVisible(true);
+    }
+
+    private void bukaPenolakanVaksin() {
+        if (TNoRw.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih pasien terlebih dahulu!");
+            return;
+        }
+        DlgPenolakanVaksin dlg = new DlgPenolakanVaksin(null, false);
+        dlg.setPasien(TNoRw.getText(), TNoRM.getText(), TPasien.getText(),
+                TKdImunisasi.getText(), TNmImunisasi.getText(),
+                cmbIxImunisasi.getSelectedItem() == null ? "1" : cmbIxImunisasi.getSelectedItem().toString(),
+                TKdDokterImunisasi.getText(), TNmDokterImunisasi.getText(),
+                TKdPerawatImunisasi.getText(), TNmPerawatImunisasi.getText());
+        dlg.setVisible(true);
+    }
+
+    private void bukaObservasiVaksin() {
+        if (TNoRw.getText().trim().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(null, "Pilih pasien terlebih dahulu!");
+            return;
+        }
+        String kdPet = TKdPerawatImunisasi.getText().trim().isEmpty() ? TKdDokterImunisasi.getText() : TKdPerawatImunisasi.getText();
+        String nmPet = TNmPerawatImunisasi.getText().trim().isEmpty() ? TNmDokterImunisasi.getText() : TNmPerawatImunisasi.getText();
+        DlgObservasiVaksin dlg = new DlgObservasiVaksin(null, false);
+        dlg.setPasien(TNoRw.getText(), TNoRM.getText(), TPasien.getText(),
+                TKdImunisasi.getText(), TNmImunisasi.getText(),
+                cmbIxImunisasi.getSelectedItem() == null ? "1" : cmbIxImunisasi.getSelectedItem().toString(),
+                kdPet, nmPet, "");
+        dlg.setVisible(true);
+    }
+    // =====================================================================
+    // END MODUL IMUNISASI
+    // =====================================================================
     
     private void runBackground(Runnable task) {
         if (ceksukses) return;

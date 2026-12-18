@@ -25,6 +25,11 @@ import java.io.FileWriter;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.TimeZone;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import javax.swing.event.DocumentEvent;
 import javax.swing.text.Document;
@@ -699,190 +704,670 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
         }
     }                                  
 
-    private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {                                         
-        for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,7).toString().equals(""))&&tbObat.getValueAt(i,26).toString().equals("")){
+    private static final Pattern SIGNA_PATTERN = Pattern.compile("(\\d+(?:\\.\\d+)?)\\s*x\\s*(\\d+(?:\\.\\d+)?)", Pattern.CASE_INSENSITIVE);
+
+    private String safeStr(Object val) {
+        return val == null ? "" : val.toString().trim();
+    }
+
+    private String escapeJson(String val) {
+        if (val == null) {
+            return "";
+        }
+        return val.replace("\\", "\\\\")
+                  .replace("\"", "\\\"")
+                  .replace("\r", " ")
+                  .replace("\n", " ")
+                  .replace("\t", " ");
+    }
+
+    private String[] parseSigna(String aturan) {
+        String freq = "1";
+        String dose = "1";
+        String raw = safeStr(aturan);
+        if (!raw.isEmpty()) {
+            Matcher m = SIGNA_PATTERN.matcher(raw);
+            if (m.find()) {
                 try {
-                    idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
-                    iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,7).toString());
-                    // FIX: parse signa dengan format "FREKUENSIxDOSE" misal "3x1" = 3x sehari, 1 tablet
-                    arrSplit = tbObat.getValueAt(i,24).toString().toLowerCase().split("x");
-                    signa1="1"; // dose per minum (arrSplit[1])
-                    signa2="1"; // frekuensi per hari (arrSplit[0])
-                    try {
-                        if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                            signa2=arrSplit[0].replaceAll("[^0-9.]+", ""); // frekuensi = bagian kiri "x"
-                        }
-                    } catch (Exception e) {
-                        signa2="1";
+                    double f = Double.parseDouble(m.group(1));
+                    double d = Double.parseDouble(m.group(2));
+                    if (f > 0 && f <= 24) {
+                        freq = m.group(1);
                     }
-                    try {
-                        if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                            signa1=arrSplit[1].replaceAll("[^0-9.]+", ""); // dose = bagian kanan "x"
-                        }
-                    } catch (Exception e) {
-                        signa1="1";
+                    if (d > 0) {
+                        dose = m.group(2);
                     }
-                    
-                    try{
-                        // FIX: ganti cariIsi() (raw string concat) ke PreparedStatement langsung
-                        //      untuk menghindari SQL injection
-                        idrequest="";
-                        ps=koneksi.prepareStatement(
-                            "select id_medicationrequest from satu_sehat_medicationrequest "+
-                            "where no_resep=? and kode_brng=?");
-                        ps.setString(1, tbObat.getValueAt(i,25).toString());
-                        ps.setString(2, tbObat.getValueAt(i,11).toString());
-                        rs=ps.executeQuery();
-                        if(rs.next()){ idrequest=rs.getString(1)!=null?rs.getString(1):""; }
-                        rs.close(); ps.close();
-                        headers = new HttpHeaders();
-                        headers.setContentType(MediaType.APPLICATION_JSON);
-                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                        
-                        // FIX: identifier[0].value pakai no_resep+"-"+kode_brng supaya unik per item
-                        // (sebelumnya hanya no_resep → duplicate jika 1 resep punya banyak obat)
-                        String identifierDispense = tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,11).toString();
-                        
-                        // FIX: bersihkan obat_display — trim & ambil max 250 char untuk menghindari data kotor
-                        String obatDisplay = tbObat.getValueAt(i,12).toString().trim();
-                        if(obatDisplay.length() > 250) obatDisplay = obatDisplay.substring(0, 250);
-                        
-                        // FIX: bersihkan timestamp — hapus milidetik jika ada, pastikan format yyyy-MM-ddTHH:mm:ssZ
-                        String tsBeri = tbObat.getValueAt(i,29).toString().trim().replaceAll(" ","T");
-                        if(tsBeri.contains(".")) tsBeri = tsBeri.substring(0, tsBeri.indexOf("."));
-                        String tsResep = tbObat.getValueAt(i,21).toString().trim().replaceAll(" ","T");
-                        if(tsResep.contains(".")) tsResep = tsResep.substring(0, tsResep.indexOf("."));
-                        if(tsResep.startsWith("null") || tsResep.trim().isEmpty() || tsResep.startsWith("0000")) {
-                            tsResep = tsBeri;
-                        }
-                        
-                        json = "{" +
-                                    "\"resourceType\": \"MedicationDispense\"," +
-                                    "\"identifier\": [" +
-                                        "{" +
-                                            "\"system\": \"http://sys-ids.kemkes.go.id/prescription/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                            "\"use\": \"official\"," +
-                                            "\"value\": \""+tbObat.getValueAt(i,25).toString()+"\"" +
-                                        "}," +
-                                        "{" +
-                                            "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                            "\"use\": \"official\"," +
-                                            "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
-                                        "}" +
-                                    "]," +
-                                    "\"status\": \"completed\"," +
-                                    "\"category\": {" +
-                                        "\"coding\": [" +
-                                            "{" +
-                                                "\"system\": \"http://terminology.hl7.org/fhir/CodeSystem/medicationdispense-category\"," +
-                                                "\"code\": \""+tbObat.getValueAt(i,30).toString().replaceAll("Ralan","outpatient").replaceAll("Ranap","inpatient")+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,30).toString().replaceAll("Ralan","Outpatient").replaceAll("Ranap","Inpatient")+"\"" +
-                                            "}" +
-                                        "]" +
-                                    "}," +
-                                    "\"medicationReference\": {" +
-                                        "\"reference\": \"Medication/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                        "\"display\": \""+obatDisplay+"\"" +
-                                    "}," +
-                                    "\"subject\": {" +
-                                        "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
-                                    "}," +
-                                    "\"context\": {" +
-                                        "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
-                                    "}," +
-                                    "\"performer\": [" +
-                                        "{" +
-                                            "\"actor\": {" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
-                                            "}" +
-                                        "}" +
-                                    "],"+
-                                    (tbObat.getValueAt(i,31).toString().trim().equals("")?"":
-                                        "\"location\": {" +
-                                            "\"reference\": \"Location/"+tbObat.getValueAt(i,31).toString().trim()+"\"," +
-                                            "\"display\": \""+(tbObat.getValueAt(i,32).toString().trim().equals("")?"Depo Farmasi":tbObat.getValueAt(i,32).toString().trim())+"\"" +
-                                        "},"
-                                    )+
-                                    (idrequest.equals("")?"":
-                                        "\"authorizingPrescription\": [{" +
-                                            "\"reference\": \"MedicationRequest/"+idrequest+"\"" +
-                                        "}],"
-                                    )+
-                                    "\"quantity\": {" +
-                                        "\"value\": "+tbObat.getValueAt(i,22).toString()+"," +
-                                        "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                        "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                        "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
-                                    "}," +
-                                    "\"whenPrepared\": \""+tsResep+"Z\"," +
-                                    "\"whenHandedOver\": \""+tsBeri+"Z\","+
-                                    "\"dosageInstruction\": [" +
-                                        "{" +
-                                            "\"sequence\": 1," +
-                                            "\"text\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
-                                            "\"timing\": {" +
-                                                "\"repeat\": {" +
-                                                    "\"frequency\": "+signa2+"," +
-                                                    "\"period\": 1," +
-                                                    "\"periodUnit\": \"d\"" +
-                                                "}" +
-                                            "}," +
-                                            "\"route\": {" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
-                                                        "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                        "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}," +
-                                            "\"doseAndRate\": [" +
-                                                "{" +
-                                                    "\"doseQuantity\": {" +
-                                                        "\"value\": "+signa1+"," +
-                                                        "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                                        "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                                        "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
-                                                    "}" +
-                                                "}" +
-                                            "]" +
-                                        "}" +
-                                    "]" +
-                                "}";
-                        System.out.println("URL : "+link+"/MedicationDispense");
-                        System.out.println("Request JSON : "+json);
-                        requestEntity = new HttpEntity(json,headers);
-                        // FIX: tangkap response body error agar kelihatan detail 400-nya di console
-                        try {
-                            json=api.getRest().exchange(link+"/MedicationDispense", HttpMethod.POST, requestEntity, String.class).getBody();
-                        } catch (org.springframework.web.client.HttpClientErrorException ex) {
-                            System.out.println("HTTP Error "+ex.getStatusCode().value()+" - Response Body: "+ex.getResponseBodyAsString());
-                            continue;
-                        }
-                        System.out.println("Result JSON : "+json);
-                        root = mapper.readTree(json);
-                        response = root.path("id");
-                        if(!response.asText().equals("")){
-                            if(Sequel.menyimpantf2("satu_sehat_medicationdispense","?,?,?,?,?,?,?","Obat/Alkes",7,new String[]{
-                                tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,29).toString().substring(0,10),tbObat.getValueAt(i,29).toString().substring(11,19),
-                                tbObat.getValueAt(i,11).toString(),tbObat.getValueAt(i,27).toString(),tbObat.getValueAt(i,28).toString(),response.asText()
-                            })==true){
-                                tbObat.setValueAt(response.asText(),i,26);
-                                tbObat.setValueAt(false,i,0);
-                            }
-                        }
-                    }catch(Exception e){
-                        System.out.println("Notifikasi Bridging : "+e);
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
+                } catch (Exception ignored) {
                 }
             }
         }
-    }                                        
+        return new String[]{freq, dose};
+    }
+
+    private Date parseWibDateTime(String rawDateTime) {
+        String raw = safeStr(rawDateTime);
+        if (raw.isEmpty() || raw.startsWith("null") || raw.startsWith("0000")) {
+            return null;
+        }
+        if (raw.contains(".")) {
+            raw = raw.substring(0, raw.indexOf("."));
+        }
+        raw = raw.replace("T", " ");
+        if (raw.length() == 10) {
+            raw = raw + " 00:00:00";
+        } else if (raw.length() == 16) {
+            raw = raw + ":00";
+        }
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+            sdf.setTimeZone(TimeZone.getTimeZone("Asia/Jakarta"));
+            return sdf.parse(raw);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private String formatIsoWib(Date dt) {
+        SimpleDateFormat sdfOut = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss+07:00");
+        sdfOut.setTimeZone(TimeZone.getTimeZone("Asia/Jakarta"));
+        return sdfOut.format(dt);
+    }
+
+    private Date clampToNowWib(Date dt, Date nowSafe) {
+        if (dt == null) {
+            return nowSafe;
+        }
+        return dt.after(nowSafe) ? nowSafe : dt;
+    }
+
+    private String lookupMedicationRequestId(String noResep, String noRawat, String kodeBrng) {
+        String[][] queries = new String[][]{
+            {"select id_medicationrequest from satu_sehat_medicationrequest where no_resep=? and kode_brng=? limit 1", noResep, kodeBrng},
+            {"select id_medicationrequest from satu_sehat_medicationrequest_racikan where no_resep=? and kode_brng=? limit 1", noResep, kodeBrng},
+            {"select mr.id_medicationrequest from satu_sehat_medicationrequest mr inner join resep_obat ro on ro.no_resep=mr.no_resep where ro.no_rawat=? and mr.kode_brng=? order by ro.no_resep desc limit 1", noRawat, kodeBrng},
+            {"select mr.id_medicationrequest from satu_sehat_medicationrequest_racikan mr inner join resep_obat ro on ro.no_resep=mr.no_resep where ro.no_rawat=? and mr.kode_brng=? order by ro.no_resep desc limit 1", noRawat, kodeBrng}
+        };
+        for (String[] q : queries) {
+            if (safeStr(q[1]).isEmpty() || safeStr(q[2]).isEmpty()) {
+                continue;
+            }
+            try (PreparedStatement pst = koneksi.prepareStatement(q[0])) {
+                pst.setString(1, q[1]);
+                pst.setString(2, q[2]);
+                try (ResultSet rst = pst.executeQuery()) {
+                    if (rst.next() && rst.getString(1) != null && !rst.getString(1).trim().isEmpty()) {
+                        return rst.getString(1).trim();
+                    }
+                }
+            } catch (Exception e) {
+                System.out.println("Lookup MedicationRequest error : " + e);
+            }
+        }
+        return "";
+    }
+
+    private String buildMedicationDispenseJson(int row, String existingId, String idPasien, String idDokter, String idRequest) {
+        String obatDisplay = safeStr(tbObat.getValueAt(row, 12));
+        if (obatDisplay.length() > 250) {
+            obatDisplay = obatDisplay.substring(0, 250);
+        }
+        String[] signa = parseSigna(safeStr(tbObat.getValueAt(row, 24)));
+        signa2 = signa[0];
+        signa1 = signa[1];
+
+        Date nowSafe = new Date(System.currentTimeMillis() - 15000L);
+        Date dtBeri = clampToNowWib(parseWibDateTime(safeStr(tbObat.getValueAt(row, 29))), nowSafe);
+        Date dtResepRaw = parseWibDateTime(safeStr(tbObat.getValueAt(row, 21)));
+        Date dtResep = (dtResepRaw == null) ? dtBeri : clampToNowWib(dtResepRaw, nowSafe);
+        if (dtResep.after(dtBeri)) {
+            dtResep = dtBeri;
+        }
+        String tsResep = formatIsoWib(dtResep);
+        String tsBeri = formatIsoWib(dtBeri);
+
+        String statusRaw = safeStr(tbObat.getValueAt(row, 30));
+        String catCode = statusRaw.equalsIgnoreCase("Ranap") ? "inpatient" : "outpatient";
+        String catDisplay = statusRaw.equalsIgnoreCase("Ranap") ? "Inpatient" : "Outpatient";
+        String idLocation = safeStr(tbObat.getValueAt(row, 31));
+        String nmBangsal = safeStr(tbObat.getValueAt(row, 32));
+        if (nmBangsal.isEmpty()) {
+            nmBangsal = "Depo Farmasi";
+        }
+        String idPart = safeStr(existingId).isEmpty() ? "" : "\"id\": \"" + escapeJson(existingId) + "\",";
+        String locPart = idLocation.isEmpty() ? "" :
+            "\"location\": {" +
+                "\"reference\": \"Location/" + escapeJson(idLocation) + "\"," +
+                "\"display\": \"" + escapeJson(nmBangsal) + "\"" +
+            "},";
+        String authPart = safeStr(idRequest).isEmpty() ? "" :
+            "\"authorizingPrescription\": [{" +
+                "\"reference\": \"MedicationRequest/" + escapeJson(idRequest) + "\"" +
+            "}],";
+        String denomCode = escapeJson(safeStr(tbObat.getValueAt(row, 19)));
+        String denomSystem = escapeJson(safeStr(tbObat.getValueAt(row, 20)));
+        String qtyStr = safeStr(tbObat.getValueAt(row, 22));
+        if (qtyStr.isEmpty()) {
+            qtyStr = "1";
+        }
+
+        return "{" +
+            "\"resourceType\": \"MedicationDispense\"," +
+            idPart +
+            "\"identifier\": [" +
+                "{" +
+                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/" + koneksiDB.IDSATUSEHAT() + "\"," +
+                    "\"use\": \"official\"," +
+                    "\"value\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 25))) + "\"" +
+                "}," +
+                "{" +
+                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/" + koneksiDB.IDSATUSEHAT() + "\"," +
+                    "\"use\": \"official\"," +
+                    "\"value\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 11))) + "\"" +
+                "}" +
+            "]," +
+            "\"status\": \"completed\"," +
+            "\"category\": {" +
+                "\"coding\": [" +
+                    "{" +
+                        "\"system\": \"http://terminology.hl7.org/fhir/CodeSystem/medicationdispense-category\"," +
+                        "\"code\": \"" + catCode + "\"," +
+                        "\"display\": \"" + catDisplay + "\"" +
+                    "}" +
+                "]" +
+            "}," +
+            "\"medicationReference\": {" +
+                "\"reference\": \"Medication/" + escapeJson(safeStr(tbObat.getValueAt(row, 23))) + "\"," +
+                "\"display\": \"" + escapeJson(obatDisplay) + "\"" +
+            "}," +
+            "\"subject\": {" +
+                "\"reference\": \"Patient/" + escapeJson(idPasien) + "\"," +
+                "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 4))) + "\"" +
+            "}," +
+            "\"context\": {" +
+                "\"reference\": \"Encounter/" + escapeJson(safeStr(tbObat.getValueAt(row, 8))) + "\"" +
+            "}," +
+            "\"performer\": [" +
+                "{" +
+                    "\"actor\": {" +
+                        "\"reference\": \"Practitioner/" + escapeJson(idDokter) + "\"," +
+                        "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 6))) + "\"" +
+                    "}" +
+                "}" +
+            "]," +
+            locPart +
+            authPart +
+            "\"quantity\": {" +
+                "\"value\": " + qtyStr + "," +
+                "\"unit\": \"" + denomCode + "\"," +
+                "\"system\": \"" + denomSystem + "\"," +
+                "\"code\": \"" + denomCode + "\"" +
+            "}," +
+            "\"whenPrepared\": \"" + tsResep + "\"," +
+            "\"whenHandedOver\": \"" + tsBeri + "\"," +
+            "\"dosageInstruction\": [" +
+                "{" +
+                    "\"sequence\": 1," +
+                    "\"text\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 24))) + "\"," +
+                    "\"timing\": {" +
+                        "\"repeat\": {" +
+                            "\"frequency\": " + signa2 + "," +
+                            "\"period\": 1," +
+                            "\"periodUnit\": \"d\"" +
+                        "}" +
+                    "}," +
+                    "\"route\": {" +
+                        "\"coding\": [" +
+                            "{" +
+                                "\"system\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 17))) + "\"," +
+                                "\"code\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 16))) + "\"," +
+                                "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 18))) + "\"" +
+                            "}" +
+                        "]" +
+                    "}," +
+                    "\"doseAndRate\": [" +
+                        "{" +
+                            "\"doseQuantity\": {" +
+                                "\"value\": " + signa1 + "," +
+                                "\"unit\": \"" + denomCode + "\"," +
+                                "\"system\": \"" + denomSystem + "\"," +
+                                "\"code\": \"" + denomCode + "\"" +
+                            "}" +
+                        "}" +
+                    "]" +
+                "}" +
+            "]" +
+        "}";
+    }
+
+    private String buildMedicationRequestJson(int row, String idPasien, String idDokter) {
+        String obatDisplay = safeStr(tbObat.getValueAt(row, 12));
+        if (obatDisplay.length() > 250) {
+            obatDisplay = obatDisplay.substring(0, 250);
+        }
+        String[] signa = parseSigna(safeStr(tbObat.getValueAt(row, 24)));
+        String freq = signa[0];
+        String dose = signa[1];
+
+        Date nowSafe = new Date(System.currentTimeMillis() - 15000L);
+        Date dtBeri = clampToNowWib(parseWibDateTime(safeStr(tbObat.getValueAt(row, 29))), nowSafe);
+        Date dtResepRaw = parseWibDateTime(safeStr(tbObat.getValueAt(row, 21)));
+        Date dtResep = (dtResepRaw == null) ? dtBeri : clampToNowWib(dtResepRaw, nowSafe);
+        if (dtResep.after(dtBeri)) {
+            dtResep = dtBeri;
+        }
+        String authoredOn = formatIsoWib(dtResep);
+
+        String statusRaw = safeStr(tbObat.getValueAt(row, 30));
+        String catCode = statusRaw.equalsIgnoreCase("Ranap") ? "inpatient" : "outpatient";
+        String catDisplay = statusRaw.equalsIgnoreCase("Ranap") ? "Inpatient" : "Outpatient";
+        String denomCode = escapeJson(safeStr(tbObat.getValueAt(row, 19)));
+        String denomSystem = escapeJson(safeStr(tbObat.getValueAt(row, 20)));
+        String qtyStr = safeStr(tbObat.getValueAt(row, 22));
+        if (qtyStr.isEmpty()) {
+            qtyStr = "1";
+        }
+
+        return "{" +
+            "\"resourceType\": \"MedicationRequest\"," +
+            "\"identifier\": [" +
+                "{" +
+                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription/" + koneksiDB.IDSATUSEHAT() + "\"," +
+                    "\"use\": \"official\"," +
+                    "\"value\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 25))) + "\"" +
+                "}," +
+                "{" +
+                    "\"system\": \"http://sys-ids.kemkes.go.id/prescription-item/" + koneksiDB.IDSATUSEHAT() + "\"," +
+                    "\"use\": \"official\"," +
+                    "\"value\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 11))) + "\"" +
+                "}" +
+            "]," +
+            "\"status\": \"completed\"," +
+            "\"intent\": \"order\"," +
+            "\"category\": [{" +
+                "\"coding\": [{" +
+                    "\"system\": \"http://terminology.hl7.org/CodeSystem/medicationrequest-category\"," +
+                    "\"code\": \"" + catCode + "\"," +
+                    "\"display\": \"" + catDisplay + "\"" +
+                "}]" +
+            "}]," +
+            "\"medicationReference\": {" +
+                "\"reference\": \"Medication/" + escapeJson(safeStr(tbObat.getValueAt(row, 23))) + "\"," +
+                "\"display\": \"" + escapeJson(obatDisplay) + "\"" +
+            "}," +
+            "\"subject\": {" +
+                "\"reference\": \"Patient/" + escapeJson(idPasien) + "\"," +
+                "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 4))) + "\"" +
+            "}," +
+            "\"encounter\": {" +
+                "\"reference\": \"Encounter/" + escapeJson(safeStr(tbObat.getValueAt(row, 8))) + "\"" +
+            "}," +
+            "\"authoredOn\": \"" + authoredOn + "\"," +
+            "\"requester\": {" +
+                "\"reference\": \"Practitioner/" + escapeJson(idDokter) + "\"," +
+                "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 6))) + "\"" +
+            "}," +
+            "\"dosageInstruction\": [{" +
+                "\"sequence\": 1," +
+                "\"patientInstruction\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 24))) + "\"," +
+                "\"timing\": {" +
+                    "\"repeat\": {" +
+                        "\"frequency\": " + freq + "," +
+                        "\"period\": 1," +
+                        "\"periodUnit\": \"d\"" +
+                    "}" +
+                "}," +
+                "\"route\": {" +
+                    "\"coding\": [{" +
+                        "\"system\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 17))) + "\"," +
+                        "\"code\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 16))) + "\"," +
+                        "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 18))) + "\"" +
+                    "}]" +
+                "}," +
+                "\"doseAndRate\": [{" +
+                    "\"doseQuantity\": {" +
+                        "\"value\": " + dose + "," +
+                        "\"unit\": \"" + denomCode + "\"," +
+                        "\"system\": \"" + denomSystem + "\"," +
+                        "\"code\": \"" + denomCode + "\"" +
+                    "}" +
+                "}]" +
+            "}]," +
+            "\"dispenseRequest\": {" +
+                "\"quantity\": {" +
+                    "\"value\": " + qtyStr + "," +
+                    "\"unit\": \"" + denomCode + "\"," +
+                    "\"system\": \"" + denomSystem + "\"," +
+                    "\"code\": \"" + denomCode + "\"" +
+                "}," +
+                "\"performer\": {" +
+                    "\"reference\": \"Organization/" + koneksiDB.IDSATUSEHAT() + "\"" +
+                "}" +
+            "}" +
+        "}";
+    }
+
+    private String buildMedicationStatementJson(int row, String idPasien) {
+        String obatDisplay = safeStr(tbObat.getValueAt(row, 12));
+        if (obatDisplay.length() > 250) {
+            obatDisplay = obatDisplay.substring(0, 250);
+        }
+        String[] signa = parseSigna(safeStr(tbObat.getValueAt(row, 24)));
+        String freq = signa[0];
+        String dose = signa[1];
+
+        Date nowSafe = new Date(System.currentTimeMillis() - 15000L);
+        Date dtBeri = clampToNowWib(parseWibDateTime(safeStr(tbObat.getValueAt(row, 29))), nowSafe);
+        Date dtResepRaw = parseWibDateTime(safeStr(tbObat.getValueAt(row, 21)));
+        Date dtAsserted = (dtResepRaw == null) ? dtBeri : clampToNowWib(dtResepRaw, nowSafe);
+        String dateAsserted = formatIsoWib(dtAsserted);
+
+        String statusRaw = safeStr(tbObat.getValueAt(row, 30));
+        String catCode = statusRaw.equalsIgnoreCase("Ranap") ? "inpatient" : "outpatient";
+        String catDisplay = statusRaw.equalsIgnoreCase("Ranap") ? "Inpatient" : "Outpatient";
+        String denomCode = escapeJson(safeStr(tbObat.getValueAt(row, 19)));
+        String denomSystem = escapeJson(safeStr(tbObat.getValueAt(row, 20)));
+
+        return "{" +
+            "\"resourceType\": \"MedicationStatement\"," +
+            "\"identifier\": [{" +
+                "\"system\": \"http://sys-ids.kemkes.go.id/medicationstatement/" + koneksiDB.IDSATUSEHAT() + "\"," +
+                "\"use\": \"official\"," +
+                "\"value\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 25)) + "-" + safeStr(tbObat.getValueAt(row, 11))) + "\"" +
+            "}]," +
+            "\"status\": \"completed\"," +
+            "\"category\": {" +
+                "\"coding\": [{" +
+                    "\"system\": \"http://terminology.hl7.org/CodeSystem/medication-statement-category\"," +
+                    "\"code\": \"" + catCode + "\"," +
+                    "\"display\": \"" + catDisplay + "\"" +
+                "}]" +
+            "}," +
+            "\"medicationReference\": {" +
+                "\"reference\": \"Medication/" + escapeJson(safeStr(tbObat.getValueAt(row, 23))) + "\"," +
+                "\"display\": \"" + escapeJson(obatDisplay) + "\"" +
+            "}," +
+            "\"subject\": {" +
+                "\"reference\": \"Patient/" + escapeJson(idPasien) + "\"," +
+                "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 4))) + "\"" +
+            "}," +
+            "\"dosage\": [{" +
+                "\"text\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 24))) + "\"," +
+                "\"timing\": {" +
+                    "\"repeat\": {" +
+                        "\"frequency\": " + freq + "," +
+                        "\"period\": 1," +
+                        "\"periodUnit\": \"d\"" +
+                    "}" +
+                "}," +
+                "\"route\": {" +
+                    "\"coding\": [{" +
+                        "\"system\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 17))) + "\"," +
+                        "\"code\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 16))) + "\"," +
+                        "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 18))) + "\"" +
+                    "}]" +
+                "}," +
+                "\"doseAndRate\": [{" +
+                    "\"doseQuantity\": {" +
+                        "\"value\": " + dose + "," +
+                        "\"unit\": \"" + denomCode + "\"," +
+                        "\"system\": \"" + denomSystem + "\"," +
+                        "\"code\": \"" + denomCode + "\"" +
+                    "}" +
+                "}]" +
+            "}]," +
+            "\"dateAsserted\": \"" + dateAsserted + "\"," +
+            "\"informationSource\": {" +
+                "\"reference\": \"Patient/" + escapeJson(idPasien) + "\"," +
+                "\"display\": \"" + escapeJson(safeStr(tbObat.getValueAt(row, 4))) + "\"" +
+            "}," +
+            "\"context\": {" +
+                "\"reference\": \"Encounter/" + escapeJson(safeStr(tbObat.getValueAt(row, 8))) + "\"" +
+            "}," +
+            "\"note\": [{\"text\": \"Pasien sudah memahami aturan pakai yang dijelaskan oleh petugas & Obat sudah diserahkan ke pasien\"}]" +
+        "}";
+    }
+
+    private String postResourceForId(String path, String payload, String label) {
+        try {
+            System.out.println("URL : " + link + path);
+            System.out.println("Request JSON [" + label + "] : " + payload);
+            HttpEntity entity = new HttpEntity(payload, headers);
+            String resp = api.getRest().exchange(link + path, HttpMethod.POST, entity, String.class).getBody();
+            System.out.println("Result JSON [" + label + "] : " + resp);
+            JsonNode node = mapper.readTree(resp).path("id");
+            return node.asText();
+        } catch (org.springframework.web.client.HttpClientErrorException ex) {
+            System.out.println("HTTP Error " + ex.getStatusCode().value() + " [" + label + "] - Response Body: " + ex.getResponseBodyAsString());
+            return "";
+        } catch (Exception e) {
+            System.out.println("Error [" + label + "] : " + e);
+            return "";
+        }
+    }
+
+    private boolean hasMedicationStatement(String noResep, String kodeBrng) {
+        String[] queries = new String[]{
+            "select 1 from satu_sehat_medicationstatement where no_resep=? and kode_brng=? limit 1",
+            "select 1 from satu_sehat_medicationstatement_racikan where no_resep=? and kode_brng=? limit 1"
+        };
+        for (String q : queries) {
+            try (PreparedStatement pst = koneksi.prepareStatement(q)) {
+                pst.setString(1, noResep);
+                pst.setString(2, kodeBrng);
+                try (ResultSet rst = pst.executeQuery()) {
+                    if (rst.next()) {
+                        return true;
+                    }
+                }
+            } catch (Exception ignored) {
+            }
+        }
+        return false;
+    }
+
+    private boolean hasMedicationAdministration(String noRawat, String waktuSimpan, String kodeBrng, String tglPemberian) {
+        try (PreparedStatement pst = koneksi.prepareStatement(
+                "select 1 from satu_sehat_medicationadministration " +
+                "where (no_rawat=? and waktu_simpan=? and slot_ke=1) " +
+                "   or (no_rawat=? and kode_brng=? and tgl_pemberian=?) limit 1")) {
+            pst.setString(1, noRawat);
+            pst.setString(2, waktuSimpan);
+            pst.setString(3, noRawat);
+            pst.setString(4, kodeBrng);
+            pst.setString(5, tglPemberian);
+            try (ResultSet rst = pst.executeQuery()) {
+                return rst.next();
+            }
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    private void prosesKirimAtauUpdate(boolean isUpdate) {
+        int selected = 0, sent = 0, autoReqSent = 0, autoAdminSent = 0, autoStmtSent = 0;
+        int skipMapping = 0, skipMedReq = 0, skipIdentitas = 0, failedApi = 0;
+        for (i = 0; i < tbObat.getRowCount(); i++) {
+            boolean checked = "true".equals(safeStr(tbObat.getValueAt(i, 0)));
+            String existingId = safeStr(tbObat.getValueAt(i, 26));
+            if (!checked || (isUpdate ? existingId.isEmpty() : !existingId.isEmpty())) {
+                continue;
+            }
+            selected++;
+
+            String noKtpPasien = safeStr(tbObat.getValueAt(i, 5));
+            String noKtpPraktisi = safeStr(tbObat.getValueAt(i, 7));
+            String idEncounter = safeStr(tbObat.getValueAt(i, 8));
+            if (noKtpPasien.isEmpty() || noKtpPraktisi.isEmpty() || idEncounter.isEmpty()) {
+                skipIdentitas++;
+                System.out.println("Skip [" + safeStr(tbObat.getValueAt(i, 2)) + "/" + safeStr(tbObat.getValueAt(i, 11)) + "]: KTP pasien/praktisi atau ID Encounter kosong");
+                continue;
+            }
+
+            String idMedication = safeStr(tbObat.getValueAt(i, 23));
+            String routeSystem = safeStr(tbObat.getValueAt(i, 17));
+            String routeCode = safeStr(tbObat.getValueAt(i, 16));
+            String denomSystem = safeStr(tbObat.getValueAt(i, 20));
+            String denomCode = safeStr(tbObat.getValueAt(i, 19));
+            if (idMedication.isEmpty() || routeSystem.isEmpty() || routeCode.isEmpty() || denomSystem.isEmpty() || denomCode.isEmpty()) {
+                skipMapping++;
+                System.out.println("Skip [" + safeStr(tbObat.getValueAt(i, 2)) + "/" + safeStr(tbObat.getValueAt(i, 11)) + "]: Mapping KFA / ID Medication / Route / Denominator belum lengkap");
+                continue;
+            }
+
+            try {
+                idpasien = safeStr(cekViaSatuSehat.tampilIDPasien(noKtpPasien));
+                iddokter = safeStr(cekViaSatuSehat.tampilIDParktisi(noKtpPraktisi));
+                if (idpasien.isEmpty() || iddokter.isEmpty()) {
+                    skipIdentitas++;
+                    System.out.println("Skip [" + safeStr(tbObat.getValueAt(i, 2)) + "/" + safeStr(tbObat.getValueAt(i, 11)) + "]: IHS Pasien/Praktisi tidak ditemukan");
+                    continue;
+                }
+
+                String noRawat = safeStr(tbObat.getValueAt(i, 2));
+                String noResep = safeStr(tbObat.getValueAt(i, 25));
+                String kodeBrng = safeStr(tbObat.getValueAt(i, 11));
+
+                headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_JSON);
+                headers.add("Authorization", "Bearer " + api.TokenSatuSehat());
+
+                idrequest = lookupMedicationRequestId(noResep, noRawat, kodeBrng);
+                if (idrequest.isEmpty() && !noResep.isEmpty()) {
+                    String reqJson = buildMedicationRequestJson(i, idpasien, iddokter);
+                    String newReqId = postResourceForId("/MedicationRequest", reqJson, "Auto-MedicationRequest");
+                    if (!newReqId.isEmpty()) {
+                        Sequel.menyimpantf2("satu_sehat_medicationrequest", "?,?,?", "Obat/Alkes", 3, new String[]{
+                            noResep, kodeBrng, newReqId
+                        });
+                        idrequest = newReqId;
+                        autoReqSent++;
+                    }
+                }
+                if (idrequest.isEmpty()) {
+                    skipMedReq++;
+                    System.out.println("Skip [" + noRawat + "/" + kodeBrng + "]: Auto-create MedicationRequest gagal / tidak memiliki no_resep");
+                    continue;
+                }
+
+                json = buildMedicationDispenseJson(i, isUpdate ? existingId : "", idpasien, iddokter, idrequest);
+                String endpoint = isUpdate ? link + "/MedicationDispense/" + existingId : link + "/MedicationDispense";
+                HttpMethod method = isUpdate ? HttpMethod.PUT : HttpMethod.POST;
+                System.out.println("URL : " + endpoint);
+                System.out.println("Request JSON : " + json);
+                requestEntity = new HttpEntity(json, headers);
+                try {
+                    json = api.getRest().exchange(endpoint, method, requestEntity, String.class).getBody();
+                } catch (org.springframework.web.client.HttpClientErrorException ex) {
+                    failedApi++;
+                    System.out.println("HTTP Error " + ex.getStatusCode().value() + " - Response Body: " + ex.getResponseBodyAsString());
+                    continue;
+                }
+                System.out.println("Result JSON : " + json);
+                root = mapper.readTree(json);
+                response = root.path("id");
+                if (!response.asText().equals("")) {
+                    boolean saved = isUpdate || Sequel.menyimpantf2("satu_sehat_medicationdispense", "?,?,?,?,?,?,?", "Obat/Alkes", 7, new String[]{
+                        noRawat, tbObat.getValueAt(i, 29).toString().substring(0, 10), tbObat.getValueAt(i, 29).toString().substring(11, 19),
+                        kodeBrng, tbObat.getValueAt(i, 27).toString(), tbObat.getValueAt(i, 28).toString(), response.asText()
+                    });
+                    if (saved) {
+                        if (!isUpdate) {
+                            tbObat.setValueAt(response.asText(), i, 26);
+                        }
+                        tbObat.setValueAt(false, i, 0);
+                        sent++;
+
+                        if (!isUpdate) {
+                            String waktuValidasi = safeStr(tbObat.getValueAt(i, 29));
+                            String tglBeri = waktuValidasi.length() >= 10 ? waktuValidasi.substring(0, 10) : "";
+                            String jamBeri = waktuValidasi.length() >= 19 ? waktuValidasi.substring(11, 19) : "00:00:00";
+
+                            if (!tglBeri.isEmpty() && !hasMedicationAdministration(noRawat, waktuValidasi, kodeBrng, tglBeri)) {
+                                String[] signa = parseSigna(safeStr(tbObat.getValueAt(i, 24)));
+                                String adminJson = SatuSehatKirimMedicationAdministration.buildMedicationAdministrationPayload(
+                                        "", noRawat, waktuValidasi, "1",
+                                        tglBeri, jamBeri, safeStr(tbObat.getValueAt(i, 30)),
+                                        idMedication, safeStr(tbObat.getValueAt(i, 9)), safeStr(tbObat.getValueAt(i, 10)), safeStr(tbObat.getValueAt(i, 12)),
+                                        idpasien, safeStr(tbObat.getValueAt(i, 4)), idEncounter,
+                                        iddokter, safeStr(tbObat.getValueAt(i, 6)), idrequest,
+                                        signa[1], safeStr(tbObat.getValueAt(i, 24)), "",
+                                        routeCode, routeSystem, safeStr(tbObat.getValueAt(i, 18)),
+                                        denomCode, denomSystem
+                                );
+                                String newAdminId = postResourceForId("/MedicationAdministration", adminJson, "Auto-MedicationAdministration");
+                                if (!newAdminId.isEmpty()) {
+                                    try (PreparedStatement psAdm = koneksi.prepareStatement(
+                                            "insert into satu_sehat_medicationadministration " +
+                                            "(no_rawat, waktu_simpan, tgl_pemberian, slot_ke, kode_brng, jam_pemberian, id_medicationadministration, tgl_kirim) " +
+                                            "values (?,?,?,1,?,?,?,now()) " +
+                                            "on duplicate key update kode_brng=values(kode_brng), jam_pemberian=values(jam_pemberian), " +
+                                            "id_medicationadministration=values(id_medicationadministration), tgl_kirim=now()")) {
+                                        psAdm.setString(1, noRawat);
+                                        psAdm.setString(2, waktuValidasi);
+                                        psAdm.setString(3, tglBeri);
+                                        psAdm.setString(4, kodeBrng);
+                                        psAdm.setString(5, jamBeri);
+                                        psAdm.setString(6, newAdminId);
+                                        psAdm.executeUpdate();
+                                        autoAdminSent++;
+                                    } catch (Exception exAdm) {
+                                        System.out.println("Gagal simpan auto MedicationAdministration: " + exAdm.getMessage());
+                                    }
+                                }
+                            }
+
+                            if (!noResep.isEmpty() && !hasMedicationStatement(noResep, kodeBrng)) {
+                                String stmtJson = buildMedicationStatementJson(i, idpasien);
+                                String newStmtId = postResourceForId("/MedicationStatement", stmtJson, "Auto-MedicationStatement");
+                                if (!newStmtId.isEmpty()) {
+                                    Sequel.menyimpantf2("satu_sehat_medicationstatement", "?,?,?", "Obat/Alkes", 3, new String[]{
+                                        noResep, kodeBrng, newStmtId
+                                    });
+                                    autoStmtSent++;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    failedApi++;
+                }
+            } catch (Exception e) {
+                failedApi++;
+                System.out.println("Notifikasi Bridging : " + e);
+            }
+        }
+        if (selected > 0) {
+            StringBuilder msg = new StringBuilder();
+            msg.append(isUpdate ? "Update" : "Kirim").append(" MedicationDispense selesai:\n");
+            msg.append("- MedicationDispense Berhasil: ").append(sent).append("\n");
+            if (autoReqSent > 0) {
+                msg.append("- Auto-create MedicationRequest: ").append(autoReqSent).append("\n");
+            }
+            if (autoAdminSent > 0) {
+                msg.append("- Auto-kirim MedicationAdministration: ").append(autoAdminSent).append("\n");
+            }
+            if (autoStmtSent > 0) {
+                msg.append("- Auto-kirim MedicationStatement: ").append(autoStmtSent).append("\n");
+            }
+            if (skipMedReq > 0) {
+                msg.append("- Dilewati (gagal/tanpa MedicationRequest): ").append(skipMedReq).append("\n");
+            }
+            if (skipMapping > 0) {
+                msg.append("- Dilewati (obat belum mapping KFA / kirim Medication): ").append(skipMapping).append("\n");
+            }
+            if (skipIdentitas > 0) {
+                msg.append("- Dilewati (IHS Pasien / Praktisi / Encounter kosong): ").append(skipIdentitas).append("\n");
+            }
+            if (failedApi > 0) {
+                msg.append("- Gagal respon API Satu Sehat: ").append(failedApi).append(" (lihat log console)");
+            }
+            JOptionPane.showMessageDialog(null, msg.toString());
+        }
+    }
+
+    private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        prosesKirimAtauUpdate(false);
+    }
 
     private void ppPilihSemuaActionPerformed(java.awt.event.ActionEvent evt) {                                             
         for(i=0;i<tbObat.getRowCount();i++){
@@ -907,167 +1392,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
     }                                                  
 
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {                                          
-        for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,7).toString().equals(""))&&(!tbObat.getValueAt(i,26).toString().equals(""))){
-                try {
-                    idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
-                    iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,7).toString());
-                    // FIX: parse signa dengan format "FREKUENSIxDOSE"
-                    arrSplit = tbObat.getValueAt(i,24).toString().toLowerCase().split("x");
-                    signa1="1"; // dose per minum
-                    signa2="1"; // frekuensi per hari
-                    try {
-                        if(!arrSplit[0].replaceAll("[^0-9.]+", "").equals("")){
-                            signa2=arrSplit[0].replaceAll("[^0-9.]+", ""); // frekuensi = bagian kiri "x"
-                        }
-                    } catch (Exception e) {
-                        signa2="1";
-                    }
-                    try {
-                        if(!arrSplit[1].replaceAll("[^0-9.]+", "").equals("")){
-                            signa1=arrSplit[1].replaceAll("[^0-9.]+", ""); // dose = bagian kanan "x"
-                        }
-                    } catch (Exception e) {
-                        signa1="1";
-                    } 
-                    
-                    try{
-                        headers = new HttpHeaders();
-                        headers.setContentType(MediaType.APPLICATION_JSON);
-                        headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
-                        
-                        // FIX: identifier[0].value pakai no_resep+"-"+kode_brng (konsisten dengan POST)
-                        String identifierDispense = tbObat.getValueAt(i,25).toString()+"-"+tbObat.getValueAt(i,11).toString();
-                        
-                        // FIX: bersihkan obat_display
-                        String obatDisplay = tbObat.getValueAt(i,12).toString().trim();
-                        if(obatDisplay.length() > 250) obatDisplay = obatDisplay.substring(0, 250);
-                        
-                        // FIX: bersihkan timestamp
-                        String tsBeri = tbObat.getValueAt(i,29).toString().trim().replaceAll(" ","T");
-                        if(tsBeri.contains(".")) tsBeri = tsBeri.substring(0, tsBeri.indexOf("."));
-                        String tsResep = tbObat.getValueAt(i,21).toString().trim().replaceAll(" ","T");
-                        if(tsResep.contains(".")) tsResep = tsResep.substring(0, tsResep.indexOf("."));
-                        if(tsResep.startsWith("null") || tsResep.trim().isEmpty() || tsResep.startsWith("0000")) {
-                            tsResep = tsBeri;
-                        }
-                        
-                        json = "{" +
-                                    "\"resourceType\": \"MedicationDispense\"," +
-                                    "\"id\": \""+tbObat.getValueAt(i,26).toString()+"\"," +
-                                    "\"identifier\": [" +
-                                        "{" +
-                                            "\"system\": \"http://sys-ids.kemkes.go.id/medicationdispense/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                            "\"use\": \"official\"," +
-                                            "\"value\": \""+tbObat.getValueAt(i,25).toString()+"\"" +
-                                        "}," +
-                                        "{" +
-                                            "\"system\": \"http://sys-ids.kemkes.go.id/medicationdispense-item/"+koneksiDB.IDSATUSEHAT()+"\"," +
-                                            "\"use\": \"official\"," +
-                                            "\"value\": \""+tbObat.getValueAt(i,11).toString()+"\"" +
-                                        "}" +
-                                    "]," +
-                                    "\"status\": \"completed\"," +
-                                    "\"category\": {" +
-                                        "\"coding\": [" +
-                                            "{" +
-                                                "\"system\": \"http://terminology.hl7.org/fhir/CodeSystem/medicationdispense-category\"," +
-                                                "\"code\": \""+tbObat.getValueAt(i,30).toString().replaceAll("Ralan","outpatient").replaceAll("Ranap","inpatient")+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,30).toString().replaceAll("Ralan","Outpatient").replaceAll("Ranap","Inpatient")+"\"" +
-                                            "}" +
-                                        "]" +
-                                    "}," +
-                                    "\"medicationReference\": {" +
-                                        "\"reference\": \"Medication/"+tbObat.getValueAt(i,23).toString()+"\"," +
-                                        "\"display\": \""+obatDisplay+"\"" +
-                                    "}," +
-                                    "\"subject\": {" +
-                                        "\"reference\": \"Patient/"+idpasien+"\"," +
-                                        "\"display\": \""+tbObat.getValueAt(i,4).toString()+"\"" +
-                                    "}," +
-                                    "\"context\": {" +
-                                        "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
-                                    "}," +
-                                    "\"performer\": [" +
-                                        "{" +
-                                            "\"actor\": {" +
-                                                "\"reference\": \"Practitioner/"+iddokter+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
-                                            "}" +
-                                        "}" +
-                                    "],"+
-                                    (tbObat.getValueAt(i,31).toString().trim().equals("")?"":
-                                        "\"location\": {" +
-                                            "\"reference\": \"Location/"+tbObat.getValueAt(i,31).toString().trim()+"\"," +
-                                            "\"display\": \""+(tbObat.getValueAt(i,32).toString().trim().equals("")?"Depo Farmasi":tbObat.getValueAt(i,32).toString().trim())+"\"" +
-                                        "},"
-                                    )+
-                                    "\"quantity\": {" +
-                                        "\"value\": "+tbObat.getValueAt(i,22).toString()+"," +
-                                        "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                        "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                        "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
-                                    "}," +
-                                    "\"whenPrepared\": \""+tsResep+"Z\"," +
-                                    "\"whenHandedOver\": \""+tsBeri+"Z\","+
-                                    "\"dosageInstruction\": [" +
-                                        "{" +
-                                            "\"sequence\": 1," +
-                                            "\"text\": \""+tbObat.getValueAt(i,24).toString()+"\"," +
-                                            "\"timing\": {" +
-                                                "\"repeat\": {" +
-                                                    "\"frequency\": "+signa2+"," +
-                                                    "\"period\": 1," +
-                                                    "\"periodUnit\": \"d\"" +
-                                                "}" +
-                                            "}," +
-                                            "\"route\": {" +
-                                                "\"coding\": [" +
-                                                    "{" +
-                                                        "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
-                                                        "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                        "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
-                                                    "}" +
-                                                "]" +
-                                            "}," +
-                                            "\"doseAndRate\": [" +
-                                                "{" +
-                                                    "\"doseQuantity\": {" +
-                                                        "\"value\": "+signa1+"," +
-                                                        "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                                        "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                                        "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
-                                                    "}" +
-                                                "}" +
-                                            "]" +
-                                        "}" +
-                                    "]" +
-                                "}";
-                        System.out.println("URL : "+link+"/MedicationDispense/"+tbObat.getValueAt(i,26).toString());
-                        System.out.println("Request JSON : "+json);
-                        requestEntity = new HttpEntity(json,headers);
-                        // FIX: tangkap response body error agar kelihatan detail 400-nya di console
-                        try {
-                            json=api.getRest().exchange(link+"/MedicationDispense/"+tbObat.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
-                        } catch (org.springframework.web.client.HttpClientErrorException ex) {
-                            System.out.println("HTTP Error "+ex.getStatusCode().value()+" - Response Body: "+ex.getResponseBodyAsString());
-                            continue;
-                        }
-                        System.out.println("Result JSON : "+json);
-                        // FIX: update DB lokal setelah PUT berhasil (sebelumnya tidak ada update DB)
-                        root = mapper.readTree(json);
-                        response = root.path("id");
-                        if(!response.asText().equals("")){
-                            tbObat.setValueAt(false,i,0);
-                        }
-                    }catch(Exception e){
-                        System.out.println("Notifikasi Bridging : "+e);
-                    }
-                } catch (Exception e) {
-                    System.out.println("Notifikasi : "+e);
-                }
-            }
-        }
+        prosesKirimAtauUpdate(true);
     }                                         
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {                                       
@@ -1181,6 +1506,31 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                     + "and satu_sehat_medication_batch.no_faktur=detail_pemberian_obat.no_faktur "
                     : "";
 
+            String resepMatchExpr =
+                    "coalesce(" +
+                    "(select ro.no_resep from resep_obat ro " +
+                    " where ro.no_rawat=detail_pemberian_obat.no_rawat " +
+                    "   and ro.tgl_perawatan=detail_pemberian_obat.tgl_perawatan " +
+                    "   and ro.jam=detail_pemberian_obat.jam " +
+                    " order by ro.no_resep desc limit 1), " +
+                    "(select ro.no_resep from resep_obat ro " +
+                    " inner join resep_dokter rd on rd.no_resep=ro.no_resep " +
+                    " where ro.no_rawat=detail_pemberian_obat.no_rawat " +
+                    "   and rd.kode_brng=detail_pemberian_obat.kode_brng " +
+                    " order by ro.tgl_peresepan desc, ro.jam_peresepan desc, ro.no_resep desc limit 1), " +
+                    "(select ro.no_resep from resep_obat ro " +
+                    " inner join resep_dokter_racikan_detail rdr on rdr.no_resep=ro.no_resep " +
+                    " where ro.no_rawat=detail_pemberian_obat.no_rawat " +
+                    "   and rdr.kode_brng=detail_pemberian_obat.kode_brng " +
+                    " order by ro.tgl_peresepan desc, ro.jam_peresepan desc, ro.no_resep desc limit 1)" +
+                    ")";
+            String aturanExpr =
+                    "ifnull((select ap.aturan from aturan_pakai ap " +
+                    " where ap.no_rawat=detail_pemberian_obat.no_rawat " +
+                    "   and ap.kode_brng=detail_pemberian_obat.kode_brng " +
+                    " order by (ap.tgl_perawatan=detail_pemberian_obat.tgl_perawatan and ap.jam=detail_pemberian_obat.jam) desc, " +
+                    "          ap.tgl_perawatan desc, ap.jam desc limit 1), '') as aturan,";
+
             // === QUERY RALAN ===
             ps=koneksi.prepareStatement(
                    "select reg_periksa.tgl_registrasi,reg_periksa.jam_reg,reg_periksa.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,"+
@@ -1195,7 +1545,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                    "ifnull(satu_sehat_mapping_obat.denominator_system,'') as denominator_system,"+
                    "resep_obat.tgl_peresepan,resep_obat.jam_peresepan,detail_pemberian_obat.jml,"+
                    idMedSelect+
-                   "ifnull(aturan_pakai.aturan,'') as aturan,resep_obat.no_resep,"+
+                   aturanExpr+"resep_obat.no_resep,"+
                    "ifnull(satu_sehat_medicationdispense.id_medicationdispanse,'') as id_medicationdispanse,"+
                    "detail_pemberian_obat.no_batch,detail_pemberian_obat.no_faktur,"+
                    "detail_pemberian_obat.tgl_perawatan,detail_pemberian_obat.jam,"+
@@ -1203,12 +1553,10 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                    "ifnull(bangsal.nm_bangsal,'') as nm_bangsal "+
                    "from reg_periksa "+
                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                   "inner join resep_obat on reg_periksa.no_rawat=resep_obat.no_rawat "+
-                   "inner join pegawai on resep_obat.kd_dokter=pegawai.nik "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
-                   "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=resep_obat.no_rawat "+
-                   "left join aturan_pakai on detail_pemberian_obat.no_rawat=aturan_pakai.no_rawat "+
-                   "and detail_pemberian_obat.kode_brng=aturan_pakai.kode_brng "+
+                   "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat "+
+                   "inner join resep_obat on resep_obat.no_resep="+resepMatchExpr+" "+
+                   "inner join pegawai on resep_obat.kd_dokter=pegawai.nik "+
                    "left join satu_sehat_mapping_obat on satu_sehat_mapping_obat.kode_brng=detail_pemberian_obat.kode_brng "+
                    "left join bangsal on bangsal.kd_bangsal=detail_pemberian_obat.kd_bangsal "+
                    "left join satu_sehat_mapping_lokasi_depo_farmasi on satu_sehat_mapping_lokasi_depo_farmasi.kd_bangsal=bangsal.kd_bangsal "+
@@ -1275,25 +1623,22 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                    "ifnull(satu_sehat_mapping_obat.denominator_system,'') as denominator_system,"+
                    "resep_obat.tgl_peresepan,resep_obat.jam_peresepan,detail_pemberian_obat.jml,"+
                    idMedSelect+
-                   "ifnull(aturan_pakai.aturan,'') as aturan,resep_obat.no_resep,"+
+                   aturanExpr+"resep_obat.no_resep,"+
                    "ifnull(satu_sehat_medicationdispense.id_medicationdispanse,'') as id_medicationdispanse,"+
                    "detail_pemberian_obat.no_batch,detail_pemberian_obat.no_faktur,"+
                    "detail_pemberian_obat.tgl_perawatan,detail_pemberian_obat.jam,"+
-                   "coalesce(nullif(satu_sehat_mapping_lokasi_depo_farmasi.id_lokasi_satusehat,''), nullif(satu_sehat_mapping_lokasi_ranap.id_lokasi_satusehat,''), '') as id_lokasi_satusehat,"+
+                   "coalesce(nullif(satu_sehat_mapping_lokasi_depo_farmasi.id_lokasi_satusehat,''), nullif(kamar_terakhir.id_lokasi_satusehat,''), '') as id_lokasi_satusehat,"+
                    "ifnull(bangsal.nm_bangsal,'') as nm_bangsal "+
                    "from reg_periksa "+
                    "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                   "inner join resep_obat on reg_periksa.no_rawat=resep_obat.no_rawat "+
-                   "inner join pegawai on resep_obat.kd_dokter=pegawai.nik "+
                    "inner join satu_sehat_encounter on satu_sehat_encounter.no_rawat=reg_periksa.no_rawat "+
-                   "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=resep_obat.no_rawat "+
-                   "left join aturan_pakai on detail_pemberian_obat.no_rawat=aturan_pakai.no_rawat "+
-                   "and detail_pemberian_obat.kode_brng=aturan_pakai.kode_brng "+
+                   "inner join detail_pemberian_obat on detail_pemberian_obat.no_rawat=reg_periksa.no_rawat "+
+                   "inner join resep_obat on resep_obat.no_resep="+resepMatchExpr+" "+
+                   "inner join pegawai on resep_obat.kd_dokter=pegawai.nik "+
                    "left join satu_sehat_mapping_obat on satu_sehat_mapping_obat.kode_brng=detail_pemberian_obat.kode_brng "+
                    "left join bangsal on bangsal.kd_bangsal=detail_pemberian_obat.kd_bangsal "+
                    "left join satu_sehat_mapping_lokasi_depo_farmasi on satu_sehat_mapping_lokasi_depo_farmasi.kd_bangsal=bangsal.kd_bangsal "+
-                   "left join (select no_rawat, max(kd_kamar) as kd_kamar from kamar_inap group by no_rawat) as kamar_terakhir on kamar_terakhir.no_rawat=reg_periksa.no_rawat "+
-                   "left join satu_sehat_mapping_lokasi_ranap on satu_sehat_mapping_lokasi_ranap.kd_kamar=kamar_terakhir.kd_kamar "+
+                   "left join (select ki.no_rawat, substring_index(group_concat(mr.id_lokasi_satusehat order by ki.tgl_masuk desc, ki.jam_masuk desc separator ','), ',', 1) as id_lokasi_satusehat from kamar_inap ki inner join satu_sehat_mapping_lokasi_ranap mr on mr.kd_kamar=ki.kd_kamar where ifnull(mr.id_lokasi_satusehat,'')<>'' group by ki.no_rawat) as kamar_terakhir on kamar_terakhir.no_rawat=reg_periksa.no_rawat "+
                    joinMedBatch+
                    "left join satu_sehat_medication on satu_sehat_medication.kode_brng=detail_pemberian_obat.kode_brng "+
                    "left join satu_sehat_medicationdispense on satu_sehat_medicationdispense.no_rawat=detail_pemberian_obat.no_rawat "+
