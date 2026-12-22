@@ -1,2 +1,4 @@
 /build/
 /dist/
+/lib/jfxwebkit.dll
+/lib/rt.jar
