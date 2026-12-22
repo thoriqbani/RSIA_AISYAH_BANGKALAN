@@ -64,6 +64,7 @@ public final class SatuSehatKirimImagingStudy extends javax.swing.JDialog {
         this.setLocation(10, 2);
         setSize(1024, 674);
         ensureRadiologiUsgTable();
+        initUploadJpgButton();
 
         tabMode = new DefaultTableModel(null, new String[]{
             "P", "No.Rawat", "No.RM", "Nama Pasien", "No.KTP Pasien", "Status Rawat", "ID Encounter",
@@ -1209,6 +1210,60 @@ public final class SatuSehatKirimImagingStudy extends javax.swing.JDialog {
     public void isCek() {
         BtnKirim.setEnabled(akses.getsatu_sehat_kirim_imagingstudy());
         BtnCetak.setEnabled(akses.getsatu_sehat_kirim_imagingstudy());
+        if (BtnUploadJpg != null) {
+            BtnUploadJpg.setEnabled(akses.getsatu_sehat_kirim_imagingstudy() || akses.getperiksa_radiologi());
+        }
+    }
+
+    private widget.Button BtnUploadJpg;
+
+    private void initUploadJpgButton() {
+        BtnUploadJpg = new widget.Button();
+        BtnUploadJpg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png")));
+        BtnUploadJpg.setMnemonic('U');
+        BtnUploadJpg.setText("Upload JPG/PNG");
+        BtnUploadJpg.setToolTipText("Konversi JPG/PNG hasil Radiologi/USG non-DICOM ke Orthanc (Alt+U)");
+        BtnUploadJpg.setName("BtnUploadJpg");
+        BtnUploadJpg.setPreferredSize(new java.awt.Dimension(135, 30));
+        BtnUploadJpg.addActionListener(evt -> bukaUploadJpg());
+        panelGlass8.add(BtnUploadJpg, 3);
+
+        javax.swing.JMenuItem ppUploadJpg = new javax.swing.JMenuItem();
+        ppUploadJpg.setBackground(new java.awt.Color(255, 255, 254));
+        ppUploadJpg.setFont(new java.awt.Font("Tahoma", 0, 11));
+        ppUploadJpg.setForeground(new java.awt.Color(50, 50, 50));
+        ppUploadJpg.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/plus_16.png")));
+        ppUploadJpg.setText("Upload JPG/PNG ke Orthanc");
+        ppUploadJpg.setPreferredSize(new java.awt.Dimension(190, 26));
+        ppUploadJpg.addActionListener(evt -> bukaUploadJpg());
+        jPopupMenu1.add(ppUploadJpg);
+    }
+
+    private void bukaUploadJpg() {
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        try {
+            DlgInputHasilRadiologiLuar dlg = new DlgInputHasilRadiologiLuar(null, true);
+            dlg.isCek();
+            int row = tbObat.getSelectedRow();
+            if (row >= 0) {
+                dlg.setDataAwal(
+                    String.valueOf(tbObat.getValueAt(row, 1)),
+                    String.valueOf(tbObat.getValueAt(row, 2)),
+                    String.valueOf(tbObat.getValueAt(row, 3)),
+                    String.valueOf(tbObat.getValueAt(row, 11)),
+                    String.valueOf(tbObat.getValueAt(row, 8)),
+                    String.valueOf(tbObat.getValueAt(row, 7)),
+                    String.valueOf(tbObat.getValueAt(row, 13)),
+                    String.valueOf(tbObat.getValueAt(row, 14))
+                );
+            }
+            dlg.setSize(internalFrame1.getWidth() - 40, internalFrame1.getHeight() - 40);
+            dlg.setLocationRelativeTo(internalFrame1);
+            dlg.setVisible(true);
+            tampil();
+        } finally {
+            this.setCursor(Cursor.getDefaultCursor());
+        }
     }
 
     public JTable getTable() {

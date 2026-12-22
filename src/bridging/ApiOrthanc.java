@@ -285,6 +285,29 @@ public class ApiOrthanc {
         }
     }
 
+    public JsonNode KirimInstance(byte[] dicomBytes){
+        root = null;
+        if(dicomBytes == null || dicomBytes.length == 0){
+            return null;
+        }
+        System.out.println("Percobaan Kirim Instance DICOM ke Orthanc, ukuran : "+dicomBytes.length+" bytes");
+        try{
+            headers = new HttpHeaders();
+            headers.add("Authorization", "Basic "+authEncrypt);
+            headers.setContentType(MediaType.valueOf("application/dicom"));
+            requestEntity = new HttpEntity(dicomBytes,headers);
+            String url = koneksiDB.URLORTHANC()+":"+koneksiDB.PORTORTHANC()+"/instances";
+            System.out.println("URL : "+url);
+            requestJson=getRest().exchange(url, HttpMethod.POST, requestEntity, String.class).getBody();
+            System.out.println("Result JSON : "+requestJson);
+            root = mapper.readTree(requestJson);
+        }catch(Exception e){
+            System.out.println("Notifikasi KirimInstance : "+e);
+            root = null;
+        }
+        return root;
+    }
+
     public JsonNode AmbilDetailStudy(String studyId){
         try{
             headers = new HttpHeaders();

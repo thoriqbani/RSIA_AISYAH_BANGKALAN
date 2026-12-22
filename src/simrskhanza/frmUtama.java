@@ -458,6 +458,7 @@ import bridging.InhealthMapingPoli;
 import bridging.InhealthTagihan;
 import bridging.InhealthTindakanLaborat;
 import bridging.InhealthTindakanOperasi;
+import bridging.DlgInputHasilRadiologiLuar;
 import bridging.InhealthTindakanRadiologi;
 import bridging.InhealthTindakanRalan;
 import bridging.InhealthTindakanRanap;
@@ -484,6 +485,9 @@ import bridging.SatuSehatKirimDiagnosticReportLabMB;
 import bridging.SatuSehatKirimDiagnosticReportLabPK;
 import bridging.SatuSehatKirimDiagnosticReportRadiologi;
 import bridging.SatuSehatKirimDiet;
+import bridging.SatuSehatKirimGizi;
+import bridging.SatuSehatKirimNutritionOrder;
+import bridging.SatuSehatMapingDiet;
 import bridging.SatuSehatKirimEncounter;
 import bridging.SatuSehatKirimMedication;
 import bridging.SatuSehatKirimMedicationDispense;
@@ -10205,19 +10209,44 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }//GEN-LAST:event_MnBelumDatang1ActionPerformed
 
+    private widget.ButtonBig btnInputHasilRadiologiLuar;
+
     private void btnToolRadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnToolRadActionPerformed
         isTutup();
         FlayMenu.removeAll();        
         FlayMenu.add(btnPermintaanRadiologi);
         FlayMenu.add(btnPeriksaRadiologi);
+        if (btnInputHasilRadiologiLuar == null) {
+            btnInputHasilRadiologiLuar = new widget.ButtonBig();
+            btnInputHasilRadiologiLuar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/Icon-Radiologi.png")));
+            btnInputHasilRadiologiLuar.setText("Upload JPG/PNG Radiologi/USG");
+            btnInputHasilRadiologiLuar.setIconTextGap(0);
+            btnInputHasilRadiologiLuar.setName("btnInputHasilRadiologiLuar");
+            btnInputHasilRadiologiLuar.setPreferredSize(new java.awt.Dimension(200, 90));
+            btnInputHasilRadiologiLuar.addActionListener(e -> btnInputHasilRadiologiLuarActionPerformed(e));
+        }
+        FlayMenu.add(btnInputHasilRadiologiLuar);
         if((akses.getpermintaan_radiologi()==true)||(akses.getperiksa_radiologi()==true)){
             btnPermintaanRadiologi.setEnabled(true);
         }else{
             btnPermintaanRadiologi.setEnabled(akses.getpermintaan_radiologi());
         }
         btnPeriksaRadiologi.setEnabled(akses.getperiksa_radiologi());
+        btnInputHasilRadiologiLuar.setEnabled(akses.getperiksa_radiologi() || akses.getsatu_sehat_kirim_imagingstudy());
         FlayMenu.setVisible(true); 
     }//GEN-LAST:event_btnToolRadActionPerformed
+
+    private void btnInputHasilRadiologiLuarActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        DlgInputHasilRadiologiLuar aplikasi = new DlgInputHasilRadiologiLuar(this, false);
+        aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        DlgHome.dispose();
+        this.setCursor(Cursor.getDefaultCursor());
+    }
 
     private void btnBarcodeRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBarcodeRalanActionPerformed
         isTutup();
@@ -21022,6 +21051,42 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         this.setCursor(Cursor.getDefaultCursor());
     }
     
+    private void btnKirimNutritionOrderSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimNutritionOrder aplikasi=new SatuSehatKirimNutritionOrder(this,false);
+        aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
+    private void btnKirimGiziSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatKirimGizi aplikasi=new SatuSehatKirimGizi(this,false);
+        aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
+    private void btnMappingDietSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
+        isTutup();
+        DlgHome.dispose();
+        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+        SatuSehatMapingDiet aplikasi=new SatuSehatMapingDiet(this,false);
+        aplikasi.isCek();
+        aplikasi.setSize(PanelUtama.getWidth(), PanelUtama.getHeight());
+        aplikasi.setLocationRelativeTo(PanelUtama);
+        aplikasi.setVisible(true);
+        this.setCursor(Cursor.getDefaultCursor());
+    }
+    
     private void btnMappingObatSatuSehatActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();
         DlgHome.dispose();
@@ -24801,7 +24866,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             btnPenilaianAwalMedisRalanIGDPsikiatri,btnBPJSReferensiSettingPPKApotek,btnBPJSReferensiObatApotek,btnPembayaranBankMandiri,btnBPJSMapingObatApotek,
             btnPenilaianUlangNyeri,btnPenilaianTerapiWicara,btnPengkajianRestrain,btnBPJSKunjunganSEPApotek,btnBPJSMonitoringKlaimApotek,btnPenilaianAwalMedisRalanParu,
             btnBPJSDaftarPelayananObatApotek,btnCatatanKeperawatanRalan,btnCatatanPersalinan,btnSkorAldrettePascaAnestesi,btnSkorStewardPascaAnestesi,
-            btnSkorBromagePascaAnestesi,btnPenilaianPreInduksi,btnHasilUSGUrologi,btnHasilUSGGynecologi,btnHasilPemeriksaanEKG,btnKirimDietSatuSehat,btnMappingObatSatuSehat,
+            btnSkorBromagePascaAnestesi,btnPenilaianPreInduksi,btnHasilUSGUrologi,btnHasilUSGGynecologi,btnHasilPemeriksaanEKG,btnKirimDietSatuSehat,btnKirimNutritionOrderSatuSehat,btnKirimGiziSatuSehat,btnMappingDietSatuSehat,btnMappingObatSatuSehat,
             btnRingkasanPengadaanDapur,btnKirimMedicationSatuSehat,btnKirimMedicationRequestSatuSehat,btnPenatalaksanaanTerapiOkupasi,btnKirimMedicationDispenseSatuSehat,
             btnHasilUSGNeonatus,btnHasilEndoskopiFaringLaring,btnMappingRadiologiSatuSehat,btnKirimServiceRequestRadiologiSatuSehat,btnHasilEndoskopiHidung,btnKirimSpecimenRadiologiSatuSehat,
             btnMasterMasalahKeperawatanNeonatus,btnMasterRencanaKeperawatanNeonatus,btnPenilaianAwalKeperawatanRanapNeonatus,btnKirimObservationRadiologiSatuSehat,
@@ -28298,6 +28363,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             
             if(akses.getsatu_sehat_kirim_diet()==true){
                 Panelmenu.add(btnKirimDietSatuSehat);
+                jmlmenu++;
+                Panelmenu.add(btnKirimNutritionOrderSatuSehat);
+                jmlmenu++;
+                Panelmenu.add(btnKirimGiziSatuSehat);
+                jmlmenu++;
+                Panelmenu.add(btnMappingDietSatuSehat);
                 jmlmenu++;
             }
             
@@ -34522,6 +34593,12 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
         
         if(akses.getsatu_sehat_kirim_diet()==true){
             Panelmenu.add(btnKirimDietSatuSehat);
+            jmlmenu++;
+            Panelmenu.add(btnKirimNutritionOrderSatuSehat);
+            jmlmenu++;
+            Panelmenu.add(btnKirimGiziSatuSehat);
+            jmlmenu++;
+            Panelmenu.add(btnMappingDietSatuSehat);
             jmlmenu++;
         }
         
@@ -42057,7 +42134,19 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
             if(btnKirimDietSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
                 Panelmenu.add(btnKirimDietSatuSehat);
                 jmlmenu++;
-            }                
+            }
+            if(btnKirimNutritionOrderSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnKirimNutritionOrderSatuSehat);
+                jmlmenu++;
+            }
+            if(btnKirimGiziSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnKirimGiziSatuSehat);
+                jmlmenu++;
+            }
+            if(btnMappingDietSatuSehat.getText().toLowerCase().trim().contains(TCari.getText().toLowerCase().trim())){
+                Panelmenu.add(btnMappingDietSatuSehat);
+                jmlmenu++;
+            }
         }
         
         if(akses.getsatu_sehat_kirim_clinicalimpression()==true){
@@ -51690,6 +51779,30 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     }
     
     private void initKhanza2() {
+        btnKirimNutritionOrderSatuSehat = new widget.ButtonBig();
+        btnKirimNutritionOrderSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnKirimNutritionOrderSatuSehat.setText("Kirim NutritionOrder Satu Sehat");
+        btnKirimNutritionOrderSatuSehat.setIconTextGap(0);
+        btnKirimNutritionOrderSatuSehat.setName("btnKirimNutritionOrderSatuSehat"); 
+        btnKirimNutritionOrderSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnKirimNutritionOrderSatuSehat.addActionListener(this::btnKirimNutritionOrderSatuSehatActionPerformed);
+        
+        btnKirimGiziSatuSehat = new widget.ButtonBig();
+        btnKirimGiziSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnKirimGiziSatuSehat.setText("Kirim Gizi (ADIME) Satu Sehat");
+        btnKirimGiziSatuSehat.setIconTextGap(0);
+        btnKirimGiziSatuSehat.setName("btnKirimGiziSatuSehat"); 
+        btnKirimGiziSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnKirimGiziSatuSehat.addActionListener(this::btnKirimGiziSatuSehatActionPerformed);
+        
+        btnMappingDietSatuSehat = new widget.ButtonBig();
+        btnMappingDietSatuSehat.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/satusehat.png")));
+        btnMappingDietSatuSehat.setText("Mapping Diet Satu Sehat");
+        btnMappingDietSatuSehat.setIconTextGap(0);
+        btnMappingDietSatuSehat.setName("btnMappingDietSatuSehat"); 
+        btnMappingDietSatuSehat.setPreferredSize(new java.awt.Dimension(200, 90));
+        btnMappingDietSatuSehat.addActionListener(this::btnMappingDietSatuSehatActionPerformed);
+        
         btnHasilPemeriksaanECHOPediatrik = new widget.ButtonBig();
         btnHasilPemeriksaanECHOPediatrik.setIcon(new javax.swing.ImageIcon(getClass().getResource("/48x48/2104702_beat_health_healthcare_heart_heartbeat_icon.png")));
         btnHasilPemeriksaanECHOPediatrik.setText("Hasil Pemeriksaan ECHO Pediatrik");

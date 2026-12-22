@@ -783,9 +783,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                 "\"route\": {" +
                                                     "\"coding\": [" +
                                                         "{" +
-                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
-                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
+                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString().trim()+"\"," +
+                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString().trim()+"\"," +
+                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString().trim()+"\"" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -828,6 +828,8 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                     tbObat.setValueAt(false,i,0);
                                 }
                             }
+                        }catch(org.springframework.web.client.HttpStatusCodeException e){
+                            System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }
@@ -893,9 +895,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                 "\"route\": {" +
                                                     "\"coding\": [" +
                                                         "{" +
-                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
-                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
+                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString().trim()+"\"," +
+                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString().trim()+"\"," +
+                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString().trim()+"\"" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -903,9 +905,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"doseQuantity\": {" +
                                                             "\"value\": "+signa1+"," +
-                                                            "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                                            "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                                            "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
+                                                            "\"unit\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"," +
+                                                            "\"system\": \""+tbObat.getValueAt(i,20).toString().trim()+"\"," +
+                                                            "\"code\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"" +
                                                         "}" +
                                                     "}" +
                                                 "]" +
@@ -914,9 +916,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "\"dispenseRequest\": {" +
                                             "\"quantity\": {" +
                                                 "\"value\": "+tbObat.getValueAt(i,22).toString()+"," +
-                                                "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                                "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                                "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
+                                                "\"unit\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"," +
+                                                "\"system\": \""+tbObat.getValueAt(i,20).toString().trim()+"\"," +
+                                                "\"code\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"" +
                                             "}" +
                                         "}" +
                                     "}";
@@ -935,6 +937,8 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                     tbObat.setValueAt(false,i,0);
                                 }
                             }
+                        }catch(org.springframework.web.client.HttpStatusCodeException e){
+                            System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }
@@ -1054,9 +1058,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                 "\"route\": {" +
                                                     "\"coding\": [" +
                                                         "{" +
-                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
-                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
+                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString().trim()+"\"," +
+                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString().trim()+"\"," +
+                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString().trim()+"\"" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -1090,6 +1094,8 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                             json=api.getRest().exchange(link+"/MedicationRequest/"+tbObat.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             tbObat.setValueAt(false,i,0);
+                        }catch(org.springframework.web.client.HttpStatusCodeException e){
+                            System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }
@@ -1156,9 +1162,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                 "\"route\": {" +
                                                     "\"coding\": [" +
                                                         "{" +
-                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString()+"\"," +
-                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString()+"\"," +
-                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString()+"\"" +
+                                                            "\"system\": \""+tbObat.getValueAt(i,17).toString().trim()+"\"," +
+                                                            "\"code\": \""+tbObat.getValueAt(i,16).toString().trim()+"\"," +
+                                                            "\"display\": \""+tbObat.getValueAt(i,18).toString().trim()+"\"" +
                                                         "}" +
                                                     "]" +
                                                 "}," +
@@ -1166,9 +1172,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                                     "{" +
                                                         "\"doseQuantity\": {" +
                                                             "\"value\": "+signa1+"," +
-                                                            "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                                            "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                                            "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
+                                                            "\"unit\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"," +
+                                                            "\"system\": \""+tbObat.getValueAt(i,20).toString().trim()+"\"," +
+                                                            "\"code\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"" +
                                                         "}" +
                                                     "}" +
                                                 "]" +
@@ -1177,9 +1183,9 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "\"dispenseRequest\": {" +
                                             "\"quantity\": {" +
                                                 "\"value\": "+tbObat.getValueAt(i,22).toString()+"," +
-                                                "\"unit\": \""+tbObat.getValueAt(i,19).toString()+"\"," +
-                                                "\"system\": \""+tbObat.getValueAt(i,20).toString()+"\"," +
-                                                "\"code\": \""+tbObat.getValueAt(i,19).toString()+"\"" +
+                                                "\"unit\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"," +
+                                                "\"system\": \""+tbObat.getValueAt(i,20).toString().trim()+"\"," +
+                                                "\"code\": \""+tbObat.getValueAt(i,19).toString().trim()+"\"" +
                                             "}" +
                                         "}" +
                                     "}";
@@ -1189,6 +1195,8 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                             json=api.getRest().exchange(link+"/MedicationRequest/"+tbObat.getValueAt(i,26).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             tbObat.setValueAt(false,i,0);
+                        }catch(org.springframework.web.client.HttpStatusCodeException e){
+                            System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }

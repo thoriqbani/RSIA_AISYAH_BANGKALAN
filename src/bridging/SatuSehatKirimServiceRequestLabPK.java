@@ -650,12 +650,12 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                     "\"code\": {" +
                                         "\"coding\": [" +
                                             "{" +
-                                                "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"," +
-                                                "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"" +
+                                                "\"system\": \""+tbObat.getValueAt(i,14).toString().trim()+"\"," +
+                                                "\"code\": \""+tbObat.getValueAt(i,13).toString().trim()+"\"," +
+                                                "\"display\": \""+tbObat.getValueAt(i,15).toString().trim()+"\"" +
                                             "}" +
                                         "]," +
-                                        "\"text\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                        "\"text\": \""+tbObat.getValueAt(i,12).toString().trim()+"\"" +
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -664,7 +664,7 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"," +
                                         "\"display\": \"Permintaan "+tbObat.getValueAt(i,12).toString()+" atas nama pasien "+tbObat.getValueAt(i,3).toString()+" No.RM "+tbObat.getValueAt(i,2).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", pada tanggal "+tbObat.getValueAt(i,10).toString()+"\"" +
                                     "}," +
-                                    "\"authoredOn\" : \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+08:00\"," +
+                                    "\"authoredOn\" : \""+tbObat.getValueAt(i,10).toString().trim().replaceAll(" ","T")+"+07:00\"," +
                                     "\"requester\": {" +
                                         "\"reference\": \"Practitioner/"+iddokter+"\"," +
                                         "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
@@ -694,6 +694,8 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                 tbObat.setValueAt(false,i,0);
                             }
                         }
+                    }catch(org.springframework.web.client.HttpStatusCodeException e){
+                        System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
                     }
@@ -755,12 +757,12 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                     "\"code\": {" +
                                         "\"coding\": [" +
                                             "{" +
-                                                "\"system\": \""+tbObat.getValueAt(i,14).toString()+"\"," +
-                                                "\"code\": \""+tbObat.getValueAt(i,13).toString()+"\"," +
-                                                "\"display\": \""+tbObat.getValueAt(i,15).toString()+"\"" +
+                                                "\"system\": \""+tbObat.getValueAt(i,14).toString().trim()+"\"," +
+                                                "\"code\": \""+tbObat.getValueAt(i,13).toString().trim()+"\"," +
+                                                "\"display\": \""+tbObat.getValueAt(i,15).toString().trim()+"\"" +
                                             "}" +
                                         "]," +
-                                        "\"text\": \""+tbObat.getValueAt(i,12).toString()+"\"" +
+                                        "\"text\": \""+tbObat.getValueAt(i,12).toString().trim()+"\"" +
                                     "}," +
                                     "\"subject\": {" +
                                         "\"reference\": \"Patient/"+idpasien+"\"" +
@@ -769,7 +771,7 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"," +
                                         "\"display\": \"Permintaan "+tbObat.getValueAt(i,12).toString()+" atas nama pasien "+tbObat.getValueAt(i,3).toString()+" No.RM "+tbObat.getValueAt(i,2).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", pada tanggal "+tbObat.getValueAt(i,10).toString()+"\"" +
                                     "}," +
-                                    "\"authoredOn\" : \""+tbObat.getValueAt(i,10).toString().replaceAll(" ","T")+"+08:00\"," +
+                                    "\"authoredOn\" : \""+tbObat.getValueAt(i,10).toString().trim().replaceAll(" ","T")+"+07:00\"," +
                                     "\"requester\": {" +
                                         "\"reference\": \"Practitioner/"+iddokter+"\"," +
                                         "\"display\": \""+tbObat.getValueAt(i,6).toString()+"\"" +
@@ -790,6 +792,8 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                         json=api.getRest().exchange(link+"/ServiceRequest/"+tbObat.getValueAt(i,16).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                         System.out.println("Result JSON : "+json);
                         tbObat.setValueAt(false,i,0);
+                    }catch(org.springframework.web.client.HttpStatusCodeException e){
+                        System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
                     }

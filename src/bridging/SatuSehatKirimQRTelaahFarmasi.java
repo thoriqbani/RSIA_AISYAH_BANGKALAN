@@ -604,6 +604,14 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                 try {
                     idpasien = cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i, 5).toString());
                     idpraktisi = cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i, 7).toString());
+                    if (idpasien == null || idpasien.trim().equals("")) {
+                        System.out.println("QuestionnaireResponse dilewati (ID Patient SatuSehat tidak ditemukan): NIK=" + tbObat.getValueAt(i, 5).toString() + " No.Rawat=" + tbObat.getValueAt(i, 2).toString());
+                        continue;
+                    }
+                    if (idpraktisi == null || idpraktisi.trim().equals("")) {
+                        System.out.println("QuestionnaireResponse dilewati (ID Practitioner SatuSehat tidak ditemukan): NIK=" + tbObat.getValueAt(i, 7).toString() + " No.Rawat=" + tbObat.getValueAt(i, 2).toString());
+                        continue;
+                    }
                     if (tbObat.getValueAt(i, 8).toString().trim().equals("")) {
                         JOptionPane.showMessageDialog(null, "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
                         continue;
@@ -795,6 +803,8 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                                     tbObat.setValueAt(false, i, 0);
                                 }
                             }
+                        } catch (org.springframework.web.client.HttpStatusCodeException e) {
+                            System.out.println("Notifikasi Bridging : " + e + " | Response : " + e.getResponseBodyAsString());
                         } catch (Exception e) {
                             System.out.println("Notifikasi Bridging : " + e);
                         }
@@ -828,6 +838,14 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                 try {
                     idpasien = cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i, 5).toString());
                     idpraktisi = cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i, 7).toString());
+                    if (idpasien == null || idpasien.trim().equals("")) {
+                        System.out.println("QuestionnaireResponse dilewati (ID Patient SatuSehat tidak ditemukan): NIK=" + tbObat.getValueAt(i, 5).toString() + " No.Rawat=" + tbObat.getValueAt(i, 2).toString());
+                        continue;
+                    }
+                    if (idpraktisi == null || idpraktisi.trim().equals("")) {
+                        System.out.println("QuestionnaireResponse dilewati (ID Practitioner SatuSehat tidak ditemukan): NIK=" + tbObat.getValueAt(i, 7).toString() + " No.Rawat=" + tbObat.getValueAt(i, 2).toString());
+                        continue;
+                    }
                     if (!tbObat.getValueAt(i, 11).toString().equals("")) {
                         if (tbObat.getValueAt(i, 8).toString().trim().equals("")) {
                             JOptionPane.showMessageDialog(null, "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
@@ -1011,6 +1029,8 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                             json = api.getRest().exchange(link + "/QuestionnaireResponse/" + tbObat.getValueAt(i, 11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : " + json);
                             tbObat.setValueAt(false, i, 0);
+                        } catch (org.springframework.web.client.HttpStatusCodeException e) {
+                            System.out.println("Notifikasi Bridging : " + e + " | Response : " + e.getResponseBodyAsString());
                         } catch (Exception e) {
                             System.out.println("Notifikasi Bridging : " + e);
                         }

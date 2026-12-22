@@ -598,29 +598,69 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
         }
     }//GEN-LAST:event_BtnCariKeyPressed
 
+    private String[] resolveAllergyMapping(String rawAlergi, JsonNode alergiArray) {
+        String dicari = rawAlergi == null ? "" : rawAlergi.replaceAll("(\r\n|\r|\n|\n\r)", "").replaceAll("\t", "").trim();
+        String dicariLower = dicari.toLowerCase();
+        if (alergiArray != null && alergiArray.isArray() && !dicariLower.isEmpty()) {
+            for (JsonNode list : alergiArray) {
+                String kw = list.path("keyword").asText().trim().toLowerCase();
+                if (!kw.isEmpty() && dicariLower.contains(kw)) {
+                    String cat = list.path("category").asText().trim();
+                    if (cat.isEmpty() || cat.equalsIgnoreCase("other")) {
+                        cat = "environment";
+                    }
+                    return new String[]{
+                        cat,
+                        list.path("coding_system").asText().trim(),
+                        list.path("coding_code").asText().trim(),
+                        list.path("coding_display").asText().trim(),
+                        list.path("text").asText().trim()
+                    };
+                }
+            }
+        }
+        String stripped = dicariLower.replaceAll("[^a-z0-9\\s]", "").replaceAll("\\s+", " ").trim();
+        if (stripped.isEmpty()
+                || stripped.equals("0")
+                || stripped.equals("no")
+                || stripped.equals("none")
+                || stripped.equals("nil")
+                || stripped.equals("nka")
+                || stripped.equals("tidak")
+                || stripped.equals("tdk")
+                || stripped.equals("tidak ada")
+                || stripped.equals("tidak ada alergi")
+                || stripped.equals("tdk ada")
+                || stripped.equals("tdk ada alergi")
+                || stripped.equals("tak ada")
+                || stripped.equals("belum ada")
+                || stripped.equals("negatif")
+                || stripped.equals("negative")
+                || stripped.equals("non")
+                || stripped.equals("null")) {
+            return new String[]{
+                "environment",
+                "http://snomed.info/sct",
+                "716186003",
+                "No known allergy (situation)",
+                "Tidak ada alergi"
+            };
+        }
+        return null;
+    }
+
     private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimActionPerformed
         for(i=0;i<tbObat.getRowCount();i++){
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
                 FileReader myObj=null;
                 try {
-                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", ""),
-                           category="",coding_system="",coding_code="",coding_display="",text="";
+                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", "");
                     myObj = new FileReader("./cache/alergisatusehat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("alergi");
-                    if(response.isArray()){
-                        for(JsonNode list:response){
-                            if(dicari.contains(list.path("keyword").asText())){
-                                category=list.path("category").asText();
-                                coding_system=list.path("coding_system").asText();
-                                coding_code=list.path("coding_code").asText();
-                                coding_display=list.path("coding_display").asText();
-                                text=list.path("text").asText();
-                                break;
-                            }
-                        }
-                    }
-                    if(!category.equals("")){
+                    String[] mapped = resolveAllergyMapping(dicari, response);
+                    if(mapped!=null){
+                        String category=mapped[0],coding_system=mapped[1],coding_code=mapped[2],coding_display=mapped[3],text=mapped[4];
                         idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
                         idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
                         try{
@@ -653,9 +693,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                                 "}" +
                                             "]" +
                                         "}," +
-                                        "\"category\": [" +
-                                            "\""+category+"\"" +
-                                        "]," +
+                                        (category.equals("") ? "" : "\"category\": [\""+category+"\"],") +
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
@@ -695,9 +733,13 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                     tbObat.setValueAt(false,i,0);
                                 }
                             }
+                        }catch(org.springframework.web.client.HttpStatusCodeException e){
+                            System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }
+                    }else{
+                        System.out.println("AllergyIntolerance dilewati (keyword tidak dikenali): ["+dicari+"] No.Rawat="+tbObat.getValueAt(i,2).toString());
                     }
                     myObj.close();
                 } catch (Exception e) {
@@ -728,24 +770,13 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
             if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
                 FileReader myObj=null;
                 try {
-                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", ""),
-                           category="",coding_system="",coding_code="",coding_display="",text="";
+                    String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", "");
                     myObj = new FileReader("./cache/alergisatusehat.iyem");
                     root = mapper.readTree(myObj);
                     response = root.path("alergi");
-                    if(response.isArray()){
-                        for(JsonNode list:response){
-                            if(dicari.contains(list.path("keyword").asText())){
-                                category=list.path("category").asText();
-                                coding_system=list.path("coding_system").asText();
-                                coding_code=list.path("coding_code").asText();
-                                coding_display=list.path("coding_display").asText();
-                                text=list.path("text").asText();
-                                break;
-                            }
-                        }
-                    }
-                    if(!category.equals("")){
+                    String[] mapped = resolveAllergyMapping(dicari, response);
+                    if(mapped!=null){
+                        String category=mapped[0],coding_system=mapped[1],coding_code=mapped[2],coding_display=mapped[3],text=mapped[4];
                         idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
                         idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
                         try{
@@ -779,9 +810,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                                                 "}" +
                                             "]" +
                                         "}," +
-                                        "\"category\": [" +
-                                            "\""+category+"\"" +
-                                        "]," +
+                                        (category.equals("") ? "" : "\"category\": [\""+category+"\"],") +
                                         "\"code\": {" +
                                             "\"coding\": [" +
                                                 "{" +
@@ -812,9 +841,13 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                             json=api.getRest().exchange(link+"/AllergyIntolerance/"+tbObat.getValueAt(i,11).toString(), HttpMethod.PUT, requestEntity, String.class).getBody();
                             System.out.println("Result JSON : "+json);
                             tbObat.setValueAt(false,i,0);
+                        }catch(org.springframework.web.client.HttpStatusCodeException e){
+                            System.out.println("Notifikasi Bridging : "+e+" | Response : "+e.getResponseBodyAsString());
                         }catch(Exception e){
                             System.out.println("Notifikasi Bridging : "+e);
                         }
+                    }else{
+                        System.out.println("AllergyIntolerance update dilewati (keyword tidak dikenali): ["+dicari+"] No.Rawat="+tbObat.getValueAt(i,2).toString());
                     }
                     myObj.close();
                 } catch (Exception e) {

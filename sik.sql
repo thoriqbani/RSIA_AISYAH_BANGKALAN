@@ -47187,7 +47187,7 @@ UNLOCK TABLES;
 
 -- Dump completed on 2026-12-11 22:33:51
 
--+++- =============================================================================
+-- =============================================================================
 -- CREATE TABLE Satu Sehat (dari RSIA_ESTO_EBHU -> RSIA_AISYAH_BANGKALAN)
 -- Dibuat otomatis berdasarkan tabel yang belum ada di sik.sql
 -- =============================================================================
@@ -47593,6 +47593,15 @@ CREATE TABLE IF NOT EXISTS `satu_sehat_laporan_persalinan` (
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- Sumber: patch_episode_of_care.sql
+CREATE TABLE IF NOT EXISTS `satu_sehat_ref_episodeofcare_type` (
+  `kode` varchar(20) NOT NULL,
+  `system_url` varchar(200) NOT NULL,
+  `display` varchar(100) NOT NULL,
+  `keterangan` varchar(255) DEFAULT NULL,
+  PRIMARY KEY (`kode`)
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
+-- Sumber: patch_episode_of_care.sql
 CREATE TABLE IF NOT EXISTS `satu_sehat_mapping_diagnosa_episode` (
   `kd_penyakit` varchar(15) NOT NULL,
   `kode_episode` varchar(20) NOT NULL,
@@ -47738,15 +47747,6 @@ CREATE TABLE IF NOT EXISTS `satu_sehat_radiologi_usg` (
   `tgl_kirim` datetime DEFAULT NULL,
   PRIMARY KEY (`no_rawat`,`kd_jenis_prw`),
   CONSTRAINT `satu_sehat_radiologi_usg_ibfk_1` FOREIGN KEY (`no_rawat`) REFERENCES `reg_periksa` (`no_rawat`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- Sumber: patch_episode_of_care.sql
-CREATE TABLE IF NOT EXISTS `satu_sehat_ref_episodeofcare_type` (
-  `kode` varchar(20) NOT NULL,
-  `system_url` varchar(200) NOT NULL,
-  `display` varchar(100) NOT NULL,
-  `keterangan` varchar(255) DEFAULT NULL,
-  PRIMARY KEY (`kode`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 -- Sumber: sik.sql
