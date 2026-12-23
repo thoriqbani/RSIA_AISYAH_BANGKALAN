@@ -214,7 +214,7 @@ public final class SatuSehatKirimClaim extends javax.swing.JDialog {
             String idEncounter = String.valueOf(tbData.getValueAt(i, 6)).trim();
             String idCer = String.valueOf(tbData.getValueAt(i, 7)).trim();
             if (idEncounter.isEmpty() || idCer.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Pasien " + nmPasien + " (" + noRawat + ") wajib memiliki ID Encounter dan ID CER terlebih dahulu!");
+                fungsi.validasi.showMessage( "Pasien " + nmPasien + " (" + noRawat + ") wajib memiliki ID Encounter dan ID CER terlebih dahulu!");
                 continue;
             }
             String nikPasien = Sequel.cariIsi("select p.no_ktp from reg_periksa rp inner join pasien p on rp.no_rkm_medis=p.no_rkm_medis where rp.no_rawat=?", noRawat);

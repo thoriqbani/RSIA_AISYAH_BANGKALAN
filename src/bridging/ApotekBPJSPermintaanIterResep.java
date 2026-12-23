@@ -604,13 +604,13 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                         noiterasi="Iterasi Ke 1";
                         if(Sequel.menyimpantf2("permintaan_resep_iterasi_bpjs","?,?,?","Nomer Resep",3,new String[]{noresepawal,NoResep.getText(),"Iterasi Ke 1"})==false){
                             sukses=false;
-                            JOptionPane.showMessageDialog(null,"Gagal menyimpan iterasi, kemungkinan sudah terbit sebelumnya..!");
+                            fungsi.validasi.showMessage("Gagal menyimpan iterasi, kemungkinan sudah terbit sebelumnya..!");
                         }
                     }else{
                         noiterasi="Iterasi Ke 2";
                         if(Sequel.menyimpantf2("permintaan_resep_iterasi_bpjs","?,?,?","Nomer Resep",3,new String[]{noresepawal,NoResep.getText(),"Iterasi Ke 2"})==false){
                             sukses=false;
-                            JOptionPane.showMessageDialog(null,"Gagal menyimpan iterasi, kemungkinan sudah terbit sebelumnya..!");
+                            fungsi.validasi.showMessage("Gagal menyimpan iterasi, kemungkinan sudah terbit sebelumnya..!");
                         }
                     }  
                 }
@@ -618,7 +618,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 if(sukses==true){
                     Sequel.Commit();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();
@@ -646,7 +646,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                     
                     if(iterasi.equals("2. Iterasi 2x")){
                         if(noiterasi.equals("Iterasi Ke 1")){
-                            JOptionPane.showMessageDialog(null,"Resep iterasi ke 1 berhasil dibuat,\nsilahkan lanjutkan untuk menyimpan resep iterasi ke 2...!");
+                            fungsi.validasi.showMessage("Resep iterasi ke 1 berhasil dibuat,\nsilahkan lanjutkan untuk menyimpan resep iterasi ke 2...!");
                             Calendar cal = Calendar.getInstance();
                             cal.setTime(DTPBeri.getDate());
                             cal.add(Calendar.DATE, 30);

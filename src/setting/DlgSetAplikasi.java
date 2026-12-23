@@ -607,7 +607,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
                              "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"'","Setting",EGb,ELogo);
             runBackground(() ->tampil());
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Aplikasi...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Set Aplikasi...!!!!");
             Nm.requestFocus();
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -632,10 +632,10 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             Nm.requestFocus();
         }else if(Nm.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! Nm.getText().trim().equals("")){
             Sequel.queryu("delete from setting ");
             runBackground(() ->tampil());

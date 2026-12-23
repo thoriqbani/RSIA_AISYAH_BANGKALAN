@@ -1117,7 +1117,7 @@ public class DlgPiutang extends javax.swing.JDialog {
                 if(jumlah>stok){
                     Stok.setText(""+stok);
                     Jmljual.setText(""+stok);
-                    JOptionPane.showMessageDialog(null,"Maaf, stok tidak mencukupi. Maksimal yang bisa diretur "+stok+" "+satuanbar.getText());
+                    fungsi.validasi.showMessage("Maaf, stok tidak mencukupi. Maksimal yang bisa diretur "+stok+" "+satuanbar.getText());
                 }else{
                     if(Sequel.menyimpantf("tamppiutang","'"+kdbar.getText()+"','"+nmbar.getText()+"','"+satuanbar.getText()+"','"+HrgJual.getText()+"','"+HrgBeli.getText()+"','"+Jmljual.getText()+"','"+subtotal.getText()+"','"+Disc.getText()+"','"+Bsrdisc.getText()+"','"+Total.getText()+"','"+NoBatch.getText()+"','"+akses.getkode()+"','"+NoFaktur.getText()+"','"+Aturan.getText()+"'","Kode Barang, No.Batch, No.Faktur")==true){
                         emptTeks();            
@@ -1141,7 +1141,7 @@ public class DlgPiutang extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(nmbar.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
             tbDokter.requestFocus();
         }else{
             Valid.hapusTable(tabMode,kdbar,"tamppiutang","no_batch='"+NoBatch.getText()+"' and no_faktur='"+NoFaktur.getText()+"' and petugas='"+akses.getkode()+"' and kode_brng");
@@ -1376,7 +1376,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(UangMuka.getText().trim().equals("")){
             Valid.textKosong(UangMuka,"Bayar");
         }else if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             kdbar.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -1415,7 +1415,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     Sequel.Commit();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();
@@ -1597,7 +1597,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             kdbar.requestFocus();
         }else {
             Valid.panggilUrl("billing/NotaApotek3.php?nonota="+NoNota.getText()+"&kdptg="+kdptg.getText()+"&muka="+uangmuka+"&ongkir="+ongkir+"&besarppnobat="+besarppnobat+"&tagihanppn="+tagihanppn+"&sisapiutang="+sisapiutang+"&tanggal="+Valid.SetTgl(TglJual.getSelectedItem()+"")+"&nm_member="+nmpasien.getText().replaceAll(" ","_")+"&tgltempo="+Valid.SetTgl(TglTempo.getSelectedItem()+"")+"&catatan="+catatan.getText().replaceAll(" ","_")+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());                                           
@@ -1920,9 +1920,9 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             tambah=0;
             Tambah.setText("0");
             if(e.toString().contains("java.lang.NumberFormatException")){
-                JOptionPane.showMessageDialog(null,"Perhatikan format angka yang dipakai oleh komputer..!!");
+                fungsi.validasi.showMessage("Perhatikan format angka yang dipakai oleh komputer..!!");
             }else{
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat menghitung tambah...!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat menghitung tambah...!!");
             }
         }
         
@@ -1934,9 +1934,9 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             kurang=0;
             Kurang.setText("0");
             if(e.toString().contains("java.lang.NumberFormatException")){
-                JOptionPane.showMessageDialog(null,"Perhatikan format angka yang dipakai oleh komputer..!!");
+                fungsi.validasi.showMessage("Perhatikan format angka yang dipakai oleh komputer..!!");
             }else{
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat menghitung kurang...!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat menghitung kurang...!!");
             }
         }
         
@@ -1948,9 +1948,9 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             jumlah=0;
             Jmljual.setText("0");
             if(e.toString().contains("java.lang.NumberFormatException")){
-                JOptionPane.showMessageDialog(null,"Perhatikan format angka yang dipakai oleh komputer..!!");
+                fungsi.validasi.showMessage("Perhatikan format angka yang dipakai oleh komputer..!!");
             }else{
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat menghitung jumlah...!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat menghitung jumlah...!!");
             }
         }
                      
@@ -1964,9 +1964,9 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             diskon=0;
             Bsrdisc.setText("0");
             if(e.toString().contains("java.lang.NumberFormatException")){
-                JOptionPane.showMessageDialog(null,"Perhatikan format angka yang dipakai oleh komputer..!!");
+                fungsi.validasi.showMessage("Perhatikan format angka yang dipakai oleh komputer..!!");
             }else{
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat menghitung besar diskon...!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat menghitung besar diskon...!!");
             }
         }
         
@@ -1981,9 +1981,9 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 Disc.setText("0");
                 Bsrdisc.setText("0");
                 if(e.toString().contains("java.lang.NumberFormatException")){
-                    JOptionPane.showMessageDialog(null,"Perhatikan format angka yang dipakai oleh komputer..!!");
+                    fungsi.validasi.showMessage("Perhatikan format angka yang dipakai oleh komputer..!!");
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat menghitung diskon...!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat menghitung diskon...!!");
                 }
             }   
         }        

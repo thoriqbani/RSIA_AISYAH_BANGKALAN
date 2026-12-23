@@ -1036,24 +1036,24 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
                         runBackground(() ->tampil());
                     }                     
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server PCare terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server PCare terputus...!");
                 }else if(ex.toString().contains("500")){
-                    JOptionPane.showMessageDialog(null,"Server PCare baru ngambek broooh...!");
+                    fungsi.validasi.showMessage("Server PCare baru ngambek broooh...!");
                 }else if(ex.toString().contains("401")){
-                    JOptionPane.showMessageDialog(null,"Username/Password salah. Lupa password? Wani piro...!");
+                    fungsi.validasi.showMessage("Username/Password salah. Lupa password? Wani piro...!");
                 }else if(ex.toString().contains("408")){
-                    JOptionPane.showMessageDialog(null,"Time out, hayati lelah baaaang...!");
+                    fungsi.validasi.showMessage("Time out, hayati lelah baaaang...!");
                 }else if(ex.toString().contains("424")){
-                    JOptionPane.showMessageDialog(null,"Ambil data masternya yang bener dong coy...!");
+                    fungsi.validasi.showMessage("Ambil data masternya yang bener dong coy...!");
                 }else if(ex.toString().contains("412")){
-                    JOptionPane.showMessageDialog(null,"Tidak sesuai kondisi. Aku, kamu end...!");
+                    fungsi.validasi.showMessage("Tidak sesuai kondisi. Aku, kamu end...!");
                 }else if(ex.toString().contains("204")){
-                    JOptionPane.showMessageDialog(null,"Data tidak ditemukan...!");
+                    fungsi.validasi.showMessage("Data tidak ditemukan...!");
                 }
             }              
         }
@@ -1079,7 +1079,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbJnsPerawatan.getSelectedRow()!= -1){
@@ -1135,12 +1135,12 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
                         emptTeks();
                         runBackground(() ->tampil());
                     }else{
-                        JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                        fungsi.validasi.showMessage(nameNode.path("message").asText());
                     }
                 }catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
                     if(ex.toString().contains("UnknownHostException")){
-                        JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                        fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                     }
                 }    
             }
@@ -1182,12 +1182,12 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
                         runBackground(() ->tampil());
                     }                     
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }              
         }
@@ -1216,7 +1216,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1580,7 +1580,7 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
 
     private void ppPesertaBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPesertaBtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbJnsPerawatan.getSelectedRow()!= -1){
@@ -1624,18 +1624,18 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
                     if(Sequel.menyimpantf("pcare_peserta_kegiatan_kelompok","?,?","Edu ID",2,new String[]{
                         EduId.getText(),NoRM.getText()
                     })==true){                                                 
-                       JOptionPane.showMessageDialog(null,"Data peserta berhasil disimpan..!!");
+                       fungsi.validasi.showMessage("Data peserta berhasil disimpan..!!");
                        NoKartu.setText("");
                        NoRM.setText("");
                        NmPasien.setText("");
                     }                       
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }   
         }
@@ -1946,24 +1946,24 @@ public final class PCareKegiatanKelompok extends javax.swing.JDialog {
                 emptTeks();
                 runBackground(() ->tampil());
             }else{
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
             }
         }catch (Exception ex) {
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server PCare terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server PCare terputus...!");
             }else if(ex.toString().contains("500")){
-                JOptionPane.showMessageDialog(null,"Server PCare baru ngambek broooh...!");
+                fungsi.validasi.showMessage("Server PCare baru ngambek broooh...!");
             }else if(ex.toString().contains("401")){
-                JOptionPane.showMessageDialog(null,"Username/Password salah. Lupa password? Wani piro...!");
+                fungsi.validasi.showMessage("Username/Password salah. Lupa password? Wani piro...!");
             }else if(ex.toString().contains("408")){
-                JOptionPane.showMessageDialog(null,"Time out, hayati lelah baaaang...!");
+                fungsi.validasi.showMessage("Time out, hayati lelah baaaang...!");
             }else if(ex.toString().contains("424")){
-                JOptionPane.showMessageDialog(null,"Ambil data masternya yang bener dong coy...!");
+                fungsi.validasi.showMessage("Ambil data masternya yang bener dong coy...!");
             }else if(ex.toString().contains("412")){
-                JOptionPane.showMessageDialog(null,"Tidak sesuai kondisi. Aku, kamu end...!");
+                fungsi.validasi.showMessage("Tidak sesuai kondisi. Aku, kamu end...!");
             }else if(ex.toString().contains("204")){
-                JOptionPane.showMessageDialog(null,"Data tidak ditemukan...!");
+                fungsi.validasi.showMessage("Data tidak ditemukan...!");
             }
         }  
     }

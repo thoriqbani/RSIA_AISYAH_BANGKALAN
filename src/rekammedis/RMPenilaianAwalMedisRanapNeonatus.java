@@ -2988,7 +2988,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
                 tbAPGAR.getValueAt(1,5).toString().equals("")||tbAPGAR.getValueAt(2,5).toString().equals("")||tbAPGAR.getValueAt(3,5).toString().equals("")||
                 tbAPGAR.getValueAt(4,5).toString().equals("")||tbAPGAR.getValueAt(0,6).toString().equals("")||tbAPGAR.getValueAt(1,6).toString().equals("")||
                 tbAPGAR.getValueAt(2,6).toString().equals("")||tbAPGAR.getValueAt(3,6).toString().equals("")||tbAPGAR.getValueAt(4,6).toString().equals("")){
-            JOptionPane.showMessageDialog(null,"Nilai APGAR harus valid...!!!");
+            fungsi.validasi.showMessage("Nilai APGAR harus valid...!!!");
         }else{
             if(akses.getkode().equals("Admin Utama")){
                 simpan();
@@ -3032,7 +3032,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
                 }
             }
         }else{
@@ -3060,7 +3060,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
                 tbAPGAR.getValueAt(1,5).toString().equals("")||tbAPGAR.getValueAt(2,5).toString().equals("")||tbAPGAR.getValueAt(3,5).toString().equals("")||
                 tbAPGAR.getValueAt(4,5).toString().equals("")||tbAPGAR.getValueAt(0,6).toString().equals("")||tbAPGAR.getValueAt(1,6).toString().equals("")||
                 tbAPGAR.getValueAt(2,6).toString().equals("")||tbAPGAR.getValueAt(3,6).toString().equals("")||tbAPGAR.getValueAt(4,6).toString().equals("")){
-            JOptionPane.showMessageDialog(null,"Nilai APGAR harus valid...!!!");
+            fungsi.validasi.showMessage("Nilai APGAR harus valid...!!!");
         }else{
             if(tbObat.getSelectedRow()>-1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -3076,7 +3076,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh dokter yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh dokter yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -3106,7 +3106,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -4097,7 +4097,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
 
     private void BtnTambahMasalahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahMasalahActionPerformed
         if(NoRMIbu.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pilih terlebih dahulu ibu bayi yang mau dimasukkan data kelahirannya...");
+            fungsi.validasi.showMessage("Pilih terlebih dahulu ibu bayi yang mau dimasukkan data kelahirannya...");
             HbsAg.requestFocus();
         }else{
             emptTeksPersalinan();
@@ -5252,7 +5252,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan Dokter...!!");
+                fungsi.validasi.showMessage("User login bukan Dokter...!!");
             }
         }   
         
@@ -5276,7 +5276,7 @@ public final class RMPenilaianAwalMedisRanapNeonatus extends javax.swing.JDialog
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

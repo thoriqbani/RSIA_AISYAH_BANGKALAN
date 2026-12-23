@@ -1270,7 +1270,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                 if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString())){
                     hapus();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
                 }
             }
         }else{
@@ -1300,7 +1300,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
                     if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),23).toString())){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh petugas yang bersangkutan..!!");
                     }
                 }
             }
@@ -1328,7 +1328,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1822,7 +1822,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
 
     private void MnEvaluasiFormAActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnEvaluasiFormAActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -1841,7 +1841,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
 
     private void MnEvaluasiFormBActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnEvaluasiFormBActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -2303,7 +2303,7 @@ public final class RMSkriningMPP extends javax.swing.JDialog {
             emptTeks();
             LCount.setText(""+tabMode.getRowCount());
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

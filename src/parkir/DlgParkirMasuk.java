@@ -648,7 +648,7 @@ public class DlgParkirMasuk extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1088,7 +1088,7 @@ private void KdPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }else{
                 Sequel.cariIsi("select nomer_kartu from parkir_barcode where kode_barcode=?",NomorKartu,Barcode.getText());
                 if(NomorKartu.getText().trim().equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, kartu tidak teridentifikasi. Silahkan cek ...!!!");
+                    fungsi.validasi.showMessage("Maaf, kartu tidak teridentifikasi. Silahkan cek ...!!!");
                     Barcode.requestFocus();
                 }else{
                     WindowInputParkir.setVisible(true);

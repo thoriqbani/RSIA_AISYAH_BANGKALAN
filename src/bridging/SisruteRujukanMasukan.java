@@ -600,7 +600,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         akses.setAktif(true);
         if(!No.equals("")){
             if(SttsRegistrasi.trim().equals("Sudah Teregistrasi")){
-                JOptionPane.showMessageDialog(null,"Pasien sudah teregistrasi...!!");
+                fungsi.validasi.showMessage("Pasien sudah teregistrasi...!!");
                 akses.setAktif(false);
             }else{
                 try{
@@ -721,7 +721,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 }
             }
         }else{            
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rujukan...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data rujukan...!!!!");
             akses.setAktif(false);
             TCari.requestFocus();
         }   
@@ -747,7 +747,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1193,7 +1193,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             }
         }else{  
             akses.setAktif(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rujukan...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data rujukan...!!!!");
             TCari.requestFocus();
         }  
     }//GEN-LAST:event_BtnJawabActionPerformed
@@ -1248,7 +1248,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             System.out.println(requestJson);
 	    requestEntity = new HttpEntity(requestJson,headers);
             root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.PUT, requestEntity, String.class).getBody());
-            JOptionPane.showMessageDialog(null,root.path("detail").asText());
+            fungsi.validasi.showMessage(root.path("detail").asText());
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
@@ -1449,7 +1449,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 }    
                 LCount.setText(""+tabMode.getRowCount());
             }else {
-                JOptionPane.showMessageDialog(null,root.path("detail").asText());                 
+                fungsi.validasi.showMessage(root.path("detail").asText());                 
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

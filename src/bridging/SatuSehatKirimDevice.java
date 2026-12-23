@@ -214,7 +214,7 @@ public final class SatuSehatKirimDevice extends javax.swing.JDialog {
     }
 
     private void cetakDevice() {
-        if (tabMode.getRowCount() == 0) { JOptionPane.showMessageDialog(null, "Maaf, data sudah habis..."); return; }
+        if (tabMode.getRowCount() == 0) { fungsi.validasi.showMessage( "Maaf, data sudah habis..."); return; }
         setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder html = new StringBuilder("<tr class='isi'><td><b>Tgl.Reg</b></td><td><b>No.Rawat</b></td><td><b>No.RM</b></td><td><b>Nama Pasien</b></td><td><b>Alkes/Implan</b></td><td><b>ID Device</b></td><td><b>ID DeviceRequest</b></td><td><b>ID DeviceUseStatement</b></td><td><b>Status</b></td></tr>");

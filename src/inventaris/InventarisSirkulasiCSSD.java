@@ -737,13 +737,13 @@ public class InventarisSirkulasiCSSD extends javax.swing.JDialog {
 
     private void BtnOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnOutActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
+            fungsi.validasi.showMessage("Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
             BtnIn.requestFocus();
         }else if(Merk.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data barang inventaris CSSD yang akan diseterilisasi dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data barang inventaris CSSD yang akan diseterilisasi dengan menklik data pada tabel...!!!");
             tbKamIn.requestFocus();
         }else if(! TOut.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, barang inventaris CSSD sudah dikembalikan pada tanggal "+TOut.getText()+"...!!!");
+            fungsi.validasi.showMessage("Maaf, barang inventaris CSSD sudah dikembalikan pada tanggal "+TOut.getText()+"...!!!");
             tbKamIn.requestFocus();
         }else if((! Merk.getText().trim().equals(""))&&(TOut.getText().trim().equals(""))){
             if(tbKamIn.getSelectedRow()>-1){
@@ -756,7 +756,7 @@ public class InventarisSirkulasiCSSD extends javax.swing.JDialog {
                     WindowInput.setAlwaysOnTop(false);
                     WindowInput.setVisible(true);
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, barang inventaris CSSD belum dilakukan sterilisasi..!!!");
+                    fungsi.validasi.showMessage("Maaf, barang inventaris CSSD belum dilakukan sterilisasi..!!!");
                 }
             }
         }
@@ -772,10 +772,10 @@ public class InventarisSirkulasiCSSD extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
        if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             NoInventaris.requestFocus();
         }else if(NamaBarang.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(!(NamaBarang.getText().trim().equals(""))){
             if(Sequel.meghapustf("inventaris_ambil_cssd","no_sirkulasi",NoSirkulasi.getText())==true){
                 Sequel.queryu("update inventaris set status_barang='Ada' where no_inventaris='"+NoInventaris.getText()+"'");
@@ -808,7 +808,7 @@ public class InventarisSirkulasiCSSD extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1156,7 +1156,7 @@ public class InventarisSirkulasiCSSD extends javax.swing.JDialog {
         }else {
             if(aksi.equals("ambil")){
                 if(!Status.getText().trim().equals("Ada")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Barang "+Status.getText()+"...!!!");
+                    fungsi.validasi.showMessage("Maaf, Barang "+Status.getText()+"...!!!");
                     NoInventaris.requestFocus();
                 }else if(Status.getText().trim().equals("Ada")){
                     if(Sequel.menyimpantf("inventaris_ambil_cssd","'"+Keterangan.getText()+"','"+NoSirkulasi.getText()+"','"+NoInventaris.getText()+"','"+Valid.SetTgl(Tanggal.getSelectedItem()+"")+" "+Tanggal.getSelectedItem().toString().substring(11,19)+"','"+NIP.getText()+"'","No.Sirkulasi")==true){
@@ -1390,13 +1390,13 @@ private void NoSirkulasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:eve
 
     private void BtnSterilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSterilActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
+            fungsi.validasi.showMessage("Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
             BtnIn.requestFocus();
         }else if(Merk.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data barang inventaris CSSD yang akan diseterilisasi dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data barang inventaris CSSD yang akan diseterilisasi dengan menklik data pada tabel...!!!");
             tbKamIn.requestFocus();
         }else if(! TOut.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, barang inventaris CSSD sudah dikembalikan pada tanggal "+TOut.getText()+"...!!!");
+            fungsi.validasi.showMessage("Maaf, barang inventaris CSSD sudah dikembalikan pada tanggal "+TOut.getText()+"...!!!");
             tbKamIn.requestFocus();
         }else if((! Merk.getText().trim().equals(""))&&(TOut.getText().trim().equals(""))){
             if(tbKamIn.getSelectedRow()>-1){
@@ -1409,7 +1409,7 @@ private void NoSirkulasiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:eve
                     WindowInput.setAlwaysOnTop(false);
                     WindowInput.setVisible(true);
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, sudah dilakukan sterilisasi pada tanggal "+tbKamIn.getValueAt(tbKamIn.getSelectedRow(),16).toString()+"...!!!");
+                    fungsi.validasi.showMessage("Maaf, sudah dilakukan sterilisasi pada tanggal "+tbKamIn.getValueAt(tbKamIn.getSelectedRow(),16).toString()+"...!!!");
                 }
             }
         }

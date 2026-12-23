@@ -2786,15 +2786,15 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(statushapus==false){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan lanjutkan proses simpan terlebih dahulu ...!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan lanjutkan proses simpan terlebih dahulu ...!!!");
         }else{
             if(ttl<=0){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan tagihan yang mau dihapus ...!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan masukkan tagihan yang mau dihapus ...!!!");
             }else{
                 if(kekurangan<0){
-                    JOptionPane.showMessageDialog(null,"Maaf, pembayaran/dana pengembalian pasien masih kurang ...!!!");
+                    fungsi.validasi.showMessage("Maaf, pembayaran/dana pengembalian pasien masih kurang ...!!!");
                 }else if(kekurangan>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, kembali harus bernilai 0 untuk cara bayar lebih dari 1...!!!");
+                    fungsi.validasi.showMessage("Maaf, kembali harus bernilai 0 untuk cara bayar lebih dari 1...!!!");
                 }else if(kekurangan==0){
                     isSimpanHapus();
                 } 
@@ -2845,20 +2845,20 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
 
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(statushapus==true){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan lanjutkan proses hapus terlebih dahulu ...!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan lanjutkan proses hapus terlebih dahulu ...!!!");
         }else{
             if(TabRawat.getSelectedIndex()==6){
                 if(TNoRw.getText().trim().equals("")||TNoRM.getText().trim().equals("")||TPasien.getText().trim().equals("")){
                     Valid.textKosong(TNoRw,"Pasien");
                 }else{
                     if(ttl<=0){
-                        JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan tagihan ...!!!");
+                        fungsi.validasi.showMessage("Maaf, silahkan masukkan tagihan ...!!!");
                     }else{
                         if(kekurangan<0){
-                            JOptionPane.showMessageDialog(null,"Maaf, pembayaran pasien masih kurang ...!!!");
+                            fungsi.validasi.showMessage("Maaf, pembayaran pasien masih kurang ...!!!");
                         }else if(kekurangan>0){
                             if(countbayar>1){
-                                JOptionPane.showMessageDialog(null,"Maaf, kembali harus bernilai 0 untuk cara bayar lebih dari 1...!!!");
+                                fungsi.validasi.showMessage("Maaf, kembali harus bernilai 0 untuk cara bayar lebih dari 1...!!!");
                             }else{
                                 isSimpan();
                             }                        
@@ -2868,7 +2868,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                     }                        
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan buka tagihan ...!!");
+                fungsi.validasi.showMessage("Silahkan buka tagihan ...!!");
                 TCari.requestFocus();
             }
         }            
@@ -2882,7 +2882,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
         if(TNoRw.getText().trim().equals("")||TNoRM.getText().trim().equals("")||TPasien.getText().trim().equals("")){
             Valid.textKosong(TNoRw,"Pasien");
         }else if(tabModeBilling.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabModeBilling.getRowCount()!=0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -6365,19 +6365,19 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                         tbAkunBayar.setValueAt("",r,2);
                         tbAkunBayar.setValueAt("",r,4);
                     }
-                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!"); 
+                    fungsi.validasi.showMessage("Proses simpan selesai...!"); 
                     Valid.tabelKosong(TabModeDetailLaborat);
                     tampilbilling();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
                 Sequel.AutoComitTrue();
             }catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);            
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Data yang sama dimasukkan sebelumnya...!");
+                fungsi.validasi.showMessage("Maaf, gagal menyimpan data. Data yang sama dimasukkan sebelumnya...!");
             }               
         } 
     }
@@ -7497,7 +7497,7 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                         tbAkunBayar.setValueAt("",r,2);
                         tbAkunBayar.setValueAt("",r,4);
                     }
-                    JOptionPane.showMessageDialog(null,"Proses hapus selesai...!"); 
+                    fungsi.validasi.showMessage("Proses hapus selesai...!"); 
                     statushapus=false;
 
                     Valid.tabelKosong(TabModeTindakanDrBayar);
@@ -7512,14 +7512,14 @@ public class DlgBilingParsialRalan extends javax.swing.JDialog {
                     isHitungHapus();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
                 Sequel.AutoComitTrue();
             }catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);            
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menghapus data. Data yang sama dimasukkan sebelumnya...!");
+                fungsi.validasi.showMessage("Maaf, gagal menghapus data. Data yang sama dimasukkan sebelumnya...!");
             } 
         }        
     }

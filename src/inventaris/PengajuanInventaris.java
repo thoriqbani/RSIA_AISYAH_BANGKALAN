@@ -952,7 +952,7 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                 if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString())){
                     hapus();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Harus oleh yang mengajukan/P.J.Terkait sesuai user login..!!");
+                    fungsi.validasi.showMessage("Harus oleh yang mengajukan/P.J.Terkait sesuai user login..!!");
                 }
             }
         }
@@ -995,7 +995,7 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
                     if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),2).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),14).toString())){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus oleh yang mengajukan/P.J.Terkait sesuai user login..!!");
+                        fungsi.validasi.showMessage("Harus oleh yang mengajukan/P.J.Terkait sesuai user login..!!");
                     }
                 }
             }
@@ -1023,7 +1023,7 @@ public final class PengajuanInventaris extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1527,7 +1527,7 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
 
     private void ppProsesBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppProsesBtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         }else{
             if(tbObat.getSelectedRow()> -1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -1546,18 +1546,18 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 emptTeks();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus oleh P.J.Terkait sesuai user login..!!");
+                        fungsi.validasi.showMessage("Harus oleh P.J.Terkait sesuai user login..!!");
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data terlebih dahulu..!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data terlebih dahulu..!!!!");
             }
         }
     }//GEN-LAST:event_ppProsesBtnPrintActionPerformed
 
     private void ppDosetujuiBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppDosetujuiBtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         }else{
             if(tbObat.getSelectedRow()> -1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -1576,18 +1576,18 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 emptTeks();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus oleh P.J.Terkait sesuai user login..!!");
+                        fungsi.validasi.showMessage("Harus oleh P.J.Terkait sesuai user login..!!");
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data terlebih dahulu..!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data terlebih dahulu..!!!!");
             }
         }
     }//GEN-LAST:event_ppDosetujuiBtnPrintActionPerformed
 
     private void ppDitolakBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppDitolakBtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         }else{
             if(tbObat.getSelectedRow()> -1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -1606,11 +1606,11 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                 emptTeks();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus oleh P.J.Terkait sesuai user login..!!");
+                        fungsi.validasi.showMessage("Harus oleh P.J.Terkait sesuai user login..!!");
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data terlebih dahulu..!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data terlebih dahulu..!!!!");
             }
         }
     }//GEN-LAST:event_ppDitolakBtnPrintActionPerformed
@@ -1845,7 +1845,7 @@ private void NmPetugasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

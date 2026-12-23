@@ -2898,10 +2898,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         }else if(kddrumum.getText().trim().equals("")||nmdrumum.getText().trim().equals("")){
             Valid.textKosong(kddrumum,"dr Umum");
         }else if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, pilihan operasi kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, pilihan operasi kosong...!!!!");
             TCari.requestFocus();
         }else if(jml==0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih operasi...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih operasi...!!!!");
             TCari.requestFocus();
         }else if(tgl.getSelectedItem().toString().equals(tgl2.getSelectedItem().toString())){
             JOptionPane.showMessageDialog(rootPane,"Kamu operasi apa bersin..? Cepat sekali...!!");
@@ -3104,7 +3104,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     jenis.setText("");
                     JOptionPane.showMessageDialog(rootPane,"Proses simpan selesai...!");
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();

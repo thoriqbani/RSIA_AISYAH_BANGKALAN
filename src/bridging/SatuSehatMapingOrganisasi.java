@@ -535,11 +535,11 @@ public final class SatuSehatMapingOrganisasi extends javax.swing.JDialog {
                         LCount.setText(""+tabMode.getRowCount());
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                    fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                 } 
             }catch(Exception e){
                 System.out.println("Notifikasi Bridging : "+e);
-                JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
             }               
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -662,11 +662,11 @@ public final class SatuSehatMapingOrganisasi extends javax.swing.JDialog {
                             LCount.setText(""+tabMode.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }  
             }                
         }
@@ -785,11 +785,11 @@ public final class SatuSehatMapingOrganisasi extends javax.swing.JDialog {
                             emptTeks();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }  
             }                
         }
@@ -816,7 +816,7 @@ public final class SatuSehatMapingOrganisasi extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){            
                 Map<String, Object> param = new HashMap<>();    

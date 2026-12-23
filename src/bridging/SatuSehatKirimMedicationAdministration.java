@@ -686,7 +686,7 @@ public final class SatuSehatKirimMedicationAdministration extends javax.swing.JD
 
     private void kirimAtauUpdate(boolean isUpdate) {
         if (link == null || link.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "URL FHIR SATUSEHAT belum dikonfigurasi.");
+            fungsi.validasi.showMessage( "URL FHIR SATUSEHAT belum dikonfigurasi.");
             return;
         }
         int sukses = 0;
@@ -800,8 +800,7 @@ public final class SatuSehatKirimMedicationAdministration extends javax.swing.JD
 
         final int totalSukses = sukses;
         final int totalGagal = gagal;
-        SwingUtilities.invokeLater(() -> JOptionPane.showMessageDialog(
-            null,
+        SwingUtilities.invokeLater(() -> fungsi.validasi.showMessage(
             (isUpdate ? "Update" : "Pengiriman") + " MedicationAdministration selesai.\nBerhasil: " + totalSukses + "\nDilewati/Gagal: " + totalGagal
         ));
     }
@@ -924,6 +923,7 @@ public final class SatuSehatKirimMedicationAdministration extends javax.swing.JD
             "\"subject\": {\"reference\": \"Patient/" + esc(idPasien) + "\", \"display\": \"" + esc(nmPasien) + "\"}," +
             "\"context\": {\"reference\": \"Encounter/" + esc(idEncounter) + "\"}," +
             "\"effectiveDateTime\": \"" + effectiveIso + "\"," +
+            "\"reasonCode\": [{\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/reason-medication-given\", \"code\": \"b\", \"display\": \"Given as Ordered\"}]}]," +
             performerPart +
             requestPart +
             dosageSb.toString() +
@@ -1034,7 +1034,7 @@ public final class SatuSehatKirimMedicationAdministration extends javax.swing.JD
     private void cetakLaporan() {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
         } else {
             try {
@@ -1104,7 +1104,7 @@ public final class SatuSehatKirimMedicationAdministration extends javax.swing.JD
                 Desktop.getDesktop().browse(f.toURI());
             } catch (Exception e) {
                 System.out.println("Notifikasi cetak MedicationAdministration: " + e);
-                JOptionPane.showMessageDialog(null, "Gagal membuat file print.\n" + e.getMessage(), "Notifikasi", JOptionPane.WARNING_MESSAGE);
+                fungsi.validasi.showMessage( "Gagal membuat file print.\n" + e.getMessage(), "Notifikasi", JOptionPane.WARNING_MESSAGE);
             }
         }
         this.setCursor(Cursor.getDefaultCursor());

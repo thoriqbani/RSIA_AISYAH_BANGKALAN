@@ -1512,7 +1512,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 if(akses.getkode().equals(KdPetugasMenerima.getText())||akses.getkode().equals(KdPetugasMenyerahkan.getText())){
                     simpan();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                    fungsi.validasi.showMessage("Harus salah satu petugas sesuai user login..!!");
                 }
             }
         }
@@ -1544,7 +1544,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                 if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),36).toString())){
                     hapus();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                    fungsi.validasi.showMessage("Harus salah satu petugas sesuai user login..!!");
                 }
             }
         }else{
@@ -1608,7 +1608,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
                     if(akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),34).toString())||akses.getkode().equals(tbObat.getValueAt(tbObat.getSelectedRow(),36).toString())){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                        fungsi.validasi.showMessage("Harus salah satu petugas sesuai user login..!!");
                     }
                 }
             }else{
@@ -1638,7 +1638,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2300,13 +2300,13 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pernyataan..!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Pernyataan..!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void btnAmbilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -2736,7 +2736,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

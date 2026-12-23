@@ -763,7 +763,7 @@ public final class DlgPenanggungJawab extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){       
             try{
@@ -1120,7 +1120,7 @@ private void NmAsuransiKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Perusahaan Penanggung/Askes/Asuransi...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih Perusahaan Penanggung/Askes/Asuransi...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

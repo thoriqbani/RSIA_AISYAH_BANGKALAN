@@ -842,7 +842,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
 
     private void BtnSeek6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek6ActionPerformed
         if(nmkabupaten.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Kabupaten terlebih dahulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih Kabupaten terlebih dahulu..!!");
         }else{
             DlgKecamatan kecamatan=new DlgKecamatan(null,false);
             kecamatan.addWindowListener(new WindowListener() {
@@ -889,7 +889,7 @@ private void btnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_b
 
     private void BtnSeek7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek7ActionPerformed
         if(nmkecamatan.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Kecamatan terlebih dahulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih Kecamatan terlebih dahulu..!!");
         }else{
             DlgKelurahan kelurahan=new DlgKelurahan(null,false);
             kelurahan.addWindowListener(new WindowListener() {

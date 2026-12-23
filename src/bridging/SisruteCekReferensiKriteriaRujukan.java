@@ -305,7 +305,7 @@ public final class SisruteCekReferensiKriteriaRujukan extends javax.swing.JDialo
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,root.path("detail").asText());                
+                fungsi.validasi.showMessage(root.path("detail").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

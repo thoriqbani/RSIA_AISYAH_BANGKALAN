@@ -879,7 +879,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     runBackground(() ->tampil());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Pastikan nomor penilaian yang mau dihapus sudah benar...!!!!");
+                fungsi.validasi.showMessage("Maaf, Pastikan nomor penilaian yang mau dihapus sudah benar...!!!!");
             }
         }
     }//GEN-LAST:event_BtnHapusActionPerformed

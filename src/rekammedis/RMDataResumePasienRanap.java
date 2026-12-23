@@ -1981,7 +1981,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                 if(KdDokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString())){
                     hapus();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
                 }
             }
         }else{
@@ -2017,7 +2017,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                     if(KdDokter.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),3).toString())){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh dokter yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh dokter yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -2050,7 +2050,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2808,7 +2808,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter1ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariKeluhan carikeluhan=new RMCariKeluhan(null,false);
             carikeluhan.addWindowListener(new WindowListener() {
@@ -2841,7 +2841,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter2ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariHasilRadiologi cariradiologi=new RMCariHasilRadiologi(null,false);
             cariradiologi.addWindowListener(new WindowListener() {
@@ -2875,7 +2875,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter3ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariHasilLaborat carilaborat=new RMCariHasilLaborat(null,false);
             carilaborat.getTable().addKeyListener(new KeyListener() {
@@ -2915,7 +2915,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void MnInputDiagnosaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnInputDiagnosaActionPerformed
         if(TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");
             TCari.requestFocus();
         }else{
             DlgDiagnosaPenyakit penyakit=new DlgDiagnosaPenyakit(null,false);
@@ -2952,7 +2952,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
     private void ppBerkasDigitalBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppBerkasDigitalBtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -2990,7 +2990,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter5ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariPemeriksaan caripemeriksaan=new RMCariPemeriksaan(null,false);
             caripemeriksaan.addWindowListener(new WindowListener() {
@@ -3027,7 +3027,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter16ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter16ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariTindakan caritindakan=new RMCariTindakan(null,false);
             caritindakan.addWindowListener(new WindowListener() {
@@ -3065,7 +3065,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter17ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter17ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariLabPending carilabpending=new RMCariLabPending(null,false);
             carilabpending.addWindowListener(new WindowListener() {
@@ -3115,7 +3115,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter18ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter18ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariDiet caridiet=new RMCariDiet(null,false);
             caridiet.addWindowListener(new WindowListener() {
@@ -3161,7 +3161,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter19ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter19ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariObatPulang cariobatpulang=new RMCariObatPulang(null,false);
             cariobatpulang.addWindowListener(new WindowListener() {
@@ -3219,7 +3219,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
 
     private void BtnDokter20ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter20ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariJumlahObat cariobat=new RMCariJumlahObat(null,false);
             cariobat.getTable().addKeyListener(new KeyListener() {
@@ -3503,26 +3503,26 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
                                 byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
                                 fos.write(fileBytes);
                                 WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                fungsi.validasi.showMessage("Proses tanda tangan berhasil...");
                                 Desktop.getDesktop().browse(new File("Resume"+TNoRw.getText().trim().replaceAll("/","")+"_"+TNoRM.getText().trim().replaceAll(" ","")+"_"+TPasien.getText().trim().replaceAll(" ","")+".pdf").toURI());
                             } catch (Exception e) {
                                 WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                fungsi.validasi.showMessage("Gagal mengkonversi base64 ke file...");
                                 System.out.println("Notif : " +e);
                             }
                         } else {
                             WindowPhrase.dispose();
-                            JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                            fungsi.validasi.showMessage("Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
                         }
                     } catch (IOException a) {
                         System.out.println("Notifikasi : " + a);
                         WindowPhrase.dispose();
-                        JOptionPane.showMessageDialog(null,""+a);
+                        fungsi.validasi.showMessage(""+a);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : " + e);
                     WindowPhrase.dispose();
-                    JOptionPane.showMessageDialog(null,""+e);
+                    fungsi.validasi.showMessage(""+e);
                 }
             }
         }
@@ -4110,7 +4110,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan dokter...!!");
+                fungsi.validasi.showMessage("User login bukan dokter...!!");
             }
         }            
     }
@@ -4197,7 +4197,7 @@ public final class RMDataResumePasienRanap extends javax.swing.JDialog {
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

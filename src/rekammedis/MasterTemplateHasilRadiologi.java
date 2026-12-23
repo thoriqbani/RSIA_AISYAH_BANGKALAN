@@ -462,7 +462,7 @@ public class MasterTemplateHasilRadiologi extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(Nm.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
             tbDokter.requestFocus();
         }else{
             if(Valid.hapusTabletf(tabMode,Kd,"template_hasil_radiologi","no_template")==true){

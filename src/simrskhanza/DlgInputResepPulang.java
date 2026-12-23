@@ -506,7 +506,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             Sequel.Commit();
         }else{
             sukses=false;
-            JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+            fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
             Sequel.RollBack();
         }
         Sequel.AutoComitTrue();
@@ -1359,7 +1359,7 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
                         }
                         
                         if(stokbarang<y){
-                              JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                              fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                               TCari.requestFocus();
                               tabMode.setValueAt("", row,0);
                         } 

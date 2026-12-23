@@ -3364,7 +3364,7 @@ public final class RMMCU extends javax.swing.JDialog {
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
                 }
             }
         }else{
@@ -3409,7 +3409,7 @@ public final class RMMCU extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh dokter yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh dokter yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -3439,7 +3439,7 @@ public final class RMMCU extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -4710,7 +4710,7 @@ public final class RMMCU extends javax.swing.JDialog {
 
     private void BtnDokter3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter3ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariHasilLaborat carilaborat=new RMCariHasilLaborat(null,false);
             carilaborat.getTable().addKeyListener(new KeyListener() {
@@ -4750,7 +4750,7 @@ public final class RMMCU extends javax.swing.JDialog {
 
     private void BtnDokter2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter2ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariHasilRadiologi cariradiologi=new RMCariHasilRadiologi(null,false);
             cariradiologi.addWindowListener(new WindowListener() {
@@ -4872,7 +4872,7 @@ public final class RMMCU extends javax.swing.JDialog {
 
     private void BtnDokter4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter4ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariKesimpulanAnjuranMCU form=new RMCariKesimpulanAnjuranMCU(null,false);
             form.addWindowListener(new WindowListener() {
@@ -5626,7 +5626,7 @@ public final class RMMCU extends javax.swing.JDialog {
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan dokter...!!");
+                fungsi.validasi.showMessage("User login bukan dokter...!!");
             }
         } 
         
@@ -5649,7 +5649,7 @@ public final class RMMCU extends javax.swing.JDialog {
             tabMode.removeRow(tbObat.getSelectedRow());
             LCount.setText(""+tabMode.getRowCount());
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

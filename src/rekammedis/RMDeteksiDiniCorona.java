@@ -1226,7 +1226,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
                 LCount.setText(""+tabMode.getRowCount());
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf silahkan pilih data terlebih dahulu..!!");
+            fungsi.validasi.showMessage("Maaf silahkan pilih data terlebih dahulu..!!");
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1251,7 +1251,7 @@ public class RMDeteksiDiniCorona extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1680,7 +1680,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     runBackground(() ->tampil());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf silahkan pilih data terlebih dahulu..!!");
+                fungsi.validasi.showMessage("Maaf silahkan pilih data terlebih dahulu..!!");
             }
         }
     }//GEN-LAST:event_BtnEditActionPerformed
@@ -1839,7 +1839,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void MnCetakDeteksiDiniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakDeteksiDiniActionPerformed
         if(NamaPasien.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Map<String, Object> param = new HashMap<>();

@@ -929,7 +929,7 @@ public final class DlgKunjunganRalan extends javax.swing.JDialog {
                                     }
                                     Valid.MyReportqry("rptKunjunganRalan.jasper","report","::[ Laporan Kunjungan Rawat Jalan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                                 }else{
-                                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                                     BtnPrint.requestFocus();
                                 }
                             }else if(TabRawat.getSelectedIndex()==1){
@@ -951,7 +951,7 @@ public final class DlgKunjunganRalan extends javax.swing.JDialog {
                                     }
                                     Valid.MyReportqry("rptKunjunganRalan.jasper","report","::[ Laporan Kunjungan Rawat Jalan ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
                                 }else{
-                                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                                     BtnPrint.requestFocus();
                                 }
                             }
@@ -961,7 +961,7 @@ public final class DlgKunjunganRalan extends javax.swing.JDialog {
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
         }
 }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -1174,7 +1174,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnSeek7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek7ActionPerformed
         if(nmkecamatan.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Kecamatan terlebih dahulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih Kecamatan terlebih dahulu..!!");
         }else{
             DlgKelurahan kelurahan=new DlgKelurahan(null,false);
             kelurahan.addWindowListener(new WindowListener() {
@@ -1220,7 +1220,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnSeek6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSeek6ActionPerformed
         if(nmkabupaten.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Kabupaten terlebih dahulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih Kabupaten terlebih dahulu..!!");
         }else{
             DlgKecamatan kecamatan=new DlgKecamatan(null,false);
             kecamatan.addWindowListener(new WindowListener() {

@@ -336,7 +336,7 @@ public final class SatuSehatKirimLaporanPersalinan extends javax.swing.JDialog {
                 String noRawat = tbPartus.getValueAt(i, 2).toString();
                 String idEncounter = tbPartus.getValueAt(i, 11).toString();
                 if (idEncounter.trim().equals("")) {
-                    JOptionPane.showMessageDialog(null, "Pasien Ibu " + tbPartus.getValueAt(i, 4) + " (" + noRawat + ") belum memiliki ID Encounter SATUSEHAT!");
+                    fungsi.validasi.showMessage( "Pasien Ibu " + tbPartus.getValueAt(i, 4) + " (" + noRawat + ") belum memiliki ID Encounter SATUSEHAT!");
                 } else {
                     System.out.println("Proses bridging Laporan Persalinan SATUSEHAT untuk Encounter ID: " + idEncounter);
                     String compId = "";
@@ -571,7 +571,7 @@ public final class SatuSehatKirimLaporanPersalinan extends javax.swing.JDialog {
 
     private void cetakPersalinan() {
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

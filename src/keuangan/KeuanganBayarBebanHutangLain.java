@@ -888,7 +888,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                         root = null;
                     } 
                     if(koderekening.equals("")){
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan akun bayar, silahkan hubungi administrator..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan akun bayar, silahkan hubungi administrator..!!");
                     }else{
                         if(koderekening.equals(Host_to_Host_Bank_Mandiri)){
                             Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(pembayaran_pihak_ke3_bankmandiri.nomor_pembayaran,6),signed)),0) from pembayaran_pihak_ke3_bankmandiri where left(pembayaran_pihak_ke3_bankmandiri.tgl_pembayaran,10)='"+Valid.SetTgl(Tanggal.getSelectedItem()+"")+"' ",kodemcm+"14"+Tanggal.getSelectedItem().toString().replaceAll("-",""),6,NoBukti); 
@@ -947,7 +947,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                                 Sequel.Commit();
                             }else{
                                 sukses=false;
-                                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                                 Sequel.RollBack();
                             }
                             Sequel.AutoComitTrue();
@@ -968,7 +968,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                     TCari.requestFocus();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"No.Hutang untuk Pemberi Hutang "+KdPemberiHutang.getText()+" "+NmPemberiHutang.getText()+" tidak ditemukan......!!!");
+                fungsi.validasi.showMessage("No.Hutang untuk Pemberi Hutang "+KdPemberiHutang.getText()+" "+NmPemberiHutang.getText()+" tidak ditemukan......!!!");
             }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -1031,7 +1031,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                 Sequel.Commit();
             }else{
                 sukses=false;
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             }
             Sequel.AutoComitTrue();
@@ -1044,7 +1044,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
                 emptTeks();
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!");
         }   
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1070,7 +1070,7 @@ public final class KeuanganBayarBebanHutangLain extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnKeluar.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1457,7 +1457,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 sisahutang=Sequel.cariIsiAngka("SELECT sisahutang FROM beban_hutang_lain where no_hutang=?",NoHutang.getText());
                 Sisa.setText(Valid.SetAngka(Valid.roundUp(sisahutang,100)));
             }else{
-                JOptionPane.showMessageDialog(null,"No.Hutang tidak ditemukan......!!!");
+                fungsi.validasi.showMessage("No.Hutang tidak ditemukan......!!!");
             }
         }
     }//GEN-LAST:event_BtnCari1ActionPerformed
@@ -1592,7 +1592,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     emptTeks();
                     DlgBayarMandiri.dispose();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
@@ -1661,7 +1661,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         if(tbKamar.getSelectedRow()>-1){
             Valid.panggilUrl("billing/LaporanBuktiKasKeluar.php?kode="+NoBukti.getText()+"&tanggal="+Valid.SetTgl(Tanggal.getSelectedItem()+"")+"&akunbayar="+AkunBayar.getSelectedItem().toString().replaceAll(" ","_")+"&petugas="+akses.getkode().replaceAll(" ","_")+Sequel.cariIsi("select pegawai.nama from pegawai where pegawai.nik=?",akses.getkode()).replaceAll(" ","_")+"&dibayarkankepada="+tbKamar.getValueAt(tbKamar.getSelectedRow(),2).toString().replaceAll(" ","_")+"&keterangan="+Keterangan.getText().replaceAll(" ","_")+"&notagihan="+NoHutang.getText().replaceAll(" ","_")+"&nominal="+Cicilan.getText()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau dicetak bukti kas keluarnya.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, pilih dulu data yang mau dicetak bukti kas keluarnya.\nKlik data pada table untuk memilih...!!!!");
         }
     }//GEN-LAST:event_cetakbuktiActionPerformed
 
@@ -1819,7 +1819,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         sisahutang=Sequel.cariIsiAngka("SELECT beban_hutang_lain.sisahutang FROM beban_hutang_lain where beban_hutang_lain.no_hutang=?",NoHutang.getText());
         Sisa.setText(Valid.SetAngka(Valid.roundUp(sisahutang,100)));
         if(sisahutang<=0){
-            JOptionPane.showMessageDialog(null,"Hutang sudah lunas..!!");
+            fungsi.validasi.showMessage("Hutang sudah lunas..!!");
         }
     }
 

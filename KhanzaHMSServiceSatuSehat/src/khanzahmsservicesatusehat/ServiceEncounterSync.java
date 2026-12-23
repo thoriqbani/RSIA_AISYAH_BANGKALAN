@@ -533,8 +533,10 @@ public class ServiceEncounterSync {
      */
     private void ensureConditionsSent(String encounterId, String noRawat, String idPasien, String nmPasien) {
         String sqlDiag =
-            "select diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status " +
+            "select diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status, " +
+            "reg_periksa.tgl_registrasi, reg_periksa.jam_reg " +
             "from diagnosa_pasien " +
+            "inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat " +
             "inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit " +
             "left join satu_sehat_condition on satu_sehat_condition.no_rawat=diagnosa_pasien.no_rawat " +
             "and satu_sehat_condition.kd_penyakit=diagnosa_pasien.kd_penyakit and satu_sehat_condition.status=diagnosa_pasien.status " +
@@ -551,13 +553,20 @@ public class ServiceEncounterSync {
                     if (kdSs.startsWith("O09")) kdSs = kdSs.replaceFirst("O09", "Z35");
                     if (kdSs.isEmpty()) continue;
 
+                    String tglReg = SatuSehatSyncContext.safe(rsDiag.getString("tgl_registrasi"));
+                    String jamReg = SatuSehatSyncContext.safe(rsDiag.getString("jam_reg"));
+                    String tglIso = tglReg.length() >= 10 ? tglReg.substring(0, 10) + "T" + (jamReg.length() >= 8 ? jamReg.substring(0, 8) : "00:00:00") + "+07:00" : "";
+                    String tglJson = tglIso.isEmpty() ? "" : ",\"onsetDateTime\": \"" + tglIso + "\",\"recordedDate\": \"" + tglIso + "\"";
+
                     String jsonCond = "{" +
                         "\"resourceType\": \"Condition\"," +
                         "\"clinicalStatus\": {\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\",\"code\": \"active\",\"display\": \"Active\"}]}," +
+                        "\"verificationStatus\": {\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\",\"code\": \"confirmed\",\"display\": \"Confirmed\"}]}," +
                         "\"category\": [{\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\",\"code\": \"encounter-diagnosis\",\"display\": \"Encounter Diagnosis\"}]}]," +
                         "\"code\": {\"coding\": [{\"system\": \"http://hl7.org/fhir/sid/icd-10\",\"code\": \"" + ctx.esc(kdSs) + "\",\"display\": \"" + ctx.esc(nmPenyakit) + "\"}]}," +
                         "\"subject\": {\"reference\": \"Patient/" + idPasien + "\",\"display\": \"" + ctx.esc(nmPasien) + "\"}," +
                         "\"encounter\": {\"reference\": \"Encounter/" + encounterId + "\",\"display\": \"Diagnosa " + ctx.esc(nmPasien) + " selama kunjungan\"}" +
+                        tglJson +
                     "}";
 
                     String idCond = ctx.postForId("/Condition", jsonCond);

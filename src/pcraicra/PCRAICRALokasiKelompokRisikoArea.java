@@ -405,7 +405,7 @@ public final class PCRAICRALokasiKelompokRisikoArea extends javax.swing.JDialog 
                 LCount.setText(""+tabMode.getRowCount());
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus...!!!!");
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -432,7 +432,7 @@ public final class PCRAICRALokasiKelompokRisikoArea extends javax.swing.JDialog 
                     emptTeks();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diganti...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau diganti...!!!!");
             }
         }
 }//GEN-LAST:event_BtnEditActionPerformed

@@ -672,7 +672,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                     Sequel.Commit();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
@@ -680,7 +680,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 ChkJln.setSelected(true);
                 
                 if(sukses==true){
-                    JOptionPane.showMessageDialog(null,"Proses menyimpan berhasil...!");
+                    fungsi.validasi.showMessage("Proses menyimpan berhasil...!");
                     dispose();
                 }
                 
@@ -1005,7 +1005,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                         }
                         
                         if(jumlah<x){
-                            JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                            fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                             PenyakitCari.requestFocus();
                             tabMode.setValueAt("", row,4);
                             tabMode.setValueAt(0, row,7);

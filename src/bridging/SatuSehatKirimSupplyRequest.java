@@ -187,12 +187,13 @@ public final class SatuSehatKirimSupplyRequest extends javax.swing.JDialog {
             String noRawat = String.valueOf(tbData.getValueAt(i, 2));
             String idDevice = String.valueOf(tbData.getValueAt(i, 5)).trim();
             if (idDevice.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Pastikan ID Device sudah tersedia untuk " + noRawat);
+                fungsi.validasi.showMessage( "Pastikan ID Device sudah tersedia untuk " + noRawat);
                 continue;
             }
             String idPractitioner = SatuSehatAlkesHelper.getPractitionerId(koneksi, cekViaSatuSehat, noRawat);
             if (idPractitioner.isEmpty()) continue;
 
+            String idPatient = SatuSehatAlkesHelper.getPatientId(koneksi, cekViaSatuSehat, noRawat);
             String jsonBody = "{" +
                 "\"resourceType\": \"SupplyRequest\"," +
                 "\"status\": \"active\"," +
@@ -200,6 +201,7 @@ public final class SatuSehatKirimSupplyRequest extends javax.swing.JDialog {
                 "\"quantity\": {\"value\": 1}," +
                 "\"authoredOn\": \"" + tglReg.trim() + "T08:00:00+07:00\"," +
                 "\"requester\": {\"reference\": \"Practitioner/" + idPractitioner + "\"}," +
+                (idPatient.isEmpty() ? "" : "\"deliverTo\": {\"reference\": \"Patient/" + idPatient + "\"},") +
                 "\"deliverFrom\": {\"reference\": \"Organization/" + koneksiDB.IDSATUSEHAT() + "\"}" +
             "}";
             String idSup = SatuSehatAlkesHelper.postResource(api, link, "SupplyRequest", jsonBody);

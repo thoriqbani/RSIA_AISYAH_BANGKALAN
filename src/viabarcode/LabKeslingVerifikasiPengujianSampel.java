@@ -625,10 +625,10 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     
                     if(berhasil==true){
                         Sequel.Commit();
-                        JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                        fungsi.validasi.showMessage("Proses simpan selesai...!");
                         Valid.tabelKosong(tabMode);
                     }else{
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
                     
@@ -938,7 +938,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
             if(NmPetugas.getText().equals("")){
                 KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
+                fungsi.validasi.showMessage("User login bukan petugas...!!");
             }
         }  
     }

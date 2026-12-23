@@ -543,7 +543,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     LTotal.setText("0");
                     Tanggal.setDate(new Date());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                     
@@ -1044,7 +1044,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         tbDokter.setValueAt(stok_asal,row,6);
                         tbDokter.setValueAt(stok_tujuan,row,7);
                         if(Double.parseDouble(tbDokter.getValueAt(row,0).toString())>stok_asal){
-                             JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                             fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                              TCari.requestFocus();
                              tbDokter.setValueAt("",row,0);  
                              tbDokter.setValueAt(0,row,4);    

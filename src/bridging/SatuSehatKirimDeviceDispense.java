@@ -192,7 +192,7 @@ public final class SatuSehatKirimDeviceDispense extends javax.swing.JDialog {
             String idDevice = String.valueOf(tbData.getValueAt(i, 6)).trim();
             String idReq = String.valueOf(tbData.getValueAt(i, 7)).trim();
             if (idEncounter.isEmpty() || idDevice.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Pastikan ID Encounter dan ID Device sudah tersedia untuk " + noRawat);
+                fungsi.validasi.showMessage( "Pastikan ID Encounter dan ID Device sudah tersedia untuk " + noRawat);
                 continue;
             }
             String idPatient = SatuSehatAlkesHelper.getPatientId(koneksi, cekViaSatuSehat, noRawat);
@@ -207,7 +207,9 @@ public final class SatuSehatKirimDeviceDispense extends javax.swing.JDialog {
                 "\"encounter\": {\"reference\": \"Encounter/" + idEncounter + "\"}," +
                 "\"device\": {\"reference\": \"Device/" + idDevice + "\"}," +
                 "\"preparedDate\": \"" + tglReg.trim() + "T08:00:00+07:00\"," +
-                "\"whenHandedOver\": \"" + tglReg.trim() + "T08:30:00+07:00\"" +
+                "\"whenPrepared\": \"" + tglReg.trim() + "T08:00:00+07:00\"," +
+                "\"whenHandedOver\": \"" + tglReg.trim() + "T08:30:00+07:00\"," +
+                "\"receiver\": {\"reference\": \"Patient/" + idPatient + "\"}" +
             "}";
             String idDisp = SatuSehatAlkesHelper.postResource(api, link, "DeviceDispense", jsonBody);
             if (!idDisp.isEmpty()) {

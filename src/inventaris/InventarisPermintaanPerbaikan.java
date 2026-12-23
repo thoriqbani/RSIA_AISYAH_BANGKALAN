@@ -718,7 +718,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
                 Valid.hapusTable(tabMode,nopermintaan,"permintaan_perbaikan_inventaris","no_permintaan");
                 Sequel.mengedit("inventaris","no_inventaris='"+no_inventaris.getText()+"'","status_barang='Ada'");
             }else{
-                JOptionPane.showMessageDialog(null,"Harus dihapus oleh yang meminta perbaikan...!!");
+                fungsi.validasi.showMessage("Harus dihapus oleh yang meminta perbaikan...!!");
             }
         }else{
             Valid.hapusTable(tabMode,nopermintaan,"permintaan_perbaikan_inventaris","no_permintaan");
@@ -756,7 +756,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
                                 emptTeks();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus diubah oleh yang meminta perbaikan...!!");
+                        fungsi.validasi.showMessage("Harus diubah oleh yang meminta perbaikan...!!");
                     }
                 }else{
                     if(Sequel.mengedittf("permintaan_perbaikan_inventaris","no_permintaan=?","no_permintaan=?,no_inventaris=?,nik=?,tanggal=?,deskripsi_kerusakan=?",6,new String[]{
@@ -791,7 +791,7 @@ public final class InventarisPermintaanPerbaikan extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

@@ -43,6 +43,7 @@ public class ServiceKlinisSync {
     private void syncCondition(String tgl1, String tgl2) {
         String sql =
             "select reg_periksa.no_rawat, reg_periksa.no_rkm_medis, pasien.nm_pasien, pasien.no_ktp, " +
+            "reg_periksa.tgl_registrasi, reg_periksa.jam_reg, " +
             "satu_sehat_encounter.id_encounter, diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status " +
             "from diagnosa_pasien " +
             "inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat " +
@@ -75,13 +76,20 @@ public class ServiceKlinisSync {
                     String kdSs = SatuSehatSyncContext.safe(kdPenyakit).replace(" ", "").toUpperCase();
                     if (kdSs.startsWith("O09")) kdSs = kdSs.replaceFirst("O09", "Z35");
 
+                    String tglReg = SatuSehatSyncContext.safe(rs.getString("tgl_registrasi"));
+                    String jamReg = SatuSehatSyncContext.safe(rs.getString("jam_reg"));
+                    String tglIso = tglReg.length() >= 10 ? tglReg.substring(0, 10) + "T" + (jamReg.length() >= 8 ? jamReg.substring(0, 8) : "00:00:00") + "+07:00" : "";
+                    String tglJson = tglIso.isEmpty() ? "" : ",\"onsetDateTime\": \"" + tglIso + "\",\"recordedDate\": \"" + tglIso + "\"";
+
                     String json = "{" +
                         "\"resourceType\": \"Condition\"," +
                         "\"clinicalStatus\": {\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\",\"code\": \"active\",\"display\": \"Active\"}]}," +
+                        "\"verificationStatus\": {\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\",\"code\": \"confirmed\",\"display\": \"Confirmed\"}]}," +
                         "\"category\": [{\"coding\": [{\"system\": \"http://terminology.hl7.org/CodeSystem/condition-category\",\"code\": \"encounter-diagnosis\",\"display\": \"Encounter Diagnosis\"}]}]," +
                         "\"code\": {\"coding\": [{\"system\": \"http://hl7.org/fhir/sid/icd-10\",\"code\": \"" + ctx.esc(kdSs) + "\",\"display\": \"" + ctx.esc(nmPenyakit) + "\"}]}," +
                         "\"subject\": {\"reference\": \"Patient/" + idPasien + "\",\"display\": \"" + ctx.esc(nmPasien) + "\"}," +
                         "\"encounter\": {\"reference\": \"Encounter/" + idEncounter + "\",\"display\": \"Diagnosa " + ctx.esc(nmPasien) + " selama kunjungan\"}" +
+                        tglJson +
                     "}";
 
                     String idCond = ctx.postForId("/Condition", json);

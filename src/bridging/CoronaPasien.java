@@ -1545,7 +1545,7 @@ public class CoronaPasien extends javax.swing.JDialog {
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf silahkan pilih data terlebih dahulu..!!");
+            fungsi.validasi.showMessage("Maaf silahkan pilih data terlebih dahulu..!!");
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1570,7 +1570,7 @@ public class CoronaPasien extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2080,7 +2080,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnKecamatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKecamatanActionPerformed
         if(KodeKabupaten.getText().equals("")||NamaKabupaten.getText().equals("")){
-            JOptionPane.showMessageDialog(null, "Silahkan pilih kabupaten terlebih dahulu..!!");
+            fungsi.validasi.showMessage( "Silahkan pilih kabupaten terlebih dahulu..!!");
             BtnKabupaten.requestFocus();
         }else{
             kecamatan.setCari(NamaKecamatan.getText());
@@ -2137,7 +2137,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnKabupatenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKabupatenActionPerformed
         if(KodePropinsi.getText().equals("")||NamaPropinsi.getText().equals("")){
-            JOptionPane.showMessageDialog(null, "Silahkan pilih propinsi terlebih dahulu..!!");
+            fungsi.validasi.showMessage( "Silahkan pilih propinsi terlebih dahulu..!!");
             BtnPropinsi.requestFocus();
         }else{
             kabupaten.setCari(NamaKabupaten.getText());
@@ -2190,7 +2190,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             form.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data pasien...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data pasien...!!!!");
             BtnBatal.requestFocus();
         } 
             

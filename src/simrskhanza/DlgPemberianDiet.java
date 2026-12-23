@@ -778,7 +778,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan buka data diet pasien");
+            fungsi.validasi.showMessage("Silahkan buka data diet pasien");
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
 
@@ -805,10 +805,10 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(TabRawat.getSelectedIndex()==0){
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 DTPTgl.requestFocus();
             }else if(TPasien.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(!(TPasien.getText().trim().equals(""))){
                 if(tbDataDiet.getSelectedRow()!= -1){
                     if(Sequel.queryutf("delete from detail_beri_diet where no_rawat='"+TNoRw.getText()+"' and tanggal='"+Valid.SetTgl(DTPTgl.getSelectedItem()+"")+"' and waktu='"+WaktuDiet.getText()+"' and kd_diet='"+KdDiet.getText()+"'")==true){
@@ -818,7 +818,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan buka data diet pasien");
+            fungsi.validasi.showMessage("Silahkan buka data diet pasien");
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -844,7 +844,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
         if(TabRawat.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabMode.getRowCount()!=0){
                 try{
@@ -1077,7 +1077,7 @@ public class DlgPemberianDiet extends javax.swing.JDialog {
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan buka data diet pasien");
+            fungsi.validasi.showMessage("Silahkan buka data diet pasien");
         }
 }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -1247,7 +1247,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void MnLabelDietActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLabelDietActionPerformed
         if(TPasien.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
@@ -1274,7 +1274,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void MnLabelDiet1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLabelDiet1ActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1432,7 +1432,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             form.setNoRm(TNoRw.getText(),TPasien.getText(),Kamar.getText(),Ruang.getText(),DTPCari1.getDate(),DTPCari2.getDate(),DTPTgl.getSelectedItem().toString(),WaktuDiet.getText(),JamDiet.getText());
             form.setVisible(true);
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data diet pasien");
+            fungsi.validasi.showMessage("Silahkan pilih data diet pasien");
         }
     }//GEN-LAST:event_MnSisaDietPasienActionPerformed
 

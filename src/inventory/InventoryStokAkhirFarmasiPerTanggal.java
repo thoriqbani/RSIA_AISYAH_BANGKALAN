@@ -286,7 +286,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnPrint.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             if(ceksukses==false){
@@ -696,7 +696,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 }     
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+                fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
             }
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
@@ -861,7 +861,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void prosesCari() {
         if(KdGudang.getText().equals("")||NmGudang.getText().equals("")){
-             JOptionPane.showMessageDialog(null,"Silahkan pilih lokasi stok...!!");
+             fungsi.validasi.showMessage("Silahkan pilih lokasi stok...!!");
         }else{
              Object[] row={"Kode Barang","Nama Barang",
                  "1("+konversi(Integer.parseInt(ThnCari.getSelectedItem().toString()),Integer.parseInt(BlnCari.getSelectedItem().toString()),1)+")",

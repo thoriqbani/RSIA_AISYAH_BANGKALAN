@@ -571,11 +571,11 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     form.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, SEP telah terbit...!!!!");
+                    fungsi.validasi.showMessage("Maaf, SEP telah terbit...!!!!");
                     BtnCari.requestFocus();
                 }                    
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rujukan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data rujukan...!!!!");
                 BtnCari.requestFocus();
             }                 
         }else if(TabRawat.getSelectedIndex()==1){
@@ -590,11 +590,11 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     form.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, SEP telah terbit...!!!!");
+                    fungsi.validasi.showMessage("Maaf, SEP telah terbit...!!!!");
                     BtnCari.requestFocus();
                 }
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data rujukan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data rujukan...!!!!");
                 BtnCari.requestFocus();
             } 
         }
@@ -787,7 +787,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     }
                 }                                       
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);
@@ -919,7 +919,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                 }
                                        
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);

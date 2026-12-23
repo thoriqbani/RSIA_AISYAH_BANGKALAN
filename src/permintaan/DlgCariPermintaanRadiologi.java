@@ -1183,7 +1183,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
                 }else if(tabMode.getRowCount()!=0){
                     try{
@@ -1473,7 +1473,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
                 if(tabMode2.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
                 }else if(tabMode2.getRowCount()!=0){
                     try{
@@ -1772,7 +1772,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
                 }else if(tabMode3.getRowCount()!=0){
                     try{
@@ -2062,7 +2062,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
                 if(tabMode4.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
                 }else if(tabMode4.getRowCount()!=0){
                     try{
@@ -2391,21 +2391,21 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 }else{
                     if(Sampel.equals("")||akses.getkode().equals("Admin Utama")){
                         if(Sequel.cariInteger("select count(noorder) from permintaan_pemeriksaan_radiologi where stts_bayar='Sudah' and noorder=?",tbRadiologiRalan.getValueAt(tbRadiologiRalan.getSelectedRow(),0).toString())>0){
-                            JOptionPane.showMessageDialog(null,"Maaf, Tidak boleh dihapus karena sudah ada tindakan yang sudah dibayar.\nSilahkan hubungi kasir...!!!!");
+                            fungsi.validasi.showMessage("Maaf, Tidak boleh dihapus karena sudah ada tindakan yang sudah dibayar.\nSilahkan hubungi kasir...!!!!");
                         }else{
                             Sequel.meghapus("permintaan_radiologi","noorder",tbRadiologiRalan.getValueAt(tbRadiologiRalan.getSelectedRow(),0).toString());
                             runBackground(() -> tampil());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, Sudah dilakukan pengambilan sampel...!!!!");
+                        fungsi.validasi.showMessage("Maaf, Sudah dilakukan pengambilan sampel...!!!!");
                     }                     
                 }
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabRawatJalan.getSelectedIndex()==1){
-            JOptionPane.showMessageDialog(null,"Hanya bisa dilakukan hapus di Data Permintaan..!!!");
+            fungsi.validasi.showMessage("Hanya bisa dilakukan hapus di Data Permintaan..!!!");
             TabRawatJalan.setSelectedIndex(0);
             TCari.requestFocus();
         } 
@@ -2417,21 +2417,21 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 }else{
                     if(Sampel.equals("")||akses.getkode().equals("Admin Utama")){
                         if(Sequel.cariInteger("select count(noorder) from permintaan_pemeriksaan_radiologi where stts_bayar='Sudah' and noorder=?",tbRadiologiRanap.getValueAt(tbRadiologiRanap.getSelectedRow(),0).toString())>0){
-                            JOptionPane.showMessageDialog(null,"Maaf, Tidak boleh dihapus karena sudah ada tindakan yang sudah dibayar.\nSilahkan hubungi kasir...!!!!");
+                            fungsi.validasi.showMessage("Maaf, Tidak boleh dihapus karena sudah ada tindakan yang sudah dibayar.\nSilahkan hubungi kasir...!!!!");
                         }else{
                             Sequel.meghapus("permintaan_radiologi","noorder",tbRadiologiRanap.getValueAt(tbRadiologiRanap.getSelectedRow(),0).toString());
                             runBackground(() -> tampil3());
                         } 
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, Sudah dilakukan pengambilan sampel...!!!!");
+                        fungsi.validasi.showMessage("Maaf, Sudah dilakukan pengambilan sampel...!!!!");
                     }                    
                 }
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabRawatInap.getSelectedIndex()==1){
-            JOptionPane.showMessageDialog(null,"Hanya bisa dilakukan hapus di Data Permintaan..!!!");
+            fungsi.validasi.showMessage("Hanya bisa dilakukan hapus di Data Permintaan..!!!");
             TabRawatInap.setSelectedIndex(0);
             TCari.requestFocus();
         } 
@@ -2506,11 +2506,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatJalan.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -2532,11 +2532,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatInap.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -2561,11 +2561,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 }   
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatJalan.setSelectedIndex(0);
                 TCari.requestFocus();
             } 
@@ -2582,11 +2582,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 }   
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatInap.setSelectedIndex(0);
                 TCari.requestFocus();
             } 
@@ -2618,7 +2618,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     }
                 }
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }else if(TabPilihRawat.getSelectedIndex()==1){
@@ -2635,7 +2635,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     }
                 }
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }             
@@ -2922,7 +2922,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                 }
                 this.setCursor(Cursor.getDefaultCursor());
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }else if(TabPilihRawat.getSelectedIndex()==1){
@@ -2997,7 +2997,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                 }
                 this.setCursor(Cursor.getDefaultCursor());
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }
@@ -3027,7 +3027,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 } 
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }else if(TabPilihRawat.getSelectedIndex()==1){
@@ -3053,7 +3053,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 } 
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }
@@ -3083,7 +3083,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 } 
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }else if(TabPilihRawat.getSelectedIndex()==1){
@@ -3109,7 +3109,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 } 
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         } 
@@ -3145,9 +3145,9 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                                     "'"+rs.getString("tarif_tindakan_petugas")+"','"+rs.getString("kso")+"','"+rs.getString("menejemen")+"', "+
                                     "'"+rs.getString("total_byr")+"','"+InformasiTambahan+"','"+Klinis+"','0')").executeUpdate();
                         }
-                        JOptionPane.showMessageDialog(null,"Proses kirim berhasil..!!");
+                        fungsi.validasi.showMessage("Proses kirim berhasil..!!");
                     } catch (Exception e) {
-                        JOptionPane.showMessageDialog(null,"Proses kirim gagal..!!"+e);
+                        fungsi.validasi.showMessage("Proses kirim gagal..!!"+e);
                         System.out.println("Notif : "+e);
                     } finally{
                         if(rs!=null){
@@ -3164,7 +3164,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
             TeksKosong();
             this.setCursor(Cursor.getDefaultCursor());
         }else{            
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
             TCari.requestFocus();
         } 
     }//GEN-LAST:event_BtnKirimDataFujiActionPerformed
@@ -3188,11 +3188,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatJalan.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -3214,11 +3214,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatInap.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -3237,7 +3237,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                 TeksKosong();
                 this.setCursor(Cursor.getDefaultCursor());
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }else if(TabPilihRawat.getSelectedIndex()==1){
@@ -3251,7 +3251,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                 TeksKosong();
                 this.setCursor(Cursor.getDefaultCursor());
             }else{            
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                 TCari.requestFocus();
             } 
         }
@@ -3276,11 +3276,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatJalan.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -3302,11 +3302,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatInap.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -3328,11 +3328,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatJalan.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -3354,11 +3354,11 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                         this.setCursor(Cursor.getDefaultCursor());
                     }
                 }else{            
-                    JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data permintaan...!!!!");
+                    fungsi.validasi.showMessage("Maaf, silahkan pilih data permintaan...!!!!");
                     TCari.requestFocus();
                 } 
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih Data Permintaan...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih Data Permintaan...!!!!");
                 TabRawatInap.setSelectedIndex(0);
                 TCari.requestFocus();
             }
@@ -3424,7 +3424,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
@@ -3460,7 +3460,7 @@ private void tbRadiologiRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
                 TCari.requestFocus();
             }
         }

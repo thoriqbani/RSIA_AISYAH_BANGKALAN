@@ -763,7 +763,7 @@ public final class DlgBarcodeRalan extends javax.swing.JDialog {
                     Sequel.Commit();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
@@ -1540,7 +1540,7 @@ public final class DlgBarcodeRalan extends javax.swing.JDialog {
                         }
                         
                         if(stokbarang<j){
-                              JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                              fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                               TCariObat.requestFocus();
                               tbObat.setValueAt("", row,1);
                         } 

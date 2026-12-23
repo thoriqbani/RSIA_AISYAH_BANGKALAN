@@ -504,7 +504,7 @@ public final class InventarisCariBarangCSSD extends javax.swing.JDialog {
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Inventaris...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Inventaris...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

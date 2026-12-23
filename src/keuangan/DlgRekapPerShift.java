@@ -528,7 +528,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
         switch (TabRawat.getSelectedIndex()) {
             case 0:
                 if(tabModeRalan.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 }else if(tabModeRalan.getRowCount()!=0){
                     try{
                         File g = new File("file2.css");
@@ -807,7 +807,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 }   break;
             case 1:
                 if(tabModeRanap.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 }else if(tabModeRanap.getRowCount()!=0){
                     try{
                         File g = new File("file2.css");
@@ -1108,7 +1108,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 }   break;
             case 2:
                 if(tabModePemasukan.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 }else if(tabModePemasukan.getRowCount()!=0){
                     try{
                         File g = new File("file2.css");
@@ -1311,7 +1311,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 }   break;
             case 3:
                 if(tabModeDeposit.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 }else if(tabModeDeposit.getRowCount()!=0){
                     try{
                         File g = new File("file2.css");
@@ -1528,7 +1528,7 @@ public class DlgRekapPerShift extends javax.swing.JDialog {
                 }   break;
             case 4:
                 if(tabModePengeluaran.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 }else if(tabModePengeluaran.getRowCount()!=0){
                     try{
                         File g = new File("file2.css");

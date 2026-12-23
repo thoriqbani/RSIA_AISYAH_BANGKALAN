@@ -1285,7 +1285,7 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                 if(tbObat.getValueAt(row,0).toString().equals("false")){
                     if((stokmasuk-(pagi+siang+sore+malam))<0){
                         tbObat.setValueAt(0, row,kolom);  
-                        JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                        fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                         tbObat.requestFocus();
                     }else{
                         tbObat.setValueAt((pagi+siang+sore+malam), row,9);  
@@ -1318,7 +1318,7 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                             
                         if((stokmasuk-((pagi/kapasitas)+(siang/kapasitas)+(sore/kapasitas)+(malam/kapasitas)))<0){
                             tbObat.setValueAt(0, row,kolom);  
-                            JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                            fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                             tbObat.requestFocus();
                         }else{
                             tbObat.setValueAt(((pagi/kapasitas)+(siang/kapasitas)+(sore/kapasitas)+(malam/kapasitas)), row,9);  
@@ -1343,7 +1343,7 @@ private void TanggalKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_T
                 }
                 if((stokmasuk-retur)<0){
                     tbObat.setValueAt(0, row,kolom);  
-                    JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                    fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                     tbObat.requestFocus();
                 }else{
                     tbObat.setValueAt((stokmasuk-retur), row,12);   

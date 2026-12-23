@@ -262,7 +262,7 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(KdKab.getText().trim().equals("")||NmKab.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih kabupaten dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih kabupaten dulu..!!");
             BtnPropinsi.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -408,7 +408,7 @@ public final class BPJSCekReferensiKecamatan extends javax.swing.JDialog {
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

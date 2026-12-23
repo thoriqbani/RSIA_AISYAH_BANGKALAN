@@ -2044,11 +2044,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             LCount.setText(""+tabMode.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }               
             }
         }else if(TabRawat.getSelectedIndex()==1){
@@ -2164,11 +2164,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             LCount.setText(""+tabModeKamar.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }               
             }
         }else if(TabRawat.getSelectedIndex()==2){
@@ -2282,15 +2282,15 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangOK.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }               
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Untuk Ruang OK hanya diijinkan satu mapping lokasi");
+                fungsi.validasi.showMessage("Untuk Ruang OK hanya diijinkan satu mapping lokasi");
             }
         }else if(TabRawat.getSelectedIndex()==3){
             if(tabModeRuangLabPK.getRowCount()==0){
@@ -2403,15 +2403,15 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangLabPK.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }               
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Untuk Ruang Lab PK hanya diijinkan satu mapping lokasi");
+                fungsi.validasi.showMessage("Untuk Ruang Lab PK hanya diijinkan satu mapping lokasi");
             }
         }else if(TabRawat.getSelectedIndex()==4){
             if(tabModeRuangLabPA.getRowCount()==0){
@@ -2524,15 +2524,15 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangLabPA.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }               
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Untuk Ruang Lab PA hanya diijinkan satu mapping lokasi");
+                fungsi.validasi.showMessage("Untuk Ruang Lab PA hanya diijinkan satu mapping lokasi");
             }
         }else if(TabRawat.getSelectedIndex()==5){
             if(tabModeRuangLabMB.getRowCount()==0){
@@ -2645,15 +2645,15 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangLabMB.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }               
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Untuk Ruang Lab MB hanya diijinkan satu mapping lokasi");
+                fungsi.validasi.showMessage("Untuk Ruang Lab MB hanya diijinkan satu mapping lokasi");
             }
         }else if(TabRawat.getSelectedIndex()==6){
             if(tabModeRuangRadiologi.getRowCount()==0){
@@ -2766,15 +2766,15 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangRadiologi.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }               
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Untuk Ruang Lab MB hanya diijinkan satu mapping lokasi");
+                fungsi.validasi.showMessage("Untuk Ruang Lab MB hanya diijinkan satu mapping lokasi");
             }
         }else if(TabRawat.getSelectedIndex()==7){
             if(KodeDepartemenFarmasi.getText().trim().equals("")||NamaDepartemenFarmasi.getText().trim().equals("")){
@@ -2890,11 +2890,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             LCount.setText(""+tabModeRuangFarmasi.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping organisasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }               
             }
         }
@@ -3035,14 +3035,14 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             LCount.setText(""+tabMode.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }  
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data terlebih dahulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih data terlebih dahulu..!!");
             }
         }else if(TabRawat.getSelectedIndex()==1){
             if(tbLokasiKamar.getSelectedRow()>-1){
@@ -3143,14 +3143,14 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             LCount.setText(""+tabModeKamar.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }  
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data terlebih dahulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih data terlebih dahulu..!!");
             }
         }else if(TabRawat.getSelectedIndex()==2){
             if(KodeDepartemenRuangOK.getText().trim().equals("")||NamaDepartemenRuangOK.getText().trim().equals("")){
@@ -3260,11 +3260,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangOK.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -3376,11 +3376,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangLabPK.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -3492,11 +3492,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangLabPA.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -3608,11 +3608,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangLabMB.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -3724,11 +3724,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 LCount.setText(""+tabModeRuangRadiologi.getRowCount());
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -3832,14 +3832,14 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                             LCount.setText(""+tabModeRuangFarmasi.getRowCount());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                        fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                     } 
                 }catch(Exception e){
                     System.out.println("Notifikasi Bridging : "+e);
-                    JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                    fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                 }  
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data terlebih dahulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih data terlebih dahulu..!!");
             }
         }     
 }//GEN-LAST:event_BtnHapusActionPerformed
@@ -3973,11 +3973,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4100,11 +4100,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4223,11 +4223,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4346,11 +4346,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4469,11 +4469,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4592,11 +4592,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4715,11 +4715,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4843,11 +4843,11 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
                                 emptTeks();
                             }
                         }else{
-                            JOptionPane.showMessageDialog(null,"Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
+                            fungsi.validasi.showMessage("Gagal melakukan mapping lokasi ke server Satu Sehat Kemenkes");
                         } 
                     }catch(Exception e){
                         System.out.println("Notifikasi Bridging : "+e);
-                        JOptionPane.showMessageDialog(null,"Error Respon Satu Sehat Kemenkes : "+e);
+                        fungsi.validasi.showMessage("Error Respon Satu Sehat Kemenkes : "+e);
                     }  
                 }                
             }
@@ -4876,7 +4876,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         if(TabRawat.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabMode.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -4895,7 +4895,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeKamar.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeKamar.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -4914,7 +4914,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==2){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRuangOK.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeRuangOK.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -4932,7 +4932,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==3){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRuangLabPK.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeRuangLabPK.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -4950,7 +4950,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==4){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRuangLabPA.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeRuangLabPA.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -4968,7 +4968,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==5){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRuangLabMB.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeRuangLabMB.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -4986,7 +4986,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==6){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRuangRadiologi.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeRuangRadiologi.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    
@@ -5004,7 +5004,7 @@ public final class SatuSehatMapingLokasi extends javax.swing.JDialog {
         }else if(TabRawat.getSelectedIndex()==7){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRuangFarmasi.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnBatal.requestFocus();
             }else if(tabModeRuangFarmasi.getRowCount()!=0){            
                     Map<String, Object> param = new HashMap<>();    

@@ -1746,6 +1746,7 @@ public final class SatuSehatRanapHelper {
                     if (!postOp.isEmpty() && !tracked.containsKey("OP_COND::POSTOP")) {
                         String cJson = "{\"resourceType\":\"Condition\","
                                 + "\"clinicalStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-clinical\",\"code\":\"active\",\"display\":\"Active\"}]},"
+                                + "\"verificationStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-ver-status\",\"code\":\"confirmed\",\"display\":\"Confirmed\"}]},"
                                 + "\"category\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-category\",\"code\":\"encounter-diagnosis\",\"display\":\"Encounter Diagnosis\"}]}],"
                                 + "\"code\":{\"text\":\"" + esc(postOp) + "\"},"
                                 + "\"subject\":{\"reference\":\"Patient/" + idP + "\"},"

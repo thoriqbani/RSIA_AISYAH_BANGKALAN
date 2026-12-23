@@ -868,7 +868,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabData.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeValidasi.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModeValidasi.getRowCount()!=0){
                 try{
@@ -1106,7 +1106,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(TabData.getSelectedIndex()==1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRekapValidasi.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModeRekapValidasi.getRowCount()!=0){
                 try{
@@ -1527,7 +1527,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data validasi...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data validasi...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -1538,7 +1538,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void ppSuratValidasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppSuratValidasiActionPerformed
         if(tbValidasi.getSelectedRow()!= -1){
             if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail validasi terlebih dahulu...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan data detail validasi terlebih dahulu...!!!");
             }else{
                 if(tbDetailValidasi.getRowCount()!=0){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1580,18 +1580,18 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     Valid.MyReport("rptValidasiPengujianSampelLaboratKesling.jasper","report","::[ Laporan Hasil Uji Laboratorium ]::",param);       
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail validasi terlebih dahulu...!!!");
+                    fungsi.validasi.showMessage("Silahkan tampilkan data detail validasi terlebih dahulu...!!!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data validasi...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data validasi...!!!");
         }
     }//GEN-LAST:event_ppSuratValidasiActionPerformed
 
     private void ppHapusValidasiPengujianActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusValidasiPengujianActionPerformed
         if(tbValidasi.getSelectedRow()!= -1){
             if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail validasi terlebih dahulu...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan data detail validasi terlebih dahulu...!!!");
             }else{
                 if(tbValidasi.getValueAt(tbValidasi.getSelectedRow(),9).toString().equals("Belum Bayar")){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1696,12 +1696,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         if(berhasil==true){
                             Sequel.queryu("update labkesling_verifikasi_pengujian_sampel set status='Belum Divalidasi' where no_permintaan='"+tbValidasi.getValueAt(tbValidasi.getSelectedRow(),4).toString()+"'");
                             Sequel.Commit();
-                            JOptionPane.showMessageDialog(null,"Proses hapus selesai...!");
+                            fungsi.validasi.showMessage("Proses hapus selesai...!");
                             tabModeValidasi.removeRow(tbValidasi.getSelectedRow());
                             LTotal.setText(tbValidasi.getRowCount()+"");
                             Valid.tabelKosong(tabModeDetailValidasi);
                         }else{
-                            JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                            fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                             Sequel.RollBack();
                         }
                         
@@ -1711,11 +1711,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     } 
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Sudah bayar, tidak bisa dihapus...!");
+                    fungsi.validasi.showMessage("Sudah bayar, tidak bisa dihapus...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data validasi...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data validasi...!!!");
         }
     }//GEN-LAST:event_ppHapusValidasiPengujianActionPerformed
 

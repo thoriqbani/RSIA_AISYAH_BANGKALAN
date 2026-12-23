@@ -466,7 +466,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabRawat.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabMode.getRowCount()!=0){
                     Map<String, Object> param = new HashMap<>();
@@ -606,11 +606,11 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 System.out.println("Notifikasi Bridging : "+ex);                    
             }            
         }else{            
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data peserta...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data peserta...!!!!");
             TCari.requestFocus();
         }
     }else if(TabRawat.getSelectedIndex()==1){
-        JOptionPane.showMessageDialog(null,"Hanya bisa dilakukan hapus di Data Peserta..!!!");
+        fungsi.validasi.showMessage("Hanya bisa dilakukan hapus di Data Peserta..!!!");
         TabRawat.setSelectedIndex(0);
         TCari.requestFocus();
     }         
@@ -991,24 +991,24 @@ private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     runBackground(() ->tampil());
                 }                    
             }else{
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
             }
         }catch (Exception ex) {
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server PCare terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server PCare terputus...!");
             }else if(ex.toString().contains("500")){
-                JOptionPane.showMessageDialog(null,"Server PCare baru ngambek broooh...!");
+                fungsi.validasi.showMessage("Server PCare baru ngambek broooh...!");
             }else if(ex.toString().contains("401")){
-                JOptionPane.showMessageDialog(null,"Username/Password salah. Lupa password? Wani piro...!");
+                fungsi.validasi.showMessage("Username/Password salah. Lupa password? Wani piro...!");
             }else if(ex.toString().contains("408")){
-                JOptionPane.showMessageDialog(null,"Time out, hayati lelah baaaang...!");
+                fungsi.validasi.showMessage("Time out, hayati lelah baaaang...!");
             }else if(ex.toString().contains("424")){
-                JOptionPane.showMessageDialog(null,"Ambil data masternya yang bener dong coy...!");
+                fungsi.validasi.showMessage("Ambil data masternya yang bener dong coy...!");
             }else if(ex.toString().contains("412")){
-                JOptionPane.showMessageDialog(null,"Tidak sesuai kondisi. Aku, kamu end...!");
+                fungsi.validasi.showMessage("Tidak sesuai kondisi. Aku, kamu end...!");
             }else if(ex.toString().contains("204")){
-                JOptionPane.showMessageDialog(null,"Data tidak ditemukan...!");
+                fungsi.validasi.showMessage("Data tidak ditemukan...!");
             }
         }  
     }

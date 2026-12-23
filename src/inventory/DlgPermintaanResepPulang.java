@@ -615,7 +615,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(NoResep.getText().trim().equals("")){
             Valid.textKosong(NoResep,"No.Resep");
         }else if(tbDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data kosong..!!!!");
+            fungsi.validasi.showMessage("Maaf, data kosong..!!!!");
             tbDokter.requestFocus();
         }else{            
             if(Sequel.cariRegistrasi(TNoRw.getText())>0){
@@ -662,7 +662,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             Sequel.Commit();
                         }else{
                             sukses=false;
-                            JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                            fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                             Sequel.RollBack();
                         }   
                         Sequel.AutoComitTrue();
@@ -685,7 +685,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         ChkJln.setSelected(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan masukkan obat yang mau diberikan...!!!");
+                    fungsi.validasi.showMessage("Silahkan masukkan obat yang mau diberikan...!!!");
                     TCari.requestFocus();
                 }
             }

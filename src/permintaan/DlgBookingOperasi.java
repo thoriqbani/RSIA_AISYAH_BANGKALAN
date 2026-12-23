@@ -1323,10 +1323,10 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             DTPTgl.requestFocus();
         }else if(TPasien.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(!(TPasien.getText().trim().equals(""))){
             if(tbObat.getSelectedRow()!= -1){
                 try{
@@ -1341,7 +1341,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
                     runBackground(() ->tampil());
                     emptTeks();
                 }catch(Exception e){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih terlebih dulu data yang mau anda hapus...\n Klik data pada table untuk memilih data...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan anda pilih terlebih dulu data yang mau anda hapus...\n Klik data pada table untuk memilih data...!!!!");
                 }
             }
         }
@@ -1368,7 +1368,7 @@ public class DlgBookingOperasi extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1952,7 +1952,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnKamarInapActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKamarInapActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -1972,14 +1972,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnKamarInapActionPerformed
 
     private void BtnPermintaanLabActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPermintaanLabActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -1993,14 +1993,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 dlgro.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnPermintaanLabActionPerformed
 
     private void BtnRiwayatPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRiwayatPasienActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2012,14 +2012,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 resume.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnRiwayatPasienActionPerformed
 
     private void BtnTagihanOperasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTagihanOperasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2037,14 +2037,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnTagihanOperasiActionPerformed
 
     private void BtnObatBhpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObatBhpActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2087,7 +2087,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }   
         }
     }//GEN-LAST:event_BtnObatBhpActionPerformed
@@ -2129,7 +2129,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnPreOperasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPreOperasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2143,14 +2143,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnPreOperasiActionPerformed
 
     private void BtnPreAnastesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPreAnastesiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2164,14 +2164,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnPreAnastesiActionPerformed
 
     private void BtnTransferAntarRuangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTransferAntarRuangActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2185,14 +2185,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnTransferAntarRuangActionPerformed
 
     private void BtnChecklistPreOperasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnChecklistPreOperasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2206,14 +2206,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnChecklistPreOperasiActionPerformed
 
     private void BtnSignInSebelumAnestesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSignInSebelumAnestesiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2227,14 +2227,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSignInSebelumAnestesiActionPerformed
 
     private void BtnTimeOutSebelumInsisiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTimeOutSebelumInsisiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2248,14 +2248,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnTimeOutSebelumInsisiActionPerformed
 
     private void BtnSignOutSebelumMenutupLukaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSignOutSebelumMenutupLukaActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2269,14 +2269,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSignOutSebelumMenutupLukaActionPerformed
 
     private void BtnChecklistPostOperasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnChecklistPostOperasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2290,14 +2290,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnChecklistPostOperasiActionPerformed
 
     private void BtnSkorAldrettePascaAnestesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSkorAldrettePascaAnestesiActionPerformed
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()!= -1){
@@ -2311,14 +2311,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSkorAldrettePascaAnestesiActionPerformed
 
     private void BtnSkorStewardPascaAnestesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSkorStewardPascaAnestesiActionPerformed
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()!= -1){
@@ -2332,14 +2332,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSkorStewardPascaAnestesiActionPerformed
 
     private void BtnSkorBromagePascaAnestesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSkorBromagePascaAnestesiActionPerformed
         if(TPasien.getText().trim().equals("")||TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()!= -1){
@@ -2353,14 +2353,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSkorBromagePascaAnestesiActionPerformed
 
     private void BtnPenilaianPreInduksiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPenilaianPreInduksiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2374,14 +2374,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.emptTeks();
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnPenilaianPreInduksiActionPerformed
 
     private void BtnCatatanAnastesiSedasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCatatanAnastesiSedasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2395,14 +2395,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnCatatanAnastesiSedasiActionPerformed
 
     private void BtnPengkajianPaskaOperasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPengkajianPaskaOperasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2416,14 +2416,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnPengkajianPaskaOperasiActionPerformed
 
     private void BtnCatatanObservasiRuangOperasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCatatanObservasiRuangOperasiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{            
             if(tbObat.getSelectedRow()!= -1){
@@ -2437,7 +2437,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 form.setNoRm(TNoRw.getText(),DTPCari2.getDate());
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnCatatanObservasiRuangOperasiActionPerformed

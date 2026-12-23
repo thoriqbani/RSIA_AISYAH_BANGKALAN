@@ -527,7 +527,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){            
             try{
@@ -668,6 +668,30 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_BtnCariKeyPressed
 
+    private String buildMedReqReasonJson(String noRawat) {
+        StringBuilder sb = new StringBuilder();
+        try {
+            String kdPenyakit = Sequel.cariIsi(
+                "select kd_penyakit from diagnosa_pasien where no_rawat=? order by prioritas asc limit 1", noRawat);
+            if (kdPenyakit != null && !kdPenyakit.trim().isEmpty()) {
+                String kodeIcd = kdPenyakit.trim().replace(" ", "").toUpperCase();
+                if (kodeIcd.startsWith("O09")) kodeIcd = kodeIcd.replaceFirst("O09", "Z35");
+                String nmPenyakit = Sequel.cariIsi("select nm_penyakit from penyakit where kd_penyakit=?", kdPenyakit.trim());
+                sb.append("\"reasonCode\": [{\"coding\": [{\"system\": \"http://hl7.org/fhir/sid/icd-10\", \"code\": \"")
+                  .append(SatuSehatFhirClient.esc(kodeIcd)).append("\", \"display\": \"")
+                  .append(SatuSehatFhirClient.esc(nmPenyakit)).append("\"}]}],");
+            }
+            String idCond = Sequel.cariIsi(
+                "select id_condition from satu_sehat_condition where no_rawat=? and id_condition<>'' limit 1", noRawat);
+            if (idCond != null && !idCond.trim().isEmpty()) {
+                sb.append("\"reasonReference\": [{\"reference\": \"Condition/").append(idCond.trim()).append("\"}],");
+            }
+        } catch (Exception e) {
+            System.out.println("Notif buildMedReqReasonJson : " + e);
+        }
+        return sb.toString();
+    }
+
     private String formatAuthoredOnWib(Object val) {
         String raw = val == null ? "" : val.toString().trim();
         Date nowSafe = new Date(System.currentTimeMillis() - 15000L);
@@ -742,6 +766,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "]," +
                                         "\"status\": \"completed\"," +
                                         "\"intent\": \"order\"," +
+                                        "\"priority\": \"routine\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -764,6 +789,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
                                         "}," +
+                                        buildMedReqReasonJson(tbObat.getValueAt(i,2).toString()) +
                                         "\"authoredOn\": \""+formatAuthoredOnWib(tbObat.getValueAt(i,21))+"\"," +
                                         "\"requester\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"," +
@@ -854,6 +880,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "]," +
                                         "\"status\": \"completed\"," +
                                         "\"intent\": \"order\"," +
+                                        "\"priority\": \"routine\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -876,6 +903,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
                                         "}," +
+                                        buildMedReqReasonJson(tbObat.getValueAt(i,2).toString()) +
                                         "\"authoredOn\": \""+formatAuthoredOnWib(tbObat.getValueAt(i,21))+"\"," +
                                         "\"requester\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"," +
@@ -1017,6 +1045,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "]," +
                                         "\"status\": \"completed\"," +
                                         "\"intent\": \"order\"," +
+                                        "\"priority\": \"routine\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -1039,6 +1068,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
                                         "}," +
+                                        buildMedReqReasonJson(tbObat.getValueAt(i,2).toString()) +
                                         "\"authoredOn\": \""+formatAuthoredOnWib(tbObat.getValueAt(i,21))+"\"," +
                                         "\"requester\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"," +
@@ -1121,6 +1151,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "]," +
                                         "\"status\": \"completed\"," +
                                         "\"intent\": \"order\"," +
+                                        "\"priority\": \"routine\"," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -1143,6 +1174,7 @@ public final class SatuSehatKirimMedicationRequest extends javax.swing.JDialog {
                                         "\"encounter\": {" +
                                             "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"" +
                                         "}," +
+                                        buildMedReqReasonJson(tbObat.getValueAt(i,2).toString()) +
                                         "\"authoredOn\": \""+formatAuthoredOnWib(tbObat.getValueAt(i,21))+"\"," +
                                         "\"requester\": {" +
                                             "\"reference\": \"Practitioner/"+iddokter+"\"," +

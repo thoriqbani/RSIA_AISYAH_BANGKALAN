@@ -708,7 +708,7 @@ public final class DlgPerkiraanBiayaRanap extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1429,16 +1429,16 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     if(Sequel.menyimpantf2("perkiraan_biaya_ranap","?,?,?","data",3,new String[]{tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString(),tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString(),tbNilaiRS.getValueAt(tbNilaiRS.getSelectedRow(),2).toString()})==true){
                         runBackground(() ->tampil());
                     }else{
-                        JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+                        fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu perkiraan biaya pasien yang mau dimasukkan perkiraannya ...!!");
+                    fungsi.validasi.showMessage("Silahkan Anda pilih dulu perkiraan biaya pasien yang mau dimasukkan perkiraannya ...!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
+                fungsi.validasi.showMessage("Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+            fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
         }
     }//GEN-LAST:event_MnJadikanPerkiraanActionPerformed
 
@@ -1450,16 +1450,16 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                     if(Sequel.menyimpantf2("perkiraan_biaya_ranap","?,?,?","data",3,new String[]{tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString(),tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString(),tbNilaiINACBG.getValueAt(tbNilaiINACBG.getSelectedRow(),2).toString()})==true){
                         runBackground(() ->tampil());
                     }else{
-                        JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+                        fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu perkiraan biaya pasien yang mau dimasukkan perkiraannya ...!!");
+                    fungsi.validasi.showMessage("Silahkan Anda pilih dulu perkiraan biaya pasien yang mau dimasukkan perkiraannya ...!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
+                fungsi.validasi.showMessage("Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+            fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
         }
     }//GEN-LAST:event_MnJadikanPerkiraan1ActionPerformed
 
@@ -1469,10 +1469,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 System.out.println("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/"+"inacbg/pages/perkiraantarif.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&norawat="+tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString()+"&penyakit="+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString());
                 runBackground(() ->loadURL("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/"+"inacbg/pages/perkiraantarif.php?usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB()+"&norawat="+tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString()+"&penyakit="+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString()));
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
+                fungsi.validasi.showMessage("Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+            fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
         }
     }//GEN-LAST:event_MnJadikanPerkiraan2ActionPerformed
 
@@ -1503,10 +1503,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 WindowInput.dispose();
                 runBackground(() ->tampil());
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
+                fungsi.validasi.showMessage("Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+            fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
         }
     }//GEN-LAST:event_BtnSimpan2ActionPerformed
 
@@ -1520,7 +1520,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             WindowInput.dispose();
             runBackground(() ->tampil());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+            fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
         }
     }//GEN-LAST:event_BtnBatal1ActionPerformed
 
@@ -1538,10 +1538,10 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 WindowInput.setLocationRelativeTo(internalFrame1);
                 WindowInput.setVisible(true);
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
+                fungsi.validasi.showMessage("Silahkan Anda pilih dulu diagnosa pasien yang mau dimasukkan perkiraannya ...!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
+            fungsi.validasi.showMessage("Silahkan Anda pilih dulu pasien yang mau dimasukkan perkiraannya ...!!");
         }
     }//GEN-LAST:event_MnPerkiraanBiayaManualActionPerformed
 
@@ -1979,8 +1979,7 @@ private void BtnCari1KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 engine.getLoadWorker().exceptionProperty().addListener((ObservableValue<? extends Throwable> o, Throwable old, final Throwable value) -> {
                     if (engine.getLoadWorker().getState() == FAILED) {
                         SwingUtilities.invokeLater(() -> {
-                            JOptionPane.showMessageDialog(
-                                    null,
+                            fungsi.validasi.showMessage(
                                     (value != null) ?
                                             engine.getLocation() + "\n" + value.getMessage() :
                                             engine.getLocation() + "\nUnexpected Catatan.",

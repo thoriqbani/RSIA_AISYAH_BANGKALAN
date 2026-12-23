@@ -337,7 +337,7 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -687,7 +687,7 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(NoSEP.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"No.SEP Masih kosong...!!");
+            fungsi.validasi.showMessage("No.SEP Masih kosong...!!");
         }else{
             runBackground(() ->tampil(NoSEP.getText()));
         }   
@@ -710,7 +710,7 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
                 System.out.println("Notifikasi Bridging : "+ex);
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -781,7 +781,7 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
                     }
                 }                      
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);
@@ -860,11 +860,11 @@ public final class BPJSCekDataSEPInternal extends javax.swing.JDialog {
             nameNode = root.path("metaData");
             System.out.println("code : "+nameNode.path("code").asText());
             System.out.println("message : "+nameNode.path("message").asText());
-            JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+            fungsi.validasi.showMessage(nameNode.path("message").asText());
         } catch (Exception e) {   
             System.out.println("Notif : "+e);
             if(e.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }

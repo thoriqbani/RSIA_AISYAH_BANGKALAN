@@ -210,7 +210,7 @@ public final class SatuSehatKirimLaporanOperasi extends javax.swing.JDialog {
                 String idEncounter = tbOperasi.getValueAt(i, 7).toString();
                 String tindakan = tbOperasi.getValueAt(i, 5).toString();
                 if (idEncounter.trim().equals("")) {
-                    JOptionPane.showMessageDialog(null, "Pasien " + tbOperasi.getValueAt(i, 4) + " (" + noRawat + ") belum memiliki ID Encounter SATUSEHAT!");
+                    fungsi.validasi.showMessage( "Pasien " + tbOperasi.getValueAt(i, 4) + " (" + noRawat + ") belum memiliki ID Encounter SATUSEHAT!");
                 } else {
                     System.out.println("Proses bridging Laporan Operasi SATUSEHAT untuk no_rawat: " + noRawat + ", Encounter: " + idEncounter);
                     String compId = "";
@@ -404,7 +404,7 @@ public final class SatuSehatKirimLaporanOperasi extends javax.swing.JDialog {
     }
 
     private void cetakOperasi() {
-        if (tabMode.getRowCount() == 0) { JOptionPane.showMessageDialog(null, "Maaf, data sudah habis..."); return; }
+        if (tabMode.getRowCount() == 0) { fungsi.validasi.showMessage( "Maaf, data sudah habis..."); return; }
         setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder html = new StringBuilder("<tr class='isi'><td><b>Tgl.Operasi</b></td><td><b>No.Rawat</b></td><td><b>No.RM</b></td><td><b>Nama Pasien</b></td><td><b>Tindakan Bedah</b></td><td><b>Operator</b></td><td><b>ID Encounter</b></td><td><b>Status</b></td></tr>");

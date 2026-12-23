@@ -625,7 +625,7 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
             Valid.textKosong(TNoRw,"pasien");
         }else{
             if(Minimal.getSelectedItem().equals("TIDAK") && Partial.getSelectedItem().equals("TIDAK") && Total.getSelectedItem().equals("TIDAK")){
-               JOptionPane.showMessageDialog(null,"Maaf, Pilih IYA salah satu Klasifikasi Ketergantungan Pasien Untuk Menyimpan...!");
+               fungsi.validasi.showMessage("Maaf, Pilih IYA salah satu Klasifikasi Ketergantungan Pasien Untuk Menyimpan...!");
             }else{
                 if(Sequel.menyimpantf("data_klasifikasi_pasien_ranap","?,?,?,?,?,?","Data",6,new String[]{
                         Valid.SetTgl(Tanggal.getSelectedItem()+""),TNoRw.getText(),Minimal.getSelectedItem().toString(),Partial.getSelectedItem().toString(),Total.getSelectedItem().toString(),Kamar.getText()
@@ -664,7 +664,7 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
             })==true){
                 runBackground(() ->tampil());
             }else{
-                JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+                fungsi.validasi.showMessage("Gagal menghapus..!!");
             }
         }            
             
@@ -684,7 +684,7 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
         }else{   
             if(tbObat.getSelectedRow()!= -1){
                 if(Minimal.getSelectedItem().equals("TIDAK") && Partial.getSelectedItem().equals("TIDAK") && Total.getSelectedItem().equals("TIDAK")){
-                     JOptionPane.showMessageDialog(null,"Maaf, Pilih IYA salah satu Klasifikasi Ketergantungan Pasien Untuk Ganti...!");
+                     fungsi.validasi.showMessage("Maaf, Pilih IYA salah satu Klasifikasi Ketergantungan Pasien Untuk Ganti...!");
                 }else{
                     Sequel.mengedit("data_klasifikasi_pasien_ranap","tanggal=? and no_rawat=?","tanggal=?,no_rawat=?,Minimal=?,Partial=?,Total=?",7,new String[]{
                         Valid.SetTgl(Tanggal.getSelectedItem()+""),TNoRw.getText(),
@@ -722,7 +722,7 @@ public final class DlgDataKlasifikasiPasienRanap extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

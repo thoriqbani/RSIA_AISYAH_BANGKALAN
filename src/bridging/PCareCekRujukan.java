@@ -278,7 +278,7 @@ public final class PCareCekRujukan extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -475,7 +475,7 @@ public final class PCareCekRujukan extends javax.swing.JDialog {
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(diagnosa.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan masukkan No.Rujukan terlebih dahulu..!!!");
+            fungsi.validasi.showMessage("Silahkan masukkan No.Rujukan terlebih dahulu..!!!");
         }else{
             tampil(diagnosa.getText());
         }        
@@ -598,24 +598,24 @@ public final class PCareCekRujukan extends javax.swing.JDialog {
                     "Info Denda",": "+response.path("infoDenda").asText()
                 });
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }  
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server PCare terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server PCare terputus...!");
             }else if(ex.toString().contains("500")){
-                JOptionPane.showMessageDialog(null,"Server PCare baru ngambek broooh...!");
+                fungsi.validasi.showMessage("Server PCare baru ngambek broooh...!");
             }else if(ex.toString().contains("401")){
-                JOptionPane.showMessageDialog(null,"Username/Password salah. Lupa password? Wani piro...!");
+                fungsi.validasi.showMessage("Username/Password salah. Lupa password? Wani piro...!");
             }else if(ex.toString().contains("408")){
-                JOptionPane.showMessageDialog(null,"Time out, hayati lelah baaaang...!");
+                fungsi.validasi.showMessage("Time out, hayati lelah baaaang...!");
             }else if(ex.toString().contains("424")){
-                JOptionPane.showMessageDialog(null,"Ambil data masternya yang bener dong coy...!");
+                fungsi.validasi.showMessage("Ambil data masternya yang bener dong coy...!");
             }else if(ex.toString().contains("412")){
-                JOptionPane.showMessageDialog(null,"Tidak sesuai kondisi. Aku, kamu end...!");
+                fungsi.validasi.showMessage("Tidak sesuai kondisi. Aku, kamu end...!");
             }else if(ex.toString().contains("204")){
-                JOptionPane.showMessageDialog(null,"Data tidak ditemukan...!");
+                fungsi.validasi.showMessage("Data tidak ditemukan...!");
             }
         }
     }   

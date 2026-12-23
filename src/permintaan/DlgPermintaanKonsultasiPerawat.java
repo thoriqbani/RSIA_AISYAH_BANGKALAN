@@ -1145,7 +1145,7 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
                 runBackground(() ->tampil());
                 emptTeks();
             }else{
-                JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+                fungsi.validasi.showMessage("Gagal menghapus..!!");
             }
         }else{
             JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
@@ -1175,7 +1175,7 @@ public class DlgPermintaanKonsultasiPerawat extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1426,12 +1426,12 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     ganti();
                 }else{
                     if(!tbObat.getValueAt(tbObat.getSelectedRow(),18).toString().equals("")){
-                        JOptionPane.showMessageDialog(null,"Sudah ada jawaban dokter yang dikonsuli, data tidak bisa diubah ..!!");
+                        fungsi.validasi.showMessage("Sudah ada jawaban dokter yang dikonsuli, data tidak bisa diubah ..!!");
                     }else{
                         if(tbObat.getValueAt(tbObat.getSelectedRow(),9).toString().equals(akses.getkode())){
                             ganti();
                         }else{
-                            JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh perawat yang bersangkutan..!!");
+                            fungsi.validasi.showMessage("Hanya bisa diganti oleh perawat yang bersangkutan..!!");
                         }
                     }
                 }
@@ -1463,7 +1463,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnJawabanDikonsuliActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnJawabanDikonsuliActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()!= -1){
@@ -1479,18 +1479,18 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         WindowInput.setVisible(true);
                         Respon.requestFocus();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, hanya bisa dijawab oleh dokter yang dikonsuli...!!!!");
+                        fungsi.validasi.showMessage("Maaf, hanya bisa dijawab oleh dokter yang dikonsuli...!!!!");
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnJawabanDikonsuliActionPerformed
 
     private void BtnDokumentasiKonsulActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokumentasiKonsulActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()!= -1){
@@ -1521,17 +1521,17 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         "where konsultasi_perawat.no_permintaan='"+NoPermintaan.getText()+"' ",param);
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, belum ada jawaban dokter yang dikonsuli...!!!!");
+                    fungsi.validasi.showMessage("Maaf, belum ada jawaban dokter yang dikonsuli...!!!!");
                 }   
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnDokumentasiKonsulActionPerformed
 
     private void BtnRiwayatPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRiwayatPasienActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()!= -1){
@@ -1543,7 +1543,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 resume.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnRiwayatPasienActionPerformed
@@ -1605,7 +1605,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     runBackground(() ->tampil());
                     emptTeks();
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan atau mengedit jawaban konsultasi perawat...!!!");
+                fungsi.validasi.showMessage("Maaf, gagal menyimpan atau mengedit jawaban konsultasi perawat...!!!");
                 R1.setSelected(true);
                 runBackground(() ->tampil());
                 emptTeks();

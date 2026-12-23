@@ -11591,7 +11591,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                 break;
         }
         if(tabel==null){
-            JOptionPane.showMessageDialog(null,"Maaf, tab ini tidak memiliki data untuk dicetak...!!!!");
+            fungsi.validasi.showMessage("Maaf, tab ini tidak memiliki data untuk dicetak...!!!!");
             return;
         }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -12389,7 +12389,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataIGDPrimer();
         }else{
             ChkAccorIGDPrimer.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorIGDPrimerActionPerformed
 
@@ -12417,7 +12417,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataIGDSekunder();
         }else{
             ChkAccorIGDSekunder.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorIGDSekunderActionPerformed
 
@@ -12535,7 +12535,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanIGD();
         }else{
             ChkAccorAwalKeperawatanIGD.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanIGDActionPerformed
 
@@ -12563,7 +12563,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanRalan();
         }else{
             ChkAccorAwalKeperawatanRalan.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanRalanActionPerformed
 
@@ -12591,7 +12591,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanGigi();
         }else{
             ChkAccorAwalKeperawatanGigi.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanGigiActionPerformed
 
@@ -12619,7 +12619,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanBayi();
         }else{
             ChkAccorAwalKeperawatanBayi.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanBayiActionPerformed
 
@@ -12647,7 +12647,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanKandungan();
         }else{
             ChkAccorAwalKeperawatanKandungan.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanKandunganActionPerformed
 
@@ -12675,7 +12675,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanPsikiatri();
         }else{
             ChkAccorAwalKeperawatanPsikiatri.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanPsikiatriActionPerformed
 
@@ -12703,7 +12703,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanGeriatri();
         }else{
             ChkAccorAwalKeperawatanGeriatri.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanGeriatriActionPerformed
 
@@ -12731,7 +12731,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanRanap();
         }else{
             ChkAccorAwalKeperawatanRanap.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanRanapActionPerformed
 
@@ -12759,7 +12759,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataAwalKeperawatanKandunganRanap();
         }else{
             ChkAccorAwalKeperawatanKandunganRanap.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorAwalKeperawatanKandunganRanapActionPerformed
 
@@ -16836,7 +16836,7 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
             getDataMedisRalanGigi();
         }else{
             ChkAccorMedisRalanGigi.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan penilaiannya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorMedisRalanGigiActionPerformed
 
@@ -43617,6 +43617,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -46075,6 +46084,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -56337,6 +56355,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -57724,6 +57751,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -59131,6 +59167,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -59192,6 +59237,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -60476,6 +60530,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -60529,6 +60592,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -61360,6 +61432,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -62083,6 +62164,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -62620,6 +62710,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -63110,6 +63209,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -64140,6 +64248,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -65098,6 +65215,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -66692,6 +66818,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -68156,6 +68291,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -69906,6 +70050,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -71480,6 +71633,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -73793,6 +73955,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -75874,6 +76045,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -78533,6 +78713,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -80915,6 +81104,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -82610,6 +82808,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -84127,6 +84334,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -86128,6 +86344,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -87938,6 +88163,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -89626,6 +89860,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -91143,6 +91386,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -93007,6 +93259,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -93068,6 +93329,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -94756,6 +95026,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -94809,6 +95088,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -96496,6 +96784,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -98018,6 +98315,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -99626,6 +99932,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -99687,6 +100002,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -101135,6 +101459,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -101188,6 +101521,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -103618,6 +103960,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -103679,6 +104030,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -105868,6 +106228,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -105921,6 +106290,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -107532,6 +107910,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -107593,6 +107980,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -109041,6 +109437,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -109094,6 +109499,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -110756,6 +111170,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -110817,6 +111240,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -112322,6 +112754,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -112375,6 +112816,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -114038,6 +114488,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -114099,6 +114558,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -115604,6 +116072,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -115657,6 +116134,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -117389,6 +117875,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -117450,6 +117945,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -119019,6 +119523,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -119072,6 +119585,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -120989,6 +121511,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -121050,6 +121581,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -122781,6 +123321,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -122834,6 +123383,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -124376,6 +124934,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -124437,6 +125004,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -125828,6 +126404,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -125881,6 +126466,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -127542,6 +128136,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -127603,6 +128206,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -129108,6 +129720,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -129161,6 +129782,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -131021,6 +131651,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -131082,6 +131721,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -132765,6 +133413,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -132818,6 +133475,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -134875,6 +135541,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -134936,6 +135611,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -136790,6 +137474,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -136843,6 +137536,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -137804,6 +138506,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -138871,6 +139582,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -140615,6 +141335,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -140676,6 +141405,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -142083,6 +142821,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -142136,6 +142883,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -142834,6 +143590,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -142895,6 +143660,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -143508,6 +144282,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -143561,6 +144344,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -144306,6 +145098,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -144367,6 +145168,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -144689,6 +145499,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -144742,6 +145561,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -145527,6 +146355,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -146258,6 +147095,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +
@@ -158361,6 +159207,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                 "}" +
                                             "]" +
                                         "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
                                         "\"category\": [" +
                                             "{" +
                                                 "\"coding\": [" +
@@ -162021,6 +162876,15 @@ public final class SatuSehatKirimCompositionRME extends javax.swing.JDialog {
                                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                                     "\"code\": \"active\"," +
                                                     "\"display\": \"Active\"" +
+                                                "}" +
+                                            "]" +
+                                        "}," +
+                                        "\"verificationStatus\": {" +
+                                            "\"coding\": [" +
+                                                "{" +
+                                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                                    "\"code\": \"confirmed\"," +
+                                                    "\"display\": \"Confirmed\"" +
                                                 "}" +
                                             "]" +
                                         "}," +

@@ -962,7 +962,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
                     BtnLihatQR.setEnabled(true);
                 }
             } else {
-                JOptionPane.showMessageDialog(null, "No. Rawat " + noRawat + " tidak ditemukan dalam database registrasi!");
+                fungsi.validasi.showMessage( "No. Rawat " + noRawat + " tidak ditemukan dalam database registrasi!");
             }
         } catch (Exception e) {
             System.out.println("Error isCek SSRME: " + e.getMessage());
@@ -1134,13 +1134,13 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
     private void btnCHLinkActionPerformed(ActionEvent evt) {
         // Adendum 2: Cek hak akses
         if (!akses.getadmin() && !akses.getsatu_sehat_monitoring() && !akses.getsatu_sehat_kirim_encounter()) {
-            JOptionPane.showMessageDialog(null, "Akses ditolak: Anda tidak memiliki hak akses modul SatuSehat!");
+            fungsi.validasi.showMessage( "Akses ditolak: Anda tidak memiliki hak akses modul SatuSehat!");
             return;
         }
 
         // Adendum 11: Validasi No. Rawat telah di-ENTER dan dimuat
         if (loadedNoRw.isEmpty() || !loadedNoRw.equalsIgnoreCase(TNoRw.getText().trim())) {
-            JOptionPane.showMessageDialog(null, "No. Rawat belum dimuat secara valid. Silakan ketik No. Rawat lalu tekan ENTER!");
+            fungsi.validasi.showMessage( "No. Rawat belum dimuat secara valid. Silakan ketik No. Rawat lalu tekan ENTER!");
             TNoRw.requestFocus();
             return;
         }
@@ -1157,7 +1157,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         if (TIHSPasien.getText().trim().isEmpty()) {
             String detailErr = (cekNikService.lastErrorCreatePatient != null && !cekNikService.lastErrorCreatePatient.isEmpty())
                 ? "\nRespon SatuSehat: " + cekNikService.lastErrorCreatePatient : "";
-            JOptionPane.showMessageDialog(null, "IHS Pasien belum ditemukan untuk NIK: " + TNoKTPPasien.getText().trim() +
+            fungsi.validasi.showMessage( "IHS Pasien belum ditemukan untuk NIK: " + TNoKTPPasien.getText().trim() +
                 ".\nPastikan NIK Pasien terdaftar dan valid di Dukcapil / Kemenkes SatuSehat!" + detailErr, "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -1172,18 +1172,18 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         }
 
         if (TIHSDokter.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "IHS Dokter belum ditemukan untuk NIK Dokter: " + TNoKTPDokter.getText().trim() +
+            fungsi.validasi.showMessage( "IHS Dokter belum ditemukan untuk NIK Dokter: " + TNoKTPDokter.getText().trim() +
                 ".\nPastikan NIK Dokter terdaftar sebagai Praktisi SatuSehat!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         if (TPasien.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nama Pasien tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Nama Pasien tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         if (TNmDokter.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nama Dokter tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Nama Dokter tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -1193,12 +1193,12 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         // Adendum 3: EMERGENCY wajib Alasan + Nama Pengantar
         if (isEmergency) {
             if (TAlasanEmergency.getText().trim().isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Alasan gawat darurat wajib diisi!");
+                fungsi.validasi.showMessage( "Alasan gawat darurat wajib diisi!");
                 TAlasanEmergency.requestFocus();
                 return;
             }
             if (TNamaPengantar.getText().trim().isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Nama wali / pengantar pasien wajib diisi!");
+                fungsi.validasi.showMessage( "Nama wali / pengantar pasien wajib diisi!");
                 TNamaPengantar.requestFocus();
                 return;
             }
@@ -1234,7 +1234,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
                     bukaFormKYC();
                 }
             } else {
-                JOptionPane.showMessageDialog(null, "Gagal Request Consent (CHLink):\n" + msg +
+                fungsi.validasi.showMessage( "Gagal Request Consent (CHLink):\n" + msg +
                     (reqId.isEmpty() ? "" : "\nRequest ID: " + reqId), "Peringatan", JOptionPane.WARNING_MESSAGE);
             }
             tampil();
@@ -1260,13 +1260,13 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
     private void btnSHLinkActionPerformed(ActionEvent evt) {
         // Adendum 2: Cek hak akses
         if (!akses.getadmin() && !akses.getsatu_sehat_monitoring() && !akses.getsatu_sehat_kirim_encounter()) {
-            JOptionPane.showMessageDialog(null, "Akses ditolak: Anda tidak memiliki hak akses modul SatuSehat!");
+            fungsi.validasi.showMessage( "Akses ditolak: Anda tidak memiliki hak akses modul SatuSehat!");
             return;
         }
 
         // Adendum 11: Validasi No. Rawat
         if (loadedNoRw.isEmpty() || !loadedNoRw.equalsIgnoreCase(TNoRw.getText().trim())) {
-            JOptionPane.showMessageDialog(null, "No. Rawat belum dimuat secara valid. Silakan ketik No. Rawat lalu tekan ENTER!");
+            fungsi.validasi.showMessage( "No. Rawat belum dimuat secara valid. Silakan ketik No. Rawat lalu tekan ENTER!");
             TNoRw.requestFocus();
             return;
         }
@@ -1283,7 +1283,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         if (TIHSPasien.getText().trim().isEmpty()) {
             String detailErr = (cekNikService.lastErrorCreatePatient != null && !cekNikService.lastErrorCreatePatient.isEmpty())
                 ? "\nRespon SatuSehat: " + cekNikService.lastErrorCreatePatient : "";
-            JOptionPane.showMessageDialog(null, "IHS Pasien belum ditemukan untuk NIK: " + TNoKTPPasien.getText().trim() +
+            fungsi.validasi.showMessage( "IHS Pasien belum ditemukan untuk NIK: " + TNoKTPPasien.getText().trim() +
                 ".\nPastikan NIK Pasien terdaftar dan valid di Dukcapil / Kemenkes SatuSehat!" + detailErr, "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -1298,18 +1298,18 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         }
 
         if (TIHSDokter.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "IHS Dokter belum ditemukan untuk NIK Dokter: " + TNoKTPDokter.getText().trim() +
+            fungsi.validasi.showMessage( "IHS Dokter belum ditemukan untuk NIK Dokter: " + TNoKTPDokter.getText().trim() +
                 ".\nPastikan NIK Dokter terdaftar sebagai Praktisi SatuSehat!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         if (TPasien.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nama Pasien tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Nama Pasien tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         if (TNmDokter.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nama Dokter tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Nama Dokter tidak boleh kosong!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
@@ -1319,12 +1319,12 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         // Adendum 3: EMERGENCY wajib Alasan + Nama Pengantar
         if (isEmergency) {
             if (TAlasanEmergency.getText().trim().isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Alasan gawat darurat wajib diisi!");
+                fungsi.validasi.showMessage( "Alasan gawat darurat wajib diisi!");
                 TAlasanEmergency.requestFocus();
                 return;
             }
             if (TNamaPengantar.getText().trim().isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Nama wali / pengantar pasien wajib diisi!");
+                fungsi.validasi.showMessage( "Nama wali / pengantar pasien wajib diisi!");
                 TNamaPengantar.requestFocus();
                 return;
             }
@@ -1344,7 +1344,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         if (Boolean.TRUE.equals(resp.get("success"))) {
             if (Boolean.TRUE.equals(resp.get("hasWarning"))) {
                 // Adendum 4: Tampilkan peringatan data partial
-                JOptionPane.showMessageDialog(null, "Rekam medis SatuSehat berhasil dibuka!\nCatatan Kemenkes: " +
+                fungsi.validasi.showMessage( "Rekam medis SatuSehat berhasil dibuka!\nCatatan Kemenkes: " +
                     resp.get("warningMessage"), "Pemberitahuan Partial Data", JOptionPane.INFORMATION_MESSAGE);
             }
         } else {
@@ -1354,7 +1354,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
             if (Boolean.TRUE.equals(resp.get("consentRequired"))) {
                 if (isEmergency) {
                     // Adendum 17
-                    JOptionPane.showMessageDialog(null, msg, "Akses Emergency Ditolak", JOptionPane.ERROR_MESSAGE);
+                    fungsi.validasi.showMessage( msg, "Akses Emergency Ditolak", JOptionPane.ERROR_MESSAGE);
                 } else {
                     int opt = JOptionPane.showConfirmDialog(null,
                         "Persetujuan Pasien Diperlukan (CONSENT_REQUIRED).\n" +
@@ -1370,7 +1370,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
                     }
                 }
             } else {
-                JOptionPane.showMessageDialog(null, "Gagal Membuka SSRME:\n" + msg +
+                fungsi.validasi.showMessage( "Gagal Membuka SSRME:\n" + msg +
                     (reqId.isEmpty() ? "" : "\nRequest ID: " + reqId), "Peringatan", JOptionPane.WARNING_MESSAGE);
             }
         }
@@ -1382,13 +1382,13 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
      */
     private void btnHapusActionPerformed(ActionEvent evt) {
         if (!akses.getadmin()) {
-            JOptionPane.showMessageDialog(null, "Maaf, hanya Administrator yang berhak menghapus log audit!");
+            fungsi.validasi.showMessage( "Maaf, hanya Administrator yang berhak menghapus log audit!");
             return;
         }
 
         int row = tbLog.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Silakan pilih baris log audit yang ingin dihapus pada tabel!");
+            fungsi.validasi.showMessage( "Silakan pilih baris log audit yang ingin dihapus pada tabel!");
             return;
         }
 
@@ -1398,7 +1398,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
 
         // Adendum 20: Log BUKA_SSRME dan EMERGENCY tidak bisa dihapus oleh admin sekalipun
         if ("EMERGENCY".equalsIgnoreCase(tipeAkses) || "BUKA_SSRME".equalsIgnoreCase(statusAkses)) {
-            JOptionPane.showMessageDialog(null,
+            fungsi.validasi.showMessage(
                 "Demi kepatuhan audit regulasi Kemenkes RI, log audit bertipe EMERGENCY atau status BUKA_SSRME TIDAK DAPAT DIHAPUS oleh siapapun!",
                 "Penolakan Kebijakan Keamanan", JOptionPane.ERROR_MESSAGE);
             return;
@@ -1410,10 +1410,10 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
         if (confirm == JOptionPane.YES_OPTION) {
             boolean hapus = Sequel.queryu2tf("DELETE FROM satu_sehat_ssrme_akses WHERE id_akses = ?", 1, new String[]{idAkses});
             if (hapus) {
-                JOptionPane.showMessageDialog(null, "Log audit berhasil dihapus!");
+                fungsi.validasi.showMessage( "Log audit berhasil dihapus!");
                 tampil();
             } else {
-                JOptionPane.showMessageDialog(null, "Gagal menghapus log audit!");
+                fungsi.validasi.showMessage( "Gagal menghapus log audit!");
             }
         }
     }
@@ -1424,7 +1424,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
      */
     private void btnPrintActionPerformed(ActionEvent evt) {
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Tidak ada data log yang dapat dicetak!");
+            fungsi.validasi.showMessage( "Tidak ada data log yang dapat dicetak!");
             return;
         }
 
@@ -1454,19 +1454,19 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
      */
     private void bukaTautanDariTabel() {
         if (!akses.getadmin() && !akses.getsatu_sehat_monitoring() && !akses.getsatu_sehat_kirim_encounter()) {
-            JOptionPane.showMessageDialog(null, "Akses ditolak: Anda tidak memiliki wewenang membuka tautan SSRME!");
+            fungsi.validasi.showMessage( "Akses ditolak: Anda tidak memiliki wewenang membuka tautan SSRME!");
             return;
         }
 
         int row = tbLog.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Silakan pilih baris log terlebih dahulu!");
+            fungsi.validasi.showMessage( "Silakan pilih baris log terlebih dahulu!");
             return;
         }
 
         Object shlinkUrlObj = tbLog.getValueAt(row, 16);
         if (shlinkUrlObj == null || shlinkUrlObj.toString().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Baris ini tidak memiliki tautan SHLink yang valid!");
+            fungsi.validasi.showMessage( "Baris ini tidak memiliki tautan SHLink yang valid!");
             return;
         }
 
@@ -1475,14 +1475,14 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
 
         // Adendum 16: Tautan kedaluwarsa tidak dibuka
         if (isTautanKedaluwarsa(expiredAt)) {
-            JOptionPane.showMessageDialog(null, "Tautan ini telah kedaluwarsa (" + expiredAt + ") dan tidak dapat dibuka kembali!",
+            fungsi.validasi.showMessage( "Tautan ini telah kedaluwarsa (" + expiredAt + ") dan tidak dapat dibuka kembali!",
                 "Tautan Kedaluwarsa", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         boolean ok = SatuSehatSSRME.bukaBrowser(shlinkUrl);
         if (!ok) {
-            JOptionPane.showMessageDialog(null, "Gagal membuka browser otomatis. Pastikan peramban default terpasang.");
+            fungsi.validasi.showMessage( "Gagal membuka browser otomatis. Pastikan peramban default terpasang.");
         }
     }
 
@@ -1492,9 +1492,9 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
             Object shlinkUrlObj = tbLog.getValueAt(row, 16);
             if (shlinkUrlObj != null && !shlinkUrlObj.toString().trim().isEmpty()) {
                 Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(shlinkUrlObj.toString().trim()), null);
-                JOptionPane.showMessageDialog(null, "Tautan SHLink berhasil disalin ke clipboard!");
+                fungsi.validasi.showMessage( "Tautan SHLink berhasil disalin ke clipboard!");
             } else {
-                JOptionPane.showMessageDialog(null, "Tautan SHLink kosong!");
+                fungsi.validasi.showMessage( "Tautan SHLink kosong!");
             }
         }
     }
@@ -1505,9 +1505,9 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
             Object chlObj = tbLog.getValueAt(row, 15);
             if (chlObj != null && !chlObj.toString().trim().isEmpty()) {
                 Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(chlObj.toString().trim()), null);
-                JOptionPane.showMessageDialog(null, "Tautan Consent (Verification URL) berhasil disalin ke clipboard!");
+                fungsi.validasi.showMessage( "Tautan Consent (Verification URL) berhasil disalin ke clipboard!");
             } else {
-                JOptionPane.showMessageDialog(null, "Tautan Consent kosong!");
+                fungsi.validasi.showMessage( "Tautan Consent kosong!");
             }
         }
     }
@@ -1522,7 +1522,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
                 String nrw = tbLog.getValueAt(row, 2).toString();
                 tampilkanQRModal(chlObj.toString().trim(), exp, pas, nrw);
             } else {
-                JOptionPane.showMessageDialog(null, "Baris ini tidak memiliki Verification URL Consent!");
+                fungsi.validasi.showMessage( "Baris ini tidak memiliki Verification URL Consent!");
             }
         }
     }
@@ -1548,7 +1548,7 @@ public final class SatuSehatSSRMEView extends javax.swing.JDialog {
 
     private void tampilkanQRDialog() {
         if (currentVerificationUrl.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Belum ada Verification URL Consent untuk pasien ini!");
+            fungsi.validasi.showMessage( "Belum ada Verification URL Consent untuk pasien ini!");
             return;
         }
         tampilkanQRModal(currentVerificationUrl, currentExpiredAt, TPasien.getText().trim(), loadedNoRw);

@@ -248,7 +248,7 @@ public final class YaskiReferensiKabupaten extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(KdProp.getText().trim().equals("")||NmProp.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih propinsi dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih propinsi dulu..!!");
             BtnPropinsi.requestFocus();
         }else{
             runBackground(() ->tampil(Kabupaten.getText()));

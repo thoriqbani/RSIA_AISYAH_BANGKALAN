@@ -305,7 +305,7 @@ public final class SisruteCekReferensiKriteriaAlat extends javax.swing.JDialog {
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,root.path("detail").asText());                
+                fungsi.validasi.showMessage(root.path("detail").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

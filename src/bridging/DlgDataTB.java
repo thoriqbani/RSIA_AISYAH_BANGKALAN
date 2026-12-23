@@ -1864,9 +1864,9 @@ public final class DlgDataTB extends javax.swing.JDialog {
             } catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server SITB terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server SITB terputus...!");
                 }else if(ex.toString().contains("502")){
-                    JOptionPane.showMessageDialog(null,"Connection timed out. Hayati lelah bang...!");
+                    fungsi.validasi.showMessage("Connection timed out. Hayati lelah bang...!");
                 }
             }
             if(Sequel.menyimpantf("data_tb","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Data",50,new String[]{
@@ -2041,9 +2041,9 @@ public final class DlgDataTB extends javax.swing.JDialog {
                 } catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
                     if(ex.toString().contains("UnknownHostException")){
-                        JOptionPane.showMessageDialog(null,"Koneksi ke server SITT terputus...!");
+                        fungsi.validasi.showMessage("Koneksi ke server SITT terputus...!");
                     }else if(ex.toString().contains("502")){
-                        JOptionPane.showMessageDialog(null,"Connection timed out. Hayati lelah bang...!");
+                        fungsi.validasi.showMessage("Connection timed out. Hayati lelah bang...!");
                     }
                 }
                 if(Sequel.mengedittf("data_tb","no_rawat=?","no_rawat=?,id_tb_03=?,id_periode_laporan=?,tanggal_buat_laporan=?,tahun_buat_laporan=?,kd_wasor=?,noregkab=?,id_propinsi=?,kd_kabupaten=?,id_kecamatan=?,id_kelurahan=?,nama_rujukan=?,sebutkan1=?,tipe_diagnosis=?,klasifikasi_lokasi_anatomi=?,klasifikasi_riwayat_pengobatan=?,klasifikasi_status_hiv=?,total_skoring_anak=?,konfirmasiSkoring5=?,konfirmasiSkoring6=?,tanggal_mulai_pengobatan=?,paduan_oat=?,sumber_obat=?,sebutkan=?,sebelum_pengobatan_hasil_mikroskopis=?,sebelum_pengobatan_hasil_tes_cepat=?,sebelum_pengobatan_hasil_biakan=?,noreglab_bulan_2=?,hasil_mikroskopis_bulan_2=?,noreglab_bulan_3=?,hasil_mikroskopis_bulan_3=?,noreglab_bulan_5=?,hasil_mikroskopis_bulan_5=?,akhir_pengobatan_noreglab=?,akhir_pengobatan_hasil_mikroskopis=?,tanggal_hasil_akhir_pengobatan=?,hasil_akhir_pengobatan=?,tanggal_dianjurkan_tes=?,tanggal_tes_hiv=?,hasil_tes_hiv=?,ppk=?,art=?,tb_dm=?,terapi_dm=?,pindah_ro=?,status_pengobatan=?,foto_toraks=?,toraks_tdk_dilakukan=?,keterangan=?,kode_icd_x=?",51,new String[]{
@@ -2090,7 +2090,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2788,7 +2788,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnKelurahanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKelurahanActionPerformed
         if(KdKec.getText().trim().equals("")||Kecamatan.getText().trim().equals("")||Kecamatan.getText().trim().equals("KECAMATAN")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih kecamatan dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih kecamatan dulu..!!");
             BtnKelurahan.requestFocus();
         }else{
             YaskiReferensiKelurahan kelurahan=new YaskiReferensiKelurahan(null,false);
@@ -2858,7 +2858,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnKecamatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKecamatanActionPerformed
         if(KdKab.getText().trim().equals("")||Kabupaten.getText().trim().equals("")||Kabupaten.getText().trim().equals("KABUPATEN")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih kabupaten dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih kabupaten dulu..!!");
             BtnKabupaten.requestFocus();
         }else{
             YaskiReferensiKecamatan kecamatan=new YaskiReferensiKecamatan(null,false);
@@ -2970,7 +2970,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnKabupatenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKabupatenActionPerformed
         if(KdProp.getText().trim().equals("")||Propinsi.getText().trim().equals("")||Propinsi.getText().trim().equals("PROPINSI")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih propinsi dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih propinsi dulu..!!");
             BtnPropinsi.requestFocus();
         }else{
             YaskiReferensiKabupaten kabupaten=new YaskiReferensiKabupaten(null,false);
@@ -3040,7 +3040,7 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
         if(Propinsi.getText().equals("")||Propinsi.getText().equals("-")||Propinsi.getText().equals("PROPINSI")){
-            JOptionPane.showMessageDialog(null,"Nama Propinsi masih kosong, silahkan pilih propinsi yang ada...!!!");
+            fungsi.validasi.showMessage("Nama Propinsi masih kosong, silahkan pilih propinsi yang ada...!!!");
             BtnPropinsi.requestFocus();
         }else{
             try {
@@ -3076,11 +3076,11 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnCari2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari2ActionPerformed
         if(KdKec.getText().equals("")||KdKec.getText().equals("0")){
-            JOptionPane.showMessageDialog(null,"Kode Kecamatan masih kosong, silahkan pilih kecamatan yang ada...!!!");
+            fungsi.validasi.showMessage("Kode Kecamatan masih kosong, silahkan pilih kecamatan yang ada...!!!");
             BtnKecamatan.requestFocus();
         }else{
             if(Kelurahan.getText().equals("")||Kelurahan.getText().equals("-")||Kelurahan.getText().equals("KELURAHAN")){
-                JOptionPane.showMessageDialog(null,"Nama Kelurahan masih kosong, silahkan pilih kelurahan yang ada...!!!");
+                fungsi.validasi.showMessage("Nama Kelurahan masih kosong, silahkan pilih kelurahan yang ada...!!!");
                 BtnKelurahan.requestFocus();
             }else{
                 try {
@@ -3121,11 +3121,11 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnCari3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari3ActionPerformed
         if(KdKab.getText().equals("")||KdKab.getText().equals("0")){
-            JOptionPane.showMessageDialog(null,"Kode Kabupaten masih kosong, silahkan pilih kabupaten yang ada...!!!");
+            fungsi.validasi.showMessage("Kode Kabupaten masih kosong, silahkan pilih kabupaten yang ada...!!!");
             BtnKabupaten.requestFocus();
         }else{
             if(Kecamatan.getText().equals("")||Kecamatan.getText().equals("-")||Kecamatan.getText().equals("KECAMATAN")){
-                JOptionPane.showMessageDialog(null,"Nama Kecamatan masih kosong, silahkan pilih kecamatan yang ada...!!!");
+                fungsi.validasi.showMessage("Nama Kecamatan masih kosong, silahkan pilih kecamatan yang ada...!!!");
                 BtnKecamatan.requestFocus();
             }else{
                 try {
@@ -3154,11 +3154,11 @@ public final class DlgDataTB extends javax.swing.JDialog {
 
     private void BtnCari4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari4ActionPerformed
         if(KdProp.getText().equals("")||KdProp.getText().equals("0")){
-            JOptionPane.showMessageDialog(null,"Kode Propinsi masih kosong, silahkan pilih propinsi yang ada...!!!");
+            fungsi.validasi.showMessage("Kode Propinsi masih kosong, silahkan pilih propinsi yang ada...!!!");
             BtnPropinsi.requestFocus();
         }else{
             if(Kabupaten.getText().equals("")||Kabupaten.getText().equals("-")||Kabupaten.getText().equals("KABUPATEN")){
-                JOptionPane.showMessageDialog(null,"Nama Kabupaten masih kosong, silahkan pilih kabupaten yang ada...!!!");
+                fungsi.validasi.showMessage("Nama Kabupaten masih kosong, silahkan pilih kabupaten yang ada...!!!");
                 BtnPropinsi.requestFocus();
             }else{
                 try {

@@ -569,7 +569,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
 
                 if(TabRawat.getSelectedIndex()==0){
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                         if(pilihan==null){
@@ -737,7 +737,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     }
                 }else if(TabRawat.getSelectedIndex()==1){
                     if(tabMode3.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                         if(pilihan==null){
@@ -905,7 +905,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     }
                 }else if(TabRawat.getSelectedIndex()==2){
                     if(tabMode5.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                         if(pilihan==null){
@@ -1091,7 +1091,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
                     }
                 }else if(TabRawat.getSelectedIndex()==3){
                     if(tabMode6.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else{
                         String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                         if(pilihan==null){
@@ -1263,7 +1263,7 @@ public final class PCRAICRAAnalisisTemuanKonstruksi extends javax.swing.JDialog 
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
 

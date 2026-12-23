@@ -1089,7 +1089,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh psikolog yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh psikolog yang bersangkutan..!!");
                 }
             }
         }else{
@@ -1128,7 +1128,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh psikolog yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh psikolog yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -1158,7 +1158,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1629,13 +1629,13 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pernyataan..!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Pernyataan..!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void btnAmbilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -1703,7 +1703,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
 
     private void BtnDokter1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter1ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariKeluhan carikeluhan=new RMCariKeluhan(null,false);
             carikeluhan.addWindowListener(new WindowListener() {
@@ -1736,7 +1736,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
 
     private void BtnDokter5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter5ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCariPemeriksaan caripemeriksaan=new RMCariPemeriksaan(null,false);
             caripemeriksaan.addWindowListener(new WindowListener() {
@@ -1769,7 +1769,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
 
     private void BtnDokter6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter6ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMUjiFungsiKFR form=new RMUjiFungsiKFR(null,false);
             form.addWindowListener(new WindowListener() {
@@ -1805,7 +1805,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
 
     private void BtnDokter7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDokter7ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             RMCari5SOAPTerakhir soapterakhir=new RMCari5SOAPTerakhir(null,false);
             soapterakhir.addWindowListener(new WindowListener() {
@@ -2103,7 +2103,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan dokter...!!");
+                fungsi.validasi.showMessage("User login bukan dokter...!!");
             }
         }  
         
@@ -2127,7 +2127,7 @@ public final class RMLayananKedokteranFisikRehabilitasi extends javax.swing.JDia
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

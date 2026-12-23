@@ -910,15 +910,15 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
                             tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),4).toString().equals("")||
                             tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),5).toString().equals("")||
                             tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),6).toString().equals("")){
-                        JOptionPane.showMessageDialog(null,"Silahkan lengkapi data racikan..!!");
+                        fungsi.validasi.showMessage("Silahkan lengkapi data racikan..!!");
                     }else{
                         runBackground(() ->tampildetailracikanobat());
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan pilih racikan..!!");
+                    fungsi.validasi.showMessage("Silahkan pilih racikan..!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan masukkan racikan..!!");
+                fungsi.validasi.showMessage("Silahkan masukkan racikan..!!");
             }
         }  
 }//GEN-LAST:event_BtnCariActionPerformed
@@ -1428,7 +1428,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                         Sequel.Commit();
                     }else{
                         sukses=false;
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
                     
@@ -1664,7 +1664,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                     aturanpakai.setVisible(true);
                 }else if(i==3){
                     if(tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),1).equals("")){
-                        JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
+                        fungsi.validasi.showMessage("Silahkan masukkan nama racikan..!!");
                         tbObatRacikan.requestFocus();
                     }else{
                         DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
@@ -1721,13 +1721,13 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                                 tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),3).toString().equals("")||
                                 tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),4).toString().equals("")||
                                 tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),5).toString().equals("")){
-                            JOptionPane.showMessageDialog(null,"Silahkan lengkapi data racikan..!!");
+                            fungsi.validasi.showMessage("Silahkan lengkapi data racikan..!!");
                         }else{
                             runBackground(() ->tampildetailracikanobat());
                             TCari.requestFocus();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Silahkan pilih racikan..!!");
+                        fungsi.validasi.showMessage("Silahkan pilih racikan..!!");
                     }
                 }
             }
@@ -1856,7 +1856,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Racikan terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih No.Racikan terlebih dahulu");
         }  
     }//GEN-LAST:event_tbDetailObatRacikanKeyPressed
 
@@ -1875,7 +1875,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
     private void BtnTambah1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambah1ActionPerformed
         i=tabModeObatRacikan.getRowCount()+1;
         if(i==99){
-            JOptionPane.showMessageDialog(null,"Maksimal 98 Racikan..!!");
+            fungsi.validasi.showMessage("Maksimal 98 Racikan..!!");
         }else{
             tabModeObatRacikan.addRow(new Object[]{""+i,"","","","","",""});
         }
@@ -1885,7 +1885,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
         if(tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),1).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),4).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),5).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),6).equals("")){
             tabModeObatRacikan.removeRow(tbObatRacikan.getSelectedRow());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf sudah terisi, gak boleh dihapus..!!");
+            fungsi.validasi.showMessage("Maaf sudah terisi, gak boleh dihapus..!!");
         }
 
     }//GEN-LAST:event_BtnHapusActionPerformed
@@ -4468,19 +4468,19 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
         }catch (Exception ex) {
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server PCare terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server PCare terputus...!");
             }else if(ex.toString().contains("500")){
-                JOptionPane.showMessageDialog(null,"Server PCare baru ngambek broooh...!");
+                fungsi.validasi.showMessage("Server PCare baru ngambek broooh...!");
             }else if(ex.toString().contains("401")){
-                JOptionPane.showMessageDialog(null,"Username/Password salah. Lupa password? Wani piro...!");
+                fungsi.validasi.showMessage("Username/Password salah. Lupa password? Wani piro...!");
             }else if(ex.toString().contains("408")){
-                JOptionPane.showMessageDialog(null,"Time out, hayati lelah baaaang...!");
+                fungsi.validasi.showMessage("Time out, hayati lelah baaaang...!");
             }else if(ex.toString().contains("424")){
-                JOptionPane.showMessageDialog(null,"Ambil data masternya yang bener dong coy...!");
+                fungsi.validasi.showMessage("Ambil data masternya yang bener dong coy...!");
             }else if(ex.toString().contains("412")){
-                JOptionPane.showMessageDialog(null,"Tidak sesuai kondisi. Aku, kamu end...!");
+                fungsi.validasi.showMessage("Tidak sesuai kondisi. Aku, kamu end...!");
             }else if(ex.toString().contains("204")){
-                JOptionPane.showMessageDialog(null,"Data tidak ditemukan...!");
+                fungsi.validasi.showMessage("Data tidak ditemukan...!");
             }
         } 
     }

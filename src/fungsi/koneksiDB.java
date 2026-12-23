@@ -133,9 +133,9 @@ public class koneksiDB {
                 return;
             } catch (SQLException e) {
                 retries--;
-                JOptionPane.showMessageDialog(null,"Gagal koneksi ke database. Sisa percobaan : " + retries);
+                validasi.showMessage("Gagal koneksi ke database. Sisa percobaan : " + retries);
                 if (retries == 0) {
-                    JOptionPane.showMessageDialog(null, "Koneksi ke database gagal. Silakan periksa koneksi jaringan atau konfigurasi database.");
+                    validasi.showMessage( "Koneksi ke database gagal. Silakan periksa koneksi jaringan atau konfigurasi database.");
                     throw new SQLException("Gagal koneksi ke database setelah beberapa percobaan.", e);
                 }
                 try {
@@ -562,7 +562,7 @@ public class koneksiDB {
     public static String AKTIFKANRESEPITERDOKTER(){
         try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
             prop.loadFromXML(fis);
-            var=prop.getProperty("AKTIFKANRESEPITERDOKTER");
+            var=prop.getProperty("AKTIFKANRESEPITERDOKTER","no");
         }catch(Exception e){
             var="no"; 
         }

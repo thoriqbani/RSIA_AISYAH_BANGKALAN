@@ -69,15 +69,15 @@ public class DUKCAPILCekNIK {
                 for(JsonNode list:nameNode){                    
                     try {
                         if(list.path("RESPON").asText().equals("Data Tidak Ditemukan")){
-                            JOptionPane.showMessageDialog(null,"Data Tidak Ditemukan");
+                            fungsi.validasi.showMessage("Data Tidak Ditemukan");
                         }else if(list.path("RESPON").asText().equals("Login Gagal")){
-                            JOptionPane.showMessageDialog(null,"Login Gagal");
+                            fungsi.validasi.showMessage("Login Gagal");
                         }else if(list.path("RESPON").asText().equals("IP Address Tidak Sesuai")){
-                            JOptionPane.showMessageDialog(null,"IP Address Tidak Sesuai");
+                            fungsi.validasi.showMessage("IP Address Tidak Sesuai");
                         }else if(list.path("RESPON").asText().equals("IP Client  Tidak terdaftar")){
-                            JOptionPane.showMessageDialog(null,"IP Client  Tidak terdaftar");
+                            fungsi.validasi.showMessage("IP Client  Tidak terdaftar");
                         }else if(list.path("RESPON").asText().equals("Kuota Akses Hari ini telah Habis")){
-                            JOptionPane.showMessageDialog(null,"Kuota Akses Hari ini telah Habis");
+                            fungsi.validasi.showMessage("Kuota Akses Hari ini telah Habis");
                         }else{
                             EKTP_STATUS=list.path("EKTP_STATUS").asText();
                             NO_KK=list.path("NO_KK").asText();
@@ -106,14 +106,14 @@ public class DUKCAPILCekNIK {
                             Sequel.queryu2("insert into log_dukcapil_aceh values('"+NIK+"',now(),'"+akses.getkode()+"')");
                         }
                     } catch (Exception e) {
-                        JOptionPane.showMessageDialog(null,e+" "+list.path("RESPON").asText());
+                        fungsi.validasi.showMessage(e+" "+list.path("RESPON").asText());
                     }                            
                 }
             }
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Dukcapil terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Dukcapil terputus...!");
             }
         }
     }

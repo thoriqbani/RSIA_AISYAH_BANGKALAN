@@ -322,7 +322,7 @@ public final class BPJSCekReferensiCaraKeluar extends javax.swing.JDialog {
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

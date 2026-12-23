@@ -443,9 +443,9 @@ public class DlgVakum extends javax.swing.JDialog {
         if(jawab==JOptionPane.YES_OPTION){
             try{                    
                 koneksi.prepareStatement("delete from "+nm_table).executeUpdate();
-                JOptionPane.showMessageDialog(null,"Proses hapus tabel "+nm_table+" selesai..!!!!");
+                fungsi.validasi.showMessage("Proses hapus tabel "+nm_table+" selesai..!!!!");
             }catch(Exception e){
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menghapus tabel "+nm_table+". "+e);
+                fungsi.validasi.showMessage("Maaf, gagal menghapus tabel "+nm_table+". "+e);
             }
         }
     }

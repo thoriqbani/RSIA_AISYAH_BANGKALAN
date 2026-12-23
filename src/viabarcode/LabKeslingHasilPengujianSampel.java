@@ -697,13 +697,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 if(berhasil==true){
                     Sequel.queryu("update labkesling_penugasan_pengujian_sampel set status='Sudah Keluar Hasil' where no_penugasan='"+TNoPenugasan.getText()+"'");
                     Sequel.Commit();
-                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    fungsi.validasi.showMessage("Proses simpan selesai...!");
                     for(i=0;i<tbPengujian.getRowCount();i++){
                         tbPengujian.setValueAt(false,i,0);
                         tbPengujian.setValueAt("",i,7);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 

@@ -356,7 +356,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             Tahun.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -708,7 +708,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             form.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang ingin ditampilkan riwayat jurnalnya.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, pilih dulu data yang ingin ditampilkan riwayat jurnalnya.\nKlik data pada table untuk memilih...!!!!");
         }
     }//GEN-LAST:event_CekJurnalActionPerformed
 

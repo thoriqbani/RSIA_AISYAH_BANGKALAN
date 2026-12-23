@@ -1408,7 +1408,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     }
                 }
                 Sequel.AutoComitTrue();
-                JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                fungsi.validasi.showMessage("Proses simpan selesai...!");
             } catch (Exception e) {
                 System.out.println(e);
             }    

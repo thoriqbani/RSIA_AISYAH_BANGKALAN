@@ -500,16 +500,16 @@ public final class DlgPenolakanVaksin extends javax.swing.JDialog {
 
     private void simpan() {
         if (TNoRw.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "No.Rawat masih kosong!");
+            fungsi.validasi.showMessage( "No.Rawat masih kosong!");
             return;
         }
         if (TKdImun.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Pilih jenis vaksin/imunisasi terlebih dahulu!");
+            fungsi.validasi.showMessage( "Pilih jenis vaksin/imunisasi terlebih dahulu!");
             BtnImun.requestFocus();
             return;
         }
         if (TNamaPenolak.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nama pihak yang menolak harus diisi!");
+            fungsi.validasi.showMessage( "Nama pihak yang menolak harus diisi!");
             TNamaPenolak.requestFocus();
             return;
         }
@@ -526,7 +526,7 @@ public final class DlgPenolakanVaksin extends javax.swing.JDialog {
             psCek.setInt(3, ixInt);
             try (ResultSet rsCek = psCek.executeQuery()) {
                 if (rsCek.next() && rsCek.getInt(1) > 0) {
-                    JOptionPane.showMessageDialog(null, "Data penolakan ini sudah terkirim ke SatuSehat, tidak dapat diubah!");
+                    fungsi.validasi.showMessage( "Data penolakan ini sudah terkirim ke SatuSehat, tidak dapat diubah!");
                     return;
                 }
             }
@@ -559,21 +559,21 @@ public final class DlgPenolakanVaksin extends javax.swing.JDialog {
             ps.setString(14, TKdPerawat.getText().trim());
             ps.setString(15, akses.getkode());
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data penolakan vaksin berhasil disimpan.");
+            fungsi.validasi.showMessage( "Data penolakan vaksin berhasil disimpan.");
             tampil();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal simpan penolakan: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal simpan penolakan: " + e.getMessage());
         }
     }
 
     private void hapus() {
         int r = tbData.getSelectedRow();
         if (r == -1) {
-            JOptionPane.showMessageDialog(null, "Pilih data pada tabel terlebih dahulu!");
+            fungsi.validasi.showMessage( "Pilih data pada tabel terlebih dahulu!");
             return;
         }
         if ("1".equals(tabMode.getValueAt(r, 19).toString())) {
-            JOptionPane.showMessageDialog(null, "Data sudah terkirim ke SatuSehat, tidak dapat dihapus!");
+            fungsi.validasi.showMessage( "Data sudah terkirim ke SatuSehat, tidak dapat dihapus!");
             return;
         }
         if (JOptionPane.showConfirmDialog(null, "Yakin hapus data penolakan ini?", "Konfirmasi", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
@@ -589,7 +589,7 @@ public final class DlgPenolakanVaksin extends javax.swing.JDialog {
             ps.executeUpdate();
             tampil();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal hapus: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal hapus: " + e.getMessage());
         }
     }
 
@@ -670,7 +670,7 @@ public final class DlgPenolakanVaksin extends javax.swing.JDialog {
     private void cetak() {
         int r = tbData.getSelectedRow();
         if (r == -1) {
-            JOptionPane.showMessageDialog(null, "Pilih baris penolakan vaksin yang akan dicetak!");
+            fungsi.validasi.showMessage( "Pilih baris penolakan vaksin yang akan dicetak!");
             return;
         }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

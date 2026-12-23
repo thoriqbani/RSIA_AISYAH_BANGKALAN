@@ -636,6 +636,7 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                         headers.add("Authorization", "Bearer "+api.TokenSatuSehat());
                         json = "{" +
                                     "\"resourceType\": \"ClinicalImpression\"," +
+                                    buildClinicalImpressionIdentifierJson(tbObat.getValueAt(i,2).toString(), tbObat.getValueAt(i,14).toString(), tbObat.getValueAt(i,15).toString()) +
                                     "\"status\": \"completed\"," +
                                     "\"description\" : \""+tbObat.getValueAt(i,10).toString().replaceAll("(\r\n|\r|\n|\n\r)","<br>").replaceAll("\t", " ") +"\"," +
                                     "\"subject\" : {"+
@@ -679,6 +680,7 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                                             "]"+
                                         "}"+
                                     "]"+
+                                    buildClinicalImpressionExtraJson(tbObat.getValueAt(i,2).toString(), tbObat.getValueAt(i,18).toString()) +
                                "}";
                         System.out.println("URL : "+link+"/ClinicalImpression");
                         System.out.println("Request JSON : "+json);
@@ -777,6 +779,7 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
                                             "]"+
                                         "}"+
                                     "]"+
+                                    buildClinicalImpressionExtraJson(tbObat.getValueAt(i,2).toString(), tbObat.getValueAt(i,18).toString()) +
                                "}";
                         System.out.println("URL : "+link+"/ClinicalImpression/"+tbObat.getValueAt(i,19).toString());
                         System.out.println("Request JSON : "+json);
@@ -871,6 +874,32 @@ public final class SatuSehatKirimClinicalImpression extends javax.swing.JDialog 
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     
+    private String buildClinicalImpressionIdentifierJson(String noRawat, String tgl, String jam) {
+        String orgId = SatuSehatFhirClient.orgId();
+        if (orgId.isEmpty()) return "";
+        String val = (noRawat + "-" + tgl + "-" + jam).replaceAll("[^A-Za-z0-9\\-]", "");
+        return "\"identifier\": [{\"system\": \"http://sys-ids.kemkes.go.id/clinicalimpression/" + orgId + "\", \"use\": \"official\", \"value\": \"" + val + "\"}],";
+    }
+
+    private String buildClinicalImpressionExtraJson(String noRawat, String idCondition) {
+        StringBuilder sb = new StringBuilder();
+        if (idCondition != null && !idCondition.trim().isEmpty()) {
+            sb.append(",\"problem\": [{\"reference\": \"Condition/").append(idCondition.trim()).append("\"}]");
+        }
+        try {
+            String idObs = Sequel.cariIsi("select id_observation from satu_sehat_observationttvtensi where no_rawat=? limit 1", noRawat);
+            if (idObs == null || idObs.trim().isEmpty()) {
+                idObs = Sequel.cariIsi("select id_observation from satu_sehat_observationttvsuhu where no_rawat=? limit 1", noRawat);
+            }
+            if (idObs != null && !idObs.trim().isEmpty()) {
+                sb.append(",\"investigation\": [{\"code\": {\"coding\": [{\"system\": \"http://snomed.info/sct\", \"code\": \"271336007\", \"display\": \"Examination / signs\"}]}, \"item\": [{\"reference\": \"Observation/").append(idObs.trim()).append("\"}]}]");
+            }
+        } catch (Exception e) {
+            System.out.println("Notif buildClinicalImpressionExtraJson : " + e);
+        }
+        return sb.toString();
+    }
+
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{

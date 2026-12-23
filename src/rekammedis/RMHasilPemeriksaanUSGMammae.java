@@ -1114,7 +1114,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh dokter yang bersangkutan..!!");
                 }
             }
         }else{
@@ -1159,7 +1159,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh dokter yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh dokter yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -1189,7 +1189,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1640,13 +1640,13 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Rawat..!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Rawat..!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void btnAmbilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -1669,7 +1669,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
 
     private void btnDicomActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDicomActionPerformed
         if(tabModeDicom.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else {
             if(tbListDicom.getSelectedRow()!= -1){
@@ -1686,7 +1686,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
                 orthan.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data..!!");
             }
         }
     }//GEN-LAST:event_btnDicomActionPerformed
@@ -1722,7 +1722,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
 
     private void btnUploudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUploudActionPerformed
         if(tabModeDicom.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else {
             if(tbListDicom.getSelectedRow()!= -1){
@@ -1748,18 +1748,18 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
                     try (httpClient; CloseableHttpResponse response = httpClient.execute(post)) {
                         json=EntityUtils.toString(response.getEntity());
                         root = mapper.readTree(json);
-                        JOptionPane.showMessageDialog(null,root.path("metadata").path("message").asText());
+                        fungsi.validasi.showMessage(root.path("metadata").path("message").asText());
                     } catch (IOException a) {
                         System.out.println("Notifikasi : " + a);
-                        JOptionPane.showMessageDialog(null,""+a);
+                        fungsi.validasi.showMessage(""+a);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : " + e);
-                    JOptionPane.showMessageDialog(null,""+e);
+                    fungsi.validasi.showMessage(""+e);
                 }
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data..!!");
             }
         }
     }//GEN-LAST:event_btnUploudActionPerformed
@@ -2027,7 +2027,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan Dokter...!!");
+                fungsi.validasi.showMessage("User login bukan Dokter...!!");
             }
         }    
 
@@ -2051,7 +2051,7 @@ public final class RMHasilPemeriksaanUSGMammae extends javax.swing.JDialog {
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

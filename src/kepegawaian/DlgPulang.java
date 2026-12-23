@@ -472,10 +472,10 @@ public final class DlgPulang extends javax.swing.JDialog {
 
     private void inpketeranganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_inpketeranganActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
+            fungsi.validasi.showMessage("Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
             TCari.requestFocus();
         }else if(id_pegawai.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang akan Anda edit dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data yang akan Anda edit dengan menklik data pada tabel...!!!");
             tbBangsal.requestFocus();
         }else if(! id_pegawai.getText().trim().equals("")){
             DlgInput.setLocationRelativeTo(internalFrame1);

@@ -1036,7 +1036,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
     private void BtnNotaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnNotaActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCariPeriksa.requestFocus();
         }else {
             Sequel.queryu("delete from temporary_radiologi");
@@ -2121,7 +2121,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                         pspemeriksaan2.close();
                     }
                 }
-                JOptionPane.showMessageDialog(null,"Proses ambil data dari server bridging berhasil...!!");
+                fungsi.validasi.showMessage("Proses ambil data dari server bridging berhasil...!!");
             } catch (Exception e) {
                 System.out.println("Notifikasi 1 : "+e);
             } finally{
@@ -2437,10 +2437,10 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
                 
             if(sukses==true){
                 Sequel.Commit();
-                JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                fungsi.validasi.showMessage("Proses simpan selesai...!");
                 isReset();
             }else{
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             }
             Sequel.AutoComitTrue();    

@@ -425,7 +425,7 @@ public class SatuSehatCekNIK {
     public void tampil(String cari) {
         if (!cariDanIsiPasien(cari, "", "", "") || name.equals("")) {
             if (idpasien.equals("") && name.equals("")) {
-                JOptionPane.showMessageDialog(null,"Maaf, Belum Ada data di Server Satu Sehat");
+                fungsi.validasi.showMessage("Maaf, Belum Ada data di Server Satu Sehat");
             }
         }
     }

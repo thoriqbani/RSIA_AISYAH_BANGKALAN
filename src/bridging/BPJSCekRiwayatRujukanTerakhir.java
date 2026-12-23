@@ -278,7 +278,7 @@ public final class BPJSCekRiwayatRujukanTerakhir extends javax.swing.JDialog {
                 }
             }
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Tidak ditemukan rujukan...!!");  
+                fungsi.validasi.showMessage("Tidak ditemukan rujukan...!!");  
             }
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);

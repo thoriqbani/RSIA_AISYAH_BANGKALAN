@@ -744,12 +744,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(AkunBayar.getSelectedItem().toString().trim().equals("")){
             Valid.textKosong(AkunBayar,"Akun Bayar");
         }else if(tbDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(aktifkanbatch.equals("yes")&&(row>0)){
             Valid.textKosong(TCari,"No.Batch");
         }else if(ttl<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan pembelian...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan pembelian...!!!!");
             tbDokter.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -845,7 +845,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     if(sukses==true){
                         Sequel.Commit();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue();
@@ -1309,14 +1309,14 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         try{
                                             tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),25);
                                         }catch(Exception er){
-                                            JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
+                                            fungsi.validasi.showMessage("Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
                                             tbDokter.setValueAt(1,tbDokter.getSelectedRow(),25);
                                         }
 
                                         try{
                                             tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),26);
                                         }catch(Exception er){
-                                            JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
+                                            fungsi.validasi.showMessage("Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
                                             tbDokter.setValueAt(1,tbDokter.getSelectedRow(),26);
                                         }   
                                     }   
@@ -1350,7 +1350,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                             datakonversi.setLocationRelativeTo(internalFrame1);
                             datakonversi.setVisible(true);
                         }else{
-                            JOptionPane.showMessageDialog(null,"Silahkan masukkan jumlah pembelian terelebih dahulu..!!");
+                            fungsi.validasi.showMessage("Silahkan masukkan jumlah pembelian terelebih dahulu..!!");
                         }
                     }   break;
                 default:
@@ -1866,7 +1866,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         }
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
-                                        JOptionPane.showMessageDialog(null,"Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
+                                        fungsi.validasi.showMessage("Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
@@ -1963,7 +1963,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         }
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);                                    
-                                        JOptionPane.showMessageDialog(null,"Pengaturan harga umum masih kosong..!!");
+                                        fungsi.validasi.showMessage("Pengaturan harga umum masih kosong..!!");
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
@@ -2060,7 +2060,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         }
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
-                                        JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
+                                        fungsi.validasi.showMessage("Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
@@ -2072,7 +2072,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 }   break;
                             default:
                                 tbDokter.setValueAt(false,baris,5);                                    
-                                JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp belum disetting..!!");
+                                fungsi.validasi.showMessage("Pengaturan untuk obat/alkes/bhp belum disetting..!!");
                                 break;                    
                         }
                     }else{
@@ -2253,7 +2253,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         }
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
-                                        JOptionPane.showMessageDialog(null,"Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
+                                        fungsi.validasi.showMessage("Pengaturan untuk jenis obat/alkes/bhp ini tidak ditemukan..!!");
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
@@ -2350,7 +2350,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         }
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);                                    
-                                        JOptionPane.showMessageDialog(null,"Pengaturan harga umum masih kosong..!!");
+                                        fungsi.validasi.showMessage("Pengaturan harga umum masih kosong..!!");
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
@@ -2447,7 +2447,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                         }
                                     }else{
                                         tbDokter.setValueAt(false,baris,5);
-                                        JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
+                                        fungsi.validasi.showMessage("Pengaturan untuk obat/alkes/bhp ini tidak ditemukan..!!");
                                         TCari.requestFocus();
                                     }
                                 }catch(Exception e){
@@ -2459,7 +2459,7 @@ private void btnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 }   break;
                             default:
                                 tbDokter.setValueAt(false,baris,5);                                    
-                                JOptionPane.showMessageDialog(null,"Pengaturan untuk obat/alkes/bhp belum disetting..!!");
+                                fungsi.validasi.showMessage("Pengaturan untuk obat/alkes/bhp belum disetting..!!");
                                 break;                    
                         }
                     }else{

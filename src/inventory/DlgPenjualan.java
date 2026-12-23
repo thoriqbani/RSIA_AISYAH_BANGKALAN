@@ -1305,7 +1305,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(AkunBayar.getSelectedItem().toString().trim().equals("")){
             Valid.textKosong(AkunBayar,"Akun Bayar");
         }else if(ttl<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan penjualan...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan penjualan...!!!!");
             tbObat.requestFocus();
         }else{
             if(verifikasi_penjualan_di_kasir.equals("No")){
@@ -1528,7 +1528,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     } catch (Exception e) {
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();
@@ -1562,7 +1562,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(nmptg.getText().trim().equals("")||nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(ttl<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan penjualan...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan penjualan...!!!!");
             tbObat.requestFocus();
         }else {
             Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
@@ -1647,15 +1647,15 @@ private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),4).toString().equals("")||
                         tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),5).toString().equals("")||
                         tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),6).toString().equals("")){
-                    JOptionPane.showMessageDialog(null,"Silahkan lengkapi data racikan..!!");
+                    fungsi.validasi.showMessage("Silahkan lengkapi data racikan..!!");
                 }else{
                     runBackground(() ->tampildetailracikanobat());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih racikan..!!");
+                fungsi.validasi.showMessage("Silahkan pilih racikan..!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan masukkan racikan..!!");
+            fungsi.validasi.showMessage("Silahkan masukkan racikan..!!");
         }
     }
 }//GEN-LAST:event_BtnCari1ActionPerformed
@@ -2104,7 +2104,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     private void BtnTambah2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambah2ActionPerformed
         i=tabModeObatRacikan.getRowCount()+1;
         if(i==99){
-            JOptionPane.showMessageDialog(null,"Maksimal 98 Racikan..!!");
+            fungsi.validasi.showMessage("Maksimal 98 Racikan..!!");
         }else{
             tabModeObatRacikan.addRow(new Object[]{""+i,"","","","","",""});
         }
@@ -2114,7 +2114,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         if(tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),1).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),2).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),3).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),4).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),5).equals("")&&tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),6).equals("")){
             tabModeObatRacikan.removeRow(tbObatRacikan.getSelectedRow());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf sudah terisi, gak boleh dihapus..!!");
+            fungsi.validasi.showMessage("Maaf sudah terisi, gak boleh dihapus..!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -2179,7 +2179,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                     aturan_pakai.setVisible(true);
                 }else if(i==3){
                     if(tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),1).equals("")){
-                        JOptionPane.showMessageDialog(null,"Silahkan masukkan nama racikan..!!");
+                        fungsi.validasi.showMessage("Silahkan masukkan nama racikan..!!");
                         tbObatRacikan.requestFocus();
                     }else{
                         DlgCariMetodeRacik metoderacik=new DlgCariMetodeRacik(null,false);
@@ -2236,13 +2236,13 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                 tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),3).toString().equals("")||
                                 tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),4).toString().equals("")||
                                 tbObatRacikan.getValueAt(tbObatRacikan.getSelectedRow(),5).toString().equals("")){
-                            JOptionPane.showMessageDialog(null,"Silahkan lengkapi data racikan..!!");
+                            fungsi.validasi.showMessage("Silahkan lengkapi data racikan..!!");
                         }else{
                             runBackground(() ->tampildetailracikanobat());
                             TCari.requestFocus();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Silahkan pilih racikan..!!");
+                        fungsi.validasi.showMessage("Silahkan pilih racikan..!!");
                     }
                 }
             }

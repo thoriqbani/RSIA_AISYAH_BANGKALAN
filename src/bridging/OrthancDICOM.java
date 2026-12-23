@@ -459,7 +459,7 @@ public class OrthancDICOM extends javax.swing.JDialog {
             Valid.textKosong(AccessionNumber,"Accession Number");
         }else{
             if(orthanc.UbahAccession(study,AccessionNumber.getText())==true){
-                JOptionPane.showMessageDialog(null,"Update accession number selesai..!!");
+                fungsi.validasi.showMessage("Update accession number selesai..!!");
             }
         }
     }//GEN-LAST:event_BtnSimpan4ActionPerformed

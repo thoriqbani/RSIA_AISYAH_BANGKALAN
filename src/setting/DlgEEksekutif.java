@@ -301,7 +301,7 @@ public class DlgEEksekutif extends javax.swing.JDialog {
             runBackground(() ->tampil());
             emptTeks();
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu User ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu User ...!!!!");
             TKd.requestFocus();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -326,10 +326,10 @@ public class DlgEEksekutif extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TKd.requestFocus();
         }else if(TNm.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! TNm.getText().trim().equals("")){
             Sequel.queryu("delete from e_eksekutif");
             runBackground(() ->tampil());
@@ -368,7 +368,7 @@ public class DlgEEksekutif extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data e_eksekutif tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data e_eksekutif tidak boleh kosong ...!!!!");
             TKd.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

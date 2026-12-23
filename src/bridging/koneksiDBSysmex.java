@@ -36,7 +36,7 @@ public class koneksiDBSysmex {
                 connection=dataSource.getConnection();       
                 System.out.println("  Koneksi Berhasil. Menyambungkan ke database bridging Sysmex...!!!");
             }catch(Exception e){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server bridging Sysmex terputus : "+e);
+                fungsi.validasi.showMessage("Koneksi ke server bridging Sysmex terputus : "+e);
             }
         }
         return connection;        

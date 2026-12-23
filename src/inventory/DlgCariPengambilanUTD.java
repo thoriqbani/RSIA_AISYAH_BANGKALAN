@@ -373,10 +373,10 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbKamar.getSelectedRow()<= -1){ 
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!!");
         }else{
             Sequel.AutoComitFalse();
             sukses=true;
@@ -437,7 +437,7 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
                 BtnCariActionPerformed(evt);
             }else{
                 sukses=false;
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             }   
             Sequel.AutoComitTrue();
@@ -502,7 +502,7 @@ public final class DlgCariPengambilanUTD extends javax.swing.JDialog {
 private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCetakActionPerformed
        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             BtnKeluar.requestFocus();
         }else {   
             if(ceksukses==false){
@@ -739,7 +739,7 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     System.out.println("Notifikasi : "+e);
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+                fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
             }
         }
         this.setCursor(Cursor.getDefaultCursor());

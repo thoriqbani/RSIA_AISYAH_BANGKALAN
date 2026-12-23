@@ -879,7 +879,7 @@ public final class DlgJnsPerawatanLab extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1266,7 +1266,7 @@ private void btnPjActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:e
                 template.tampil();
                 template.setVisible(true); 
             }else{
-                JOptionPane.showMessageDialog(null,"Template Laboratorium hanya untuk kategori PK dan MB");
+                fungsi.validasi.showMessage("Template Laboratorium hanya untuk kategori PK dan MB");
             } 
         }            
     }//GEN-LAST:event_ppTemplateActionPerformed

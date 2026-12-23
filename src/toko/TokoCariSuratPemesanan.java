@@ -734,7 +734,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1025,7 +1025,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 Valid.textKosong(TCari,"pilihan data");
             }else{
                 if(Sequel.cariIsi("select status from toko_surat_pemesanan where no_pemesanan=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString()).equals("Sudah Datang")){
-                    JOptionPane.showMessageDialog(null,"Data pemesanan sudah tervalidasi..!!");
+                    fungsi.validasi.showMessage("Data pemesanan sudah tervalidasi..!!");
                 }else{
                     Sequel.queryu("update toko_surat_pemesanan set status='Sudah Datang' where no_pemesanan=?",tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString().trim());
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

@@ -909,7 +909,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                 if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString())){
                     hapus();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
                 }
             }
         }else{
@@ -951,7 +951,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                     if(KdPetugas.getText().equals(tbObat.getValueAt(tbObat.getSelectedRow(),16).toString())){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh petugas yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -981,7 +981,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1467,13 +1467,13 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Permintaan..!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Permintaan..!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void btnAmbilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAmbilActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -1497,7 +1497,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
     private void BtnPrint1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrint1ActionPerformed
         if(tbObat.getSelectedRow()>-1){
             if(lokasifile.equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan ambil tanda tangan bukti permintaan perlindungan terlebih dahulu..!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan ambil tanda tangan bukti permintaan perlindungan terlebih dahulu..!!!!");
             }else{
                 Map<String, Object> param = new HashMap<>();
                 param.put("namars",akses.getnamars());
@@ -1517,7 +1517,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
                     "where surat_perlindungan_dari_kekerasan.no_surat='"+tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()+"'",param);
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 
@@ -1808,7 +1808,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
             NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
             if(NmPetugas.getText().equals("")){
                 KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
+                fungsi.validasi.showMessage("User login bukan petugas...!!");
             }
         }            
     }
@@ -1849,7 +1849,7 @@ public final class SuratPermintaanPerlindunganDariKekerasan extends javax.swing.
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
     

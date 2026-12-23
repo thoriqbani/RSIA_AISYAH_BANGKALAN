@@ -567,7 +567,7 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
         widget.Table activeTable = getActiveTable();
         int row = activeTable.getSelectedRow();
         if (row < 0) {
-            JOptionPane.showMessageDialog(null, "Silahkan pilih baris pasien di tabel terlebih dahulu!");
+            fungsi.validasi.showMessage( "Silahkan pilih baris pasien di tabel terlebih dahulu!");
             return;
         }
         String noRawat = activeTable.getValueAt(row, 2).toString();
@@ -800,11 +800,11 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
                     bukaDialogKeperawatan(new SatuSehatKirimRiskAssessment(null, false), noRawat);
                     break;
                 default:
-                    JOptionPane.showMessageDialog(null, "Menu Aksi [" + btnName + "] dipilih untuk No. Rawat: " + noRawat);
+                    fungsi.validasi.showMessage( "Menu Aksi [" + btnName + "] dipilih untuk No. Rawat: " + noRawat);
                     break;
             }
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null, "Notifikasi Buka Modul [" + btnName + "]: " + ex.getMessage());
+            fungsi.validasi.showMessage( "Notifikasi Buka Modul [" + btnName + "]: " + ex.getMessage());
         } finally {
             this.setCursor(Cursor.getDefaultCursor());
         }
@@ -1744,8 +1744,10 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
             if (idpasien == null || idpasien.trim().isEmpty()) return 0;
 
             PreparedStatement psDiag = koneksi.prepareStatement(
-                "select diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status " +
+                "select diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status, " +
+                "reg_periksa.tgl_registrasi, reg_periksa.jam_reg " +
                 "from diagnosa_pasien " +
+                "inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat " +
                 "inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit " +
                 "left join satu_sehat_condition on satu_sehat_condition.no_rawat=diagnosa_pasien.no_rawat " +
                 "and satu_sehat_condition.kd_penyakit=diagnosa_pasien.kd_penyakit and satu_sehat_condition.status=diagnosa_pasien.status " +
@@ -1763,6 +1765,11 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
                     kd_penyakit_satusehat = kd_penyakit_satusehat.replaceFirst("O09", "Z35");
                 }
 
+                String tglReg = rsDiag.getString("tgl_registrasi") == null ? "" : rsDiag.getString("tgl_registrasi").trim();
+                String jamReg = rsDiag.getString("jam_reg") == null ? "" : rsDiag.getString("jam_reg").trim();
+                String tglIso = tglReg.length() >= 10 ? tglReg.substring(0, 10) + "T" + (jamReg.length() >= 8 ? jamReg.substring(0, 8) : "00:00:00") + "+07:00" : "";
+                String tglJson = tglIso.isEmpty() ? "" : ",\"onsetDateTime\": \"" + tglIso + "\",\"recordedDate\": \"" + tglIso + "\"";
+
                 headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_JSON);
                 headers.add("Authorization", "Bearer " + api.TokenSatuSehat());
@@ -1775,6 +1782,15 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
                                 "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                 "\"code\": \"active\"," +
                                 "\"display\": \"Active\"" +
+                            "}" +
+                        "]" +
+                    "}," +
+                    "\"verificationStatus\": {" +
+                        "\"coding\": [" +
+                            "{" +
+                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                "\"code\": \"confirmed\"," +
+                                "\"display\": \"Confirmed\"" +
                             "}" +
                         "]" +
                     "}," +
@@ -1806,6 +1822,7 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
                         "\"reference\": \"Encounter/" + idEncounter + "\"," +
                         "\"display\": \"Diagnosa " + (nmPasien == null ? "" : nmPasien.replace("\"", "\\\"")) + " selama kunjungan\"" +
                     "}" +
+                    tglJson +
                 "}";
 
                 try {
@@ -3932,7 +3949,7 @@ public final class SatuSehatKirimBundel extends javax.swing.JDialog {
     private void cetakBundel() {
         DefaultTableModel activeModel = getActiveModel();
         if (activeModel.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

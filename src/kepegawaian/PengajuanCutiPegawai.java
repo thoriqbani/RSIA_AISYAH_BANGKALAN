@@ -759,7 +759,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
                 runBackground(() ->tampil());
                 emptTeks();    
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, sudah disetujui. Tidak boleh dihapus/dirubah... !");
+                fungsi.validasi.showMessage("Maaf, sudah disetujui. Tidak boleh dihapus/dirubah... !");
             }
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
@@ -796,7 +796,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
                             emptTeks();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, sudah disetujui. Tidak boleh dihapus/dirubah... !");
+                    fungsi.validasi.showMessage("Maaf, sudah disetujui. Tidak boleh dihapus/dirubah... !");
                 }
             }
         }
@@ -823,7 +823,7 @@ public final class PengajuanCutiPegawai extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

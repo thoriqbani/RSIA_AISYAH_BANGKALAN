@@ -1184,7 +1184,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabData.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModePermintaan.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModePermintaan.getRowCount()!=0){
                 try{
@@ -1482,7 +1482,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(TabData.getSelectedIndex()==1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRekapPermintaan.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModeRekapPermintaan.getRowCount()!=0){
                 try{
@@ -1875,10 +1875,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 WindowInput2.setVisible(true);
                 Keterangan2.requestFocus();
             }else {
-                JOptionPane.showMessageDialog(null,"Status permintaan sudah "+tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),22).toString()+"...!");
+                fungsi.validasi.showMessage("Status permintaan sudah "+tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),22).toString()+"...!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
         }
     }//GEN-LAST:event_ppDapatDilayaniActionPerformed
 
@@ -1936,7 +1936,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -1947,7 +1947,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void ppSuratPermintaanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppSuratPermintaanActionPerformed
         if(tbPermintaan.getSelectedRow()!= -1){
             if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail permintaan terlebih dahulu...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan data detail permintaan terlebih dahulu...!!!");
             }else{
                 if(tbDetailPermintaan.getRowCount()!=0){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1989,11 +1989,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     Valid.MyReport("rptPermintaanPengujianSampelLaboratKesling.jasper","report","::[ Permintaan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",param);   
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail permintaan terlebih dahulu...!!!");
+                    fungsi.validasi.showMessage("Silahkan tampilkan data detail permintaan terlebih dahulu...!!!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
         }
     }//GEN-LAST:event_ppSuratPermintaanActionPerformed
 
@@ -2005,10 +2005,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 WindowInput.setVisible(true);
                 Keterangan.requestFocus();
             }else {
-                JOptionPane.showMessageDialog(null,"Status permintaan sudah "+tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),22).toString()+"...!");
+                fungsi.validasi.showMessage("Status permintaan sudah "+tbPermintaan.getValueAt(tbPermintaan.getSelectedRow(),22).toString()+"...!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
         }
     }//GEN-LAST:event_ppTidakDapatDilayaniActionPerformed
 
@@ -2022,10 +2022,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         LTotal.setText(tabModePermintaan.getRowCount()+"");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Bukan permintaan baru, tidak bisa dihapus...!");
+                    fungsi.validasi.showMessage("Bukan permintaan baru, tidak bisa dihapus...!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+                fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
             }
         }else if(TabData.getSelectedIndex()==1){
             if(tbRekapPermintaan.getSelectedRow()!= -1){
@@ -2035,10 +2035,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         LTotal.setText(tabModeRekapPermintaan.getRowCount()+"");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Bukan permintaan baru, tidak bisa dihapus...!");
+                    fungsi.validasi.showMessage("Bukan permintaan baru, tidak bisa dihapus...!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data rekap permintaan...!!!");
+                fungsi.validasi.showMessage("Silahkan pilih data rekap permintaan...!!!");
             }
         }
     }//GEN-LAST:event_BtnHapusActionPerformed

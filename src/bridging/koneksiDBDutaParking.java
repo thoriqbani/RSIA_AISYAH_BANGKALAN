@@ -36,7 +36,7 @@ public class koneksiDBDutaParking {
                 connection=dataSource.getConnection();       
                 System.out.println("  Koneksi Berhasil. Menyambungkan ke database Duta Parking...!!!");
             }catch(Exception e){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Duta Parking terputus : "+e);
+                fungsi.validasi.showMessage("Koneksi ke server Duta Parking terputus : "+e);
             }
         }
         return connection;        

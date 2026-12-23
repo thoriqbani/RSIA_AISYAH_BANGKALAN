@@ -1579,17 +1579,17 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                         runBackground(() ->tampil());
                         if(JADIKANBOOKINGSURATKONTROLAPIBPJS.equals("yes")){
                             if(isBooking()==false){
-                                JOptionPane.showMessageDialog(null,"Gagal menyimpan booking, silahkan hubungi administrator...!!!!");
+                                fungsi.validasi.showMessage("Gagal menyimpan booking, silahkan hubungi administrator...!!!!");
                             }
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }   
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }
@@ -1623,7 +1623,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                 System.out.println("Notifikasi Bridging : "+ex);
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1648,7 +1648,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2387,16 +2387,16 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                             runBackground(() ->tampil());
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                        fungsi.validasi.showMessage(nameNode.path("message").asText());
                     }   
                 }catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
                     if(ex.toString().contains("UnknownHostException")){
-                        JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                        fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih terlebih dulu data yang mau anda ganti...\n Klik data pada table untuk memilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan anda pilih terlebih dulu data yang mau anda ganti...\n Klik data pada table untuk memilih data...!!!!");
             }                
         }
     }//GEN-LAST:event_BtnEditActionPerformed
@@ -2495,7 +2495,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     "on bridging_surat_kontrol_bpjs.no_sep=bridging_sep.no_sep where bridging_surat_kontrol_bpjs.no_surat='"+NoSurat.getText()+"'",param);              
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data Surat Kontrol yang mau dicetak...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data Surat Kontrol yang mau dicetak...!!!!");
             BtnBatal.requestFocus();
         }  
     }//GEN-LAST:event_MnSuratActionPerformed
@@ -3075,12 +3075,12 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 LCount.setText(""+tabMode.getRowCount());
                 emptTeks();
             }else{
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
             }
         } catch (Exception e) {   
             System.out.println("Notif : "+e);
             if(e.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }

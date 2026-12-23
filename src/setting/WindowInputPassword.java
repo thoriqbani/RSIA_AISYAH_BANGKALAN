@@ -144,10 +144,10 @@ public class WindowInputPassword extends javax.swing.JDialog {
         }else if(PassBaru2.getText().trim().equals("")){
             Valid.textKosong(PassBaru2,"Password Baru");
         }else if(!password.trim().equals(PassLama.getText())){
-            JOptionPane.showMessageDialog(null,"Maaf, Password lama salah...!!!");
+            fungsi.validasi.showMessage("Maaf, Password lama salah...!!!");
             PassLama.requestFocus();
         }else if(!Passbaru1.getText().trim().equals(PassBaru2.getText())){
-            JOptionPane.showMessageDialog(null,"Maaf, Password Baru 1 dan Password Baru 2 tidak sesuai...!!!");
+            fungsi.validasi.showMessage("Maaf, Password Baru 1 dan Password Baru 2 tidak sesuai...!!!");
             PassBaru2.requestFocus();
         }else{
             Sequel.queryu("update user set password=AES_ENCRYPT('"+PassBaru2.getText()+"','windi')  where id_user=AES_ENCRYPT('"+user+"','nur')");

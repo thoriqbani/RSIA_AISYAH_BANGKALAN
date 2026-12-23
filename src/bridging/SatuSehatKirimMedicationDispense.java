@@ -555,7 +555,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {                                         
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){            
             try{
@@ -672,7 +672,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
                 Desktop.getDesktop().browse(f.toURI());
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Gagal membuat file print.\n"+e.getMessage(),"Notifikasi",JOptionPane.WARNING_MESSAGE);
+                fungsi.validasi.showMessage("Gagal membuat file print.\n"+e.getMessage(),"Notifikasi",JOptionPane.WARNING_MESSAGE);
             }           
         }
         this.setCursor(Cursor.getDefaultCursor());       
@@ -708,6 +708,21 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
 
     private String safeStr(Object val) {
         return val == null ? "" : val.toString().trim();
+    }
+
+    private String buildDaysSupplyJson(String qtyStr, String signa1, String signa2) {
+        try {
+            double q = Double.parseDouble(qtyStr.replace(",", "."));
+            double s1 = Double.parseDouble(signa1.replace(",", "."));
+            double s2 = Double.parseDouble(signa2.replace(",", "."));
+            if (q > 0 && s1 > 0 && s2 > 0) {
+                int days = (int) Math.max(1, Math.round(q / (s1 * s2)));
+                return "\"daysSupply\": {\"value\": " + days + ",\"unit\": \"Day\",\"system\": \"http://unitsofmeasure.org\",\"code\": \"d\"},";
+            }
+        } catch (Exception e) {
+            // abaikan jika format qty/signa bukan angka
+        }
+        return "";
     }
 
     private String escapeJson(String val) {
@@ -904,6 +919,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
             "}," +
             "\"whenPrepared\": \"" + tsResep + "\"," +
             "\"whenHandedOver\": \"" + tsBeri + "\"," +
+            buildDaysSupplyJson(qtyStr, signa1, signa2) +
             "\"dosageInstruction\": [" +
                 "{" +
                     "\"sequence\": 1," +
@@ -1361,7 +1377,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
             if (failedApi > 0) {
                 msg.append("- Gagal respon API Satu Sehat: ").append(failedApi).append(" (lihat log console)");
             }
-            JOptionPane.showMessageDialog(null, msg.toString());
+            fungsi.validasi.showMessage( msg.toString());
         }
     }
 

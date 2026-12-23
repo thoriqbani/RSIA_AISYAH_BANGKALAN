@@ -209,14 +209,14 @@ public class ApiBRI {
             response = root.path("status");
             status = response.asBoolean();
             if(status==true){
-                JOptionPane.showMessageDialog(null,"Tagihan BRIVA "+norawat+" sebesar "+Valid.SetAngka(Double.parseDouble(bayar))+" berhasil dibuat..!");
+                fungsi.validasi.showMessage("Tagihan BRIVA "+norawat+" sebesar "+Valid.SetAngka(Double.parseDouble(bayar))+" berhasil dibuat..!");
                 Valid.panggilUrl("billing/LaporanBilling12.php?norawat="+norawat.replaceAll(" ","_")+"&pasien="+nama.replaceAll(" ","_")+"&bayar="+bayar+"&petugas="+akses.getkode().replaceAll(" ","_")+"&keterangan="+keterangan.replaceAll(" ","_")+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
             }else{
-                JOptionPane.showMessageDialog(null,"Tagihan BRIVA "+norawat+" sebesar "+Valid.SetAngka(Double.parseDouble(bayar))+" gagal dibuat..!");
+                fungsi.validasi.showMessage("Tagihan BRIVA "+norawat+" sebesar "+Valid.SetAngka(Double.parseDouble(bayar))+" gagal dibuat..!");
             }
         } catch (Exception ex) {
             status=false;
-            JOptionPane.showMessageDialog(null,"Tagihan BRIVA "+norawat+" sebesar "+Valid.SetAngka(Double.parseDouble(bayar))+" gagal dibuat..!");
+            fungsi.validasi.showMessage("Tagihan BRIVA "+norawat+" sebesar "+Valid.SetAngka(Double.parseDouble(bayar))+" gagal dibuat..!");
             System.out.println("Notifikasi : "+ex);
         }
         return status;

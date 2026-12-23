@@ -193,7 +193,7 @@ public final class SatuSehatKirimDeviceUseStatement extends javax.swing.JDialog 
             String idDevice = String.valueOf(tbData.getValueAt(i, 6)).trim();
             String idDeviceRequest = String.valueOf(tbData.getValueAt(i, 7)).trim();
             if (idEncounter.isEmpty() || idDevice.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Pastikan ID Encounter dan ID Device sudah tersedia untuk " + noRawat);
+                fungsi.validasi.showMessage( "Pastikan ID Encounter dan ID Device sudah tersedia untuk " + noRawat);
                 continue;
             }
             String idPatient = SatuSehatAlkesHelper.getPatientId(koneksi, cekViaSatuSehat, noRawat);
@@ -205,6 +205,7 @@ public final class SatuSehatKirimDeviceUseStatement extends javax.swing.JDialog 
                 "\"status\": \"completed\"," +
                 "\"subject\": {\"reference\": \"Patient/" + idPatient + "\"}," +
                 "\"recordedOn\": \"" + tglReg.trim() + "T09:00:00+07:00\"," +
+                "\"timingPeriod\": {\"start\": \"" + tglReg.trim() + "T08:00:00+07:00\", \"end\": \"" + tglReg.trim() + "T09:00:00+07:00\"}," +
                 "\"source\": {\"reference\": \"Practitioner/" + idPractitioner + "\"}," +
                 "\"device\": {\"reference\": \"Device/" + idDevice + "\"}" +
             "}";

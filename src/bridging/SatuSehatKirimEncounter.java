@@ -719,7 +719,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
             }
         }
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang data pasien yang valid dan belum memiliki ID Encounter..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang data pasien yang valid dan belum memiliki ID Encounter..!!");
             return;
         }
 
@@ -1118,7 +1118,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                     setButtons(true);
                     setCursor(Cursor.getDefaultCursor());
                     if (!skippedMsg.isEmpty()) {
-                        JOptionPane.showMessageDialog(null, "Beberapa data tidak terkirim:" + skippedMsg, "Info Pengiriman Encounter", JOptionPane.WARNING_MESSAGE);
+                        fungsi.validasi.showMessage( "Beberapa data tidak terkirim:" + skippedMsg, "Info Pengiriman Encounter", JOptionPane.WARNING_MESSAGE);
                     }
                 });
             }
@@ -1156,7 +1156,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
             }
         }
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang data pasien yang valid dan sudah memiliki ID Encounter untuk di-update..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang data pasien yang valid dan sudah memiliki ID Encounter untuk di-update..!!");
             return;
         }
 
@@ -1369,7 +1369,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                     setButtons(true);
                     setCursor(Cursor.getDefaultCursor());
                     if (!skippedMsg.isEmpty()) {
-                        JOptionPane.showMessageDialog(null, "Beberapa data tidak ter-update:" + skippedMsg, "Info Update Encounter", JOptionPane.WARNING_MESSAGE);
+                        fungsi.validasi.showMessage( "Beberapa data tidak ter-update:" + skippedMsg, "Info Update Encounter", JOptionPane.WARNING_MESSAGE);
                     }
                 });
             }
@@ -1424,7 +1424,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
             jml = 1;
         }
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang atau pilih data kunjungan ibu yang episode kehamilannya mau ditutup..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang atau pilih data kunjungan ibu yang episode kehamilannya mau ditutup..!!");
             return;
         }
 
@@ -1539,7 +1539,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         if (isProcessing) return;
         int row = tbObat.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Silakan pilih (klik) baris pasien bayi terlebih dahulu!");
+            fungsi.validasi.showMessage( "Silakan pilih (klik) baris pasien bayi terlebih dahulu!");
             return;
         }
         final String noRawatVal = tbObat.getValueAt(row, 2) != null ? tbObat.getValueAt(row, 2).toString().trim() : "";
@@ -1567,7 +1567,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
         final String nikIbu = txtNikIbu.getText().trim();
         final String nmIbu = txtNmIbu.getText().trim();
         if (!nikIbu.matches("\\d{16}")) {
-            JOptionPane.showMessageDialog(null, "NIK Ibu harus berupa 16 digit angka!");
+            fungsi.validasi.showMessage( "NIK Ibu harus berupa 16 digit angka!");
             return;
         }
 
@@ -1599,9 +1599,9 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                     setButtons(true);
                     setCursor(Cursor.getDefaultCursor());
                     if (!finalIhs.isEmpty()) {
-                        JOptionPane.showMessageDialog(null, "IHS Bayi berhasil ditemukan/didaftarkan!\nIHS Bayi: " + finalIhs + "\nSilakan centang baris lalu klik Kirim Encounter.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
+                        fungsi.validasi.showMessage( "IHS Bayi berhasil ditemukan/didaftarkan!\nIHS Bayi: " + finalIhs + "\nSilakan centang baris lalu klik Kirim Encounter.", "Sukses", JOptionPane.INFORMATION_MESSAGE);
                     } else {
-                        JOptionPane.showMessageDialog(null, "Mapping NIK Ibu tersimpan, tetapi belum mendapatkan IHS Bayi dari SATUSEHAT.\n" + (finalErr.isEmpty() ? "Pastikan usia bayi <= 60 hari atau sudah memiliki NIK sendiri." : finalErr), "Peringatan", JOptionPane.WARNING_MESSAGE);
+                        fungsi.validasi.showMessage( "Mapping NIK Ibu tersimpan, tetapi belum mendapatkan IHS Bayi dari SATUSEHAT.\n" + (finalErr.isEmpty() ? "Pastikan usia bayi <= 60 hari atau sudah memiliki NIK sendiri." : finalErr), "Peringatan", JOptionPane.WARNING_MESSAGE);
                     }
                 });
             }
@@ -2105,8 +2105,10 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
 
             // 1. Cek dan auto-kirim diagnosa yang ada di diagnosa_pasien namun belum dikirim ke SATUSEHAT Condition
             PreparedStatement psDiag = getConnection().prepareStatement(
-                "select diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status " +
+                "select diagnosa_pasien.kd_penyakit, ifnull(penyakit.nm_penyakit,'') as nm_penyakit, diagnosa_pasien.status, " +
+                "reg_periksa.tgl_registrasi, reg_periksa.jam_reg " +
                 "from diagnosa_pasien " +
+                "inner join reg_periksa on diagnosa_pasien.no_rawat=reg_periksa.no_rawat " +
                 "inner join penyakit on diagnosa_pasien.kd_penyakit=penyakit.kd_penyakit " +
                 "left join satu_sehat_condition on satu_sehat_condition.no_rawat=diagnosa_pasien.no_rawat " +
                 "and satu_sehat_condition.kd_penyakit=diagnosa_pasien.kd_penyakit and satu_sehat_condition.status=diagnosa_pasien.status " +
@@ -2124,6 +2126,11 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                     kd_penyakit_satusehat = kd_penyakit_satusehat.replaceFirst("O09", "Z35");
                 }
 
+                String tglReg = rsDiag.getString("tgl_registrasi") == null ? "" : rsDiag.getString("tgl_registrasi").trim();
+                String jamReg = rsDiag.getString("jam_reg") == null ? "" : rsDiag.getString("jam_reg").trim();
+                String tglIso = tglReg.length() >= 10 ? tglReg.substring(0, 10) + "T" + (jamReg.length() >= 8 ? jamReg.substring(0, 8) : "00:00:00") + "+07:00" : "";
+                String tglJson = tglIso.isEmpty() ? "" : ",\"onsetDateTime\": \"" + tglIso + "\",\"recordedDate\": \"" + tglIso + "\"";
+
                 String jsonPayloadCondition = "{" +
                     "\"resourceType\": \"Condition\"," +
                     "\"clinicalStatus\": {" +
@@ -2132,6 +2139,15 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                                 "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                 "\"code\": \"active\"," +
                                 "\"display\": \"Active\"" +
+                            "}" +
+                        "]" +
+                    "}," +
+                    "\"verificationStatus\": {" +
+                        "\"coding\": [" +
+                            "{" +
+                                "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                "\"code\": \"confirmed\"," +
+                                "\"display\": \"Confirmed\"" +
                             "}" +
                         "]" +
                     "}," +
@@ -2163,6 +2179,7 @@ public final class SatuSehatKirimEncounter extends javax.swing.JDialog {
                         "\"reference\": \"Encounter/" + encounterId + "\"," +
                         "\"display\": \"Diagnosa " + nmPasien.replace("\"", "\\\"") + " selama kunjungan\"" +
                     "}" +
+                    tglJson +
                 "}";
 
                 try {

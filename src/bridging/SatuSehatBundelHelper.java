@@ -165,7 +165,8 @@ public final class SatuSehatBundelHelper {
         String idEnc=ctx[0], nama=ctx[2], status=ctx[3], idP=ctx[5];
         int sent=0;
         try (PreparedStatement ps = kon.prepareStatement(
-                "select dp.kd_penyakit, dp.status stt, ifnull(pny.nm_penyakit,'') nm from diagnosa_pasien dp "
+                "select dp.kd_penyakit, dp.status stt, ifnull(pny.nm_penyakit,'') nm, rp.tgl_registrasi, rp.jam_reg from diagnosa_pasien dp "
+              + "inner join reg_periksa rp on rp.no_rawat=dp.no_rawat "
               + "left join penyakit pny on pny.kd_penyakit=dp.kd_penyakit where dp.no_rawat=? "
               + "and not exists (select 1 from satu_sehat_condition sc where sc.no_rawat=dp.no_rawat and sc.kd_penyakit=dp.kd_penyakit and sc.status=dp.status and sc.id_condition is not null and sc.id_condition<>'') "
               + "order by dp.prioritas")) {
@@ -173,12 +174,18 @@ public final class SatuSehatBundelHelper {
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 String icd=rs.getString("kd_penyakit"), disp=rs.getString("nm"), sttDiag=rs.getString("stt");
+                String tglReg=rs.getString("tgl_registrasi")==null?"":rs.getString("tgl_registrasi").trim();
+                String jamReg=rs.getString("jam_reg")==null?"":rs.getString("jam_reg").trim();
+                String tglIso=tglReg.length()>=10?tglReg.substring(0,10)+"T"+(jamReg.length()>=8?jamReg.substring(0,8):"00:00:00")+"+07:00":"";
+                String tglJson=tglIso.isEmpty()?"":",\"onsetDateTime\":\""+tglIso+"\",\"recordedDate\":\""+tglIso+"\"";
                 String json = "{\"resourceType\":\"Condition\","
                     + "\"clinicalStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-clinical\",\"code\":\"active\",\"display\":\"Active\"}]},"
+                    + "\"verificationStatus\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-ver-status\",\"code\":\"confirmed\",\"display\":\"Confirmed\"}]},"
                     + "\"category\":[{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/condition-category\",\"code\":\"encounter-diagnosis\",\"display\":\"Encounter Diagnosis\"}]}],"
                     + "\"code\":{\"coding\":[{\"system\":\"http://hl7.org/fhir/sid/icd-10\",\"code\":\""+esc(icd)+"\",\"display\":\""+esc(disp)+"\"}]},"
                     + "\"subject\":{\"reference\":\"Patient/"+idP+"\",\"display\":\""+esc(nama)+"\"},"
-                    + "\"encounter\":{\"reference\":\"Encounter/"+idEnc+"\"}}";
+                    + "\"encounter\":{\"reference\":\"Encounter/"+idEnc+"\"}"
+                    + tglJson + "}";
                 String id = post(api, link, "Condition", json, log);
                 if (!id.isEmpty()) {
                     try (PreparedStatement w = kon.prepareStatement("replace into satu_sehat_condition (no_rawat,kd_penyakit,status,id_condition) values (?,?,?,?)")) {
@@ -361,7 +368,8 @@ public final class SatuSehatBundelHelper {
           + "\"type\":{\"coding\":[{\"system\":\"http://terminology.hl7.org/CodeSystem/v3-ActCode\",\"code\":\"PBILLACCT\",\"display\":\"patient billing account\"}],\"text\":\"patient\"},"
           + "\"name\":\"Akun Billing Pasien\",\"subject\":[{\"reference\":\"Patient/"+idP+"\",\"display\":\""+esc(nama)+"\"}],"
           + "\"servicePeriod\":{\"start\":\""+fungsi.IsoTime.toUtc(tglIso)+"\"},"+cov
-          + "\"owner\":{\"reference\":\"Organization/"+org+"\"},\"description\":\"Akun Billing Pasien\"},"
+          + "\"owner\":{\"reference\":\"Organization/"+org+"\"},\"description\":\"Akun Billing Pasien\","
+          + "\"guarantor\":[{\"party\":{\"reference\":\"Patient/"+idP+"\"},\"period\":{\"start\":\""+fungsi.IsoTime.toUtc(tglIso)+"\"}}]},"
           + "\"request\":{\"method\":\"POST\",\"url\":\"Account\"}}");
         // ChargeItems
         StringBuilder invLines = new StringBuilder();

@@ -690,7 +690,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(aktifkanbatch.equals("yes")&&(index>0)){
             Valid.textKosong(TCari,"No.Batch/No.Faktur");
         }else if(tbDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data kosong..!!!!");
+            fungsi.validasi.showMessage("Maaf, data kosong..!!!!");
             tbDokter.requestFocus();
         }else{            
             if(Sequel.cariRegistrasi(norawat.getText())>0){
@@ -768,7 +768,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             pilihancetak();
                         }else{
                             sukses=false;
-                            JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                            fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                             Sequel.RollBack();
                         }   
                         Sequel.AutoComitTrue();
@@ -812,7 +812,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         ChkJln.setSelected(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan masukkan obat yang mau diberikan...!!!");
+                    fungsi.validasi.showMessage("Silahkan masukkan obat yang mau diberikan...!!!");
                     TCari.requestFocus();
                 }
             }
@@ -2210,7 +2210,7 @@ private void BtnGudangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                         }
                         
                         if(stokobat<y){
-                              JOptionPane.showMessageDialog(null,"Maaf, Stok tidak cukup....!!!");
+                              fungsi.validasi.showMessage("Maaf, Stok tidak cukup....!!!");
                               TCari.requestFocus();
                               tabMode.setValueAt("", row,0); 
                               tabMode.setValueAt(0, row,9); 

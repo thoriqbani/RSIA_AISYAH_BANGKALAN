@@ -74,16 +74,16 @@ public class DUKCAPILJakartaPostLahir {
             if(nameNode.path("STATUS").asText().equals("POST PERMOHONAN AKTA BERHASIL !")){
                 UID=nameNode.path("UID").asText();
                 status=true;
-                JOptionPane.showMessageDialog(null,"POST PERMOHONAN AKTA BERHASIL !");
+                fungsi.validasi.showMessage("POST PERMOHONAN AKTA BERHASIL !");
             }else{
                 status=false;
-                JOptionPane.showMessageDialog(null,nameNode.path("STATUS").asText());
+                fungsi.validasi.showMessage(nameNode.path("STATUS").asText());
             }                     
         } catch (Exception ex) {
             status=false;
             System.out.println("Notifikasi Peserta : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Dukcapil terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Dukcapil terputus...!");
             }
         }
         

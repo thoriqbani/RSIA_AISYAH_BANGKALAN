@@ -716,13 +716,13 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         }else if(tabMode.getRowCount()==0){
             Valid.textKosong(NoBayar,"Data Pembayaran");
         }else if(Sequel.cariInteger("select count(labkesling_pembayaran_pengujian_sampel.no_permintaan) from labkesling_pembayaran_pengujian_sampel where labkesling_pembayaran_pengujian_sampel.no_permintaan=? ",NoPermintaan.getText())>0){
-            JOptionPane.showMessageDialog(null,"Maaf, data tagihan pengujian dengan No.Permintaan tersebut sudah pernah disimpan...!!!");
+            fungsi.validasi.showMessage("Maaf, data tagihan pengujian dengan No.Permintaan tersebut sudah pernah disimpan...!!!");
         }else{
             if(kekurangan<0){
-                JOptionPane.showMessageDialog(null,"Maaf, pembayaran tagihan masih kurang ...!!!");
+                fungsi.validasi.showMessage("Maaf, pembayaran tagihan masih kurang ...!!!");
             }else if(kekurangan>0){
                 if(countbayar>1){
-                    JOptionPane.showMessageDialog(null,"Maaf, kembali harus bernilai 0 untuk cara bayar lebih dari 1...!!!");
+                    fungsi.validasi.showMessage("Maaf, kembali harus bernilai 0 untuk cara bayar lebih dari 1...!!!");
                 }else{
                     isSimpan();
                 }                        
@@ -1317,9 +1317,9 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 if(berhasil==true){
                     Sequel.queryu("update labkesling_validasi_pengujian_sampel set status='Sudah Bayar' where no_permintaan='"+NoPermintaan.getText()+"'");
                     Sequel.Commit();
-                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");     
+                    fungsi.validasi.showMessage("Proses simpan selesai...!");     
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();

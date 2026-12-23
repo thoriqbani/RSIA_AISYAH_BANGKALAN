@@ -713,16 +713,16 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                             runBackground(() ->tampil());
                     }  
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("deskripsi").asText());
+                    fungsi.validasi.showMessage(nameNode.path("deskripsi").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server SIRANAP terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server SIRANAP terputus...!");
                 }else if(ex.toString().contains("502")){
-                    JOptionPane.showMessageDialog(null,"Connection timed out. Hayati lelah bang...!");
+                    fungsi.validasi.showMessage("Connection timed out. Hayati lelah bang...!");
                 }else{
-                    JOptionPane.showMessageDialog(null,respon);
+                    fungsi.validasi.showMessage(respon);
                 }
             }
         }
@@ -765,16 +765,16 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                             tbJnsPerawatan.getValueAt(i,1).toString(),tbJnsPerawatan.getValueAt(i,2).toString(),tbJnsPerawatan.getValueAt(i,3).toString(),tbJnsPerawatan.getValueAt(i,5).toString()
                         });
                     }else{
-                        JOptionPane.showMessageDialog(null,nameNode.path("deskripsi").asText());
+                        fungsi.validasi.showMessage(nameNode.path("deskripsi").asText());
                     }
                 }catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
                     if(ex.toString().contains("UnknownHostException")){
-                        JOptionPane.showMessageDialog(null,"Koneksi ke server SIRANAP terputus...!");
+                        fungsi.validasi.showMessage("Koneksi ke server SIRANAP terputus...!");
                     }else if(ex.toString().contains("502")){
-                        JOptionPane.showMessageDialog(null,"Connection timed out. Hayati lelah bang...!");
+                        fungsi.validasi.showMessage("Connection timed out. Hayati lelah bang...!");
                     }else{
-                        JOptionPane.showMessageDialog(null,respon);
+                        fungsi.validasi.showMessage(respon);
                     }
                 }
             }
@@ -821,16 +821,16 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                         tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),5).toString()
                     });
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("deskripsi").asText());
+                    fungsi.validasi.showMessage(nameNode.path("deskripsi").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server SIRANAP terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server SIRANAP terputus...!");
                 }else if(ex.toString().contains("502")){
-                    JOptionPane.showMessageDialog(null,"Connection timed out. Hayati lelah bang...!");
+                    fungsi.validasi.showMessage("Connection timed out. Hayati lelah bang...!");
                 }else{
-                    JOptionPane.showMessageDialog(null,respon);
+                    fungsi.validasi.showMessage(respon);
                 }
             }
             
@@ -869,16 +869,16 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
                             runBackground(() ->tampil());
                     }  
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("deskripsi").asText());
+                    fungsi.validasi.showMessage(nameNode.path("deskripsi").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server SIRANAP terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server SIRANAP terputus...!");
                 }else if(ex.toString().contains("502")){
-                    JOptionPane.showMessageDialog(null,"Connection timed out. Hayati lelah bang...!");
+                    fungsi.validasi.showMessage("Connection timed out. Hayati lelah bang...!");
                 }else{
-                    JOptionPane.showMessageDialog(null,respon);
+                    fungsi.validasi.showMessage(respon);
                 }
             }
         }
@@ -908,7 +908,7 @@ public final class SiranapKetersediaanKamar extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

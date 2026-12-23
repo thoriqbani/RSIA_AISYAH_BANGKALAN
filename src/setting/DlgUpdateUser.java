@@ -11381,7 +11381,7 @@ public class DlgUpdateUser extends javax.swing.JDialog {
                 Sequel.mengedit("user","id_user=AES_ENCRYPT('"+TKd.getText()+"','nur')","set_resep_per_cara_bayar='"+tbUser.getValueAt(i,2).toString()+"'");
             }
         }
-        JOptionPane.showMessageDialog(null,"Proses update hak akses selesai..!!");
+        fungsi.validasi.showMessage("Proses update hak akses selesai..!!");
     }
 
     private void runBackground(Runnable task) {

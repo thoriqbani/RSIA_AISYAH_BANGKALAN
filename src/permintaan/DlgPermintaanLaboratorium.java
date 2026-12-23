@@ -2674,9 +2674,9 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 if(sukses==true){
                     isReset();
                     emptTeks();
-                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    fungsi.validasi.showMessage("Proses simpan selesai...!");
                 }else{
-                    JOptionPane.showMessageDialog(null,"Proses simpan gagal...!");
+                    fungsi.validasi.showMessage("Proses simpan gagal...!");
                 }
                 Sequel.AutoComitTrue();
             } catch (Exception e) {

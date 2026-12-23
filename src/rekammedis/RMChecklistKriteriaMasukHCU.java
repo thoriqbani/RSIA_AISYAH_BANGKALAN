@@ -1328,7 +1328,7 @@ public final class RMChecklistKriteriaMasukHCU extends javax.swing.JDialog {
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                    fungsi.validasi.showMessage("Harus salah satu petugas sesuai user login..!!");
                 }
             }
         }else{
@@ -1364,7 +1364,7 @@ public final class RMChecklistKriteriaMasukHCU extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Harus salah satu petugas sesuai user login..!!");
+                        fungsi.validasi.showMessage("Harus salah satu petugas sesuai user login..!!");
                     }
                 }
             }else{
@@ -1394,7 +1394,7 @@ public final class RMChecklistKriteriaMasukHCU extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2392,7 +2392,7 @@ public final class RMChecklistKriteriaMasukHCU extends javax.swing.JDialog {
             LCount.setText(""+tabMode.getRowCount());
             emptTeks();
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

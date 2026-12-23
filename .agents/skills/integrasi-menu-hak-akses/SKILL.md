@@ -155,7 +155,13 @@ Tambahkan variabel tombol di blok deklarasi button:
 private widget.ButtonBig btnNamaMenuBaru;
 ```
 
-### Titik 4: Inisialisasi Tombol di Method `initKhanza()` (Baris ~25.200 - 26.400)
+### Titik 4: Inisialisasi Tombol di Method `initKhanza()` / `initKhanza2()` / `initKhanza<N>()`
+Ikuti aturan overflow batas bytecode JVM (65.535 byte; batas aman 60.000 byte):
+- Jika `initKhanza()` sudah penuh/melebihi batas aman → masukkan ke `initKhanza2()`.
+- Jika `initKhanza2()` sudah penuh/melebihi batas aman → buat dan masukkan ke `initKhanza3()`, dan seterusnya (`initKhanza<N>()`).
+- Saat membuat `initKhanza<N>()` baru, panggil secara berurutan di konstruktor tepat setelah `initKhanza<N-1>();`.
+- Jangan buat method init terpisah per satu tombol.
+
 Tambahkan pembuatan ButtonBig dengan icon 48x48 dan method reference listener:
 ```java
 btnNamaMenuBaru = initButtonBig("/48x48/iconfinder_document-open_118911.png", "Judul Tampilan Menu", "btnNamaMenuBaru", this::btnNamaMenuBaruActionPerformed);
@@ -343,7 +349,7 @@ Ketika user meminta menambahkan form menu baru ke dialog pelayanan (misalnya for
 2. `DlgUser.java` ➡️ Tambah di urutan array `kolom` & `row` (sesuai posisi kolom database).
 3. `DlgUpdateUser.java` ➡️ Tambah di urutan array `kolom` & `namaMenu` (sesuai posisi kolom database).
 4. `akses.java` ➡️ Deklarasi bool, `setAksesAdmin` (true), `setAkses` (rs2.getBoolean), `setAkses` (false), dan `getter`.
-5. `FrmUtama.java` ➡️ Import, Action Event Handler, Deklarasi Button, `initKhanza()`, dan `isTampil[Kategori]()`.
+5. `FrmUtama.java` ➡️ Import, Action Event Handler, Deklarasi Button, `initKhanza()` → `initKhanza2()` → `initKhanza3()` (ikuti aturan batas bytecode di `AGENTS.md`), dan `isTampil[Kategori]()`.
 6. **Dialog Pelayanan (`DlgRawatInap`, `DlgRawatJalan`, `DlgKamarInap`, `DlgKasirRalan`, `DlgIGD`, `DlgReg`)**:
    - Tumpuk inisialisasi menu ke dalam **1 kesatuan method init sekunder** (seperti `initRawatInap()`, `initRawatJalan()`, `initIGD()`, `initKamarInap()`, `initKasirRalan()`, `initRegistrasi()`, atau `initComponents2()`).
    - Jangan buat method init terpisah per item agar file rapi dan terhindar dari bytecode 64 KB limit.

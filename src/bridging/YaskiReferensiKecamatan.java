@@ -251,7 +251,7 @@ public final class YaskiReferensiKecamatan extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(KdKab.getText().trim().equals("")||NmKab.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih kabupaten dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih kabupaten dulu..!!");
             BtnPropinsi.requestFocus();
         }else{
             runBackground(() ->tampil(Kabupaten.getText()));

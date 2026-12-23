@@ -1061,9 +1061,9 @@ public final class DlgUbahPeriksaLab extends javax.swing.JDialog {
                     
                     if(sukses==true){
                         Sequel.Commit();
-                        JOptionPane.showMessageDialog(null,"Proses ubah hasil periksa selesai...!");
+                        fungsi.validasi.showMessage("Proses ubah hasil periksa selesai...!");
                     }else{
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue(); 
@@ -1111,7 +1111,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
    try{
        tabMode.removeRow(tbPemeriksaan.getSelectedRow());
    }catch(Exception ex){
-       JOptionPane.showMessageDialog(null,"Pilih dulu data yang mau dihapus..!!");
+       fungsi.validasi.showMessage("Pilih dulu data yang mau dihapus..!!");
    }
 }//GEN-LAST:event_BtnHapusActionPerformed
 

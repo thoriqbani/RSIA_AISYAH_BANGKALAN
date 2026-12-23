@@ -376,6 +376,9 @@ public final class SatuSehatKirimInvoice extends javax.swing.JDialog {
                     sb.append("{");
                     sb.append("\"resourceType\":\"Invoice\",");
                     sb.append("\"status\":\"issued\",");
+                    if (!koneksiDB.IDSATUSEHAT().trim().isEmpty()) {
+                        sb.append("\"issuer\":{\"reference\":\"Organization/").append(escJson(koneksiDB.IDSATUSEHAT().trim())).append("\"},");
+                    }
                     sb.append("\"subject\":{\"reference\":\"Patient/").append(escJson(idpasien)).append("\",\"display\":\"").append(escJson(nmPasien)).append("\"},");
                     if (!dateUtc.isEmpty()) {
                         sb.append("\"date\":\"").append(dateUtc).append("\",");

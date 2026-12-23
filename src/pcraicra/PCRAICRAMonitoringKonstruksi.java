@@ -1078,7 +1078,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         }
         if(jml==0){
-            JOptionPane.showMessageDialog(null,"Silahkan centang minimal satu item monitoring..!!");
+            fungsi.validasi.showMessage("Silahkan centang minimal satu item monitoring..!!");
         }else if(NoMonitoring.getText().trim().equals("")){
             Valid.textKosong(NoMonitoring,"No.Monitoring");
         }else if(NoPCRA.getText().trim().equals("")){
@@ -1138,7 +1138,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh Petugas MFK/IPSRS yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh Petugas MFK/IPSRS yang bersangkutan..!!");
                 }
             }
         }else{
@@ -1162,7 +1162,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             }
         }
         if(jml==0){
-            JOptionPane.showMessageDialog(null,"Silahkan centang minimal satu item monitoring..!!");
+            fungsi.validasi.showMessage("Silahkan centang minimal satu item monitoring..!!");
         }else if(NoMonitoring.getText().trim().equals("")){
             Valid.textKosong(NoMonitoring,"No.Monitoring");
         }else if(NoPCRA.getText().trim().equals("")){
@@ -1181,7 +1181,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
                             ganti();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh Petugas MFK/IPSRS yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh Petugas MFK/IPSRS yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -1211,7 +1211,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1800,7 +1800,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             isMenu();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -2110,7 +2110,7 @@ public final class PCRAICRAMonitoringKonstruksi extends javax.swing.JDialog {
             TNamaProyekData.setText("");
             Valid.tabelKosong(tabModeItemData);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

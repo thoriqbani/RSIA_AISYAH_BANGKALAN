@@ -36,7 +36,7 @@ public class koneksiDBSLIMS {
                 connection=dataSource.getConnection();       
                 System.out.println("  Koneksi Berhasil. Menyambungkan ke database bridging SLIMS...!!!");
             }catch(Exception e){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server bridging SLIMS terputus : "+e);
+                fungsi.validasi.showMessage("Koneksi ke server bridging SLIMS terputus : "+e);
             }
         }
         return connection;        

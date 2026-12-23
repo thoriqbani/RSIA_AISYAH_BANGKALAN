@@ -601,7 +601,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnHapus.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -952,7 +952,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                 Sequel.Commit();
                             }else{
                                 sukses=false;
-                                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                                 Sequel.RollBack();
                             }  
                             Sequel.AutoComitTrue();
@@ -975,7 +975,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Nomor J.M. yang mau dihapus..!");
+            fungsi.validasi.showMessage("Silahkan pilih Nomor J.M. yang mau dihapus..!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1597,7 +1597,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 this.setCursor(Cursor.getDefaultCursor());
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Nomor J.M. yang mau dicetak slipnya..!");
+            fungsi.validasi.showMessage("Silahkan pilih Nomor J.M. yang mau dicetak slipnya..!");
         }
     }//GEN-LAST:event_BtnGajiActionPerformed
 

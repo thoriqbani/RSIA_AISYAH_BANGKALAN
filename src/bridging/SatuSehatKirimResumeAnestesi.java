@@ -290,7 +290,7 @@ public final class SatuSehatKirimResumeAnestesi extends javax.swing.JDialog {
     }
 
     private void cetakAnestesi() {
-        if (tabMode.getRowCount() == 0) { JOptionPane.showMessageDialog(null, "Maaf, data sudah habis..."); return; }
+        if (tabMode.getRowCount() == 0) { fungsi.validasi.showMessage( "Maaf, data sudah habis..."); return; }
         setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         try {
             StringBuilder html = new StringBuilder("<tr class='isi'><td><b>Tgl.Reg</b></td><td><b>No.Rawat</b></td><td><b>No.RM</b></td><td><b>Nama Pasien</b></td><td><b>Anestesi</b></td><td><b>Status</b></td><td><b>ID Composition</b></td></tr>");

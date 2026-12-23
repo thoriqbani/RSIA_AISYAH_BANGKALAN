@@ -601,6 +601,11 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                         entryBuilder.append(",");
                     }
                     
+                    String tglRegRaw = tbObat.getValueAt(row, 1).toString().trim();
+                    String tglIso = tglRegRaw.length() >= 19 ? tglRegRaw.substring(0, 19).replace(" ", "T") + "+07:00"
+                                  : (tglRegRaw.length() >= 10 ? tglRegRaw.substring(0, 10) + "T00:00:00+07:00" : "");
+                    String tglJson = tglIso.isEmpty() ? "" : ",\"onsetDateTime\": \"" + tglIso + "\",\"recordedDate\": \"" + tglIso + "\"";
+
                     entryBuilder.append("{")
                         .append("\"fullUrl\": \"urn:uuid:").append(java.util.UUID.randomUUID().toString()).append("\",")
                         .append("\"resource\": {")
@@ -611,6 +616,15 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                         .append("\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\",")
                         .append("\"code\": \"active\",")
                         .append("\"display\": \"Active\"")
+                        .append("}")
+                        .append("]")
+                        .append("},")
+                        .append("\"verificationStatus\": {")
+                        .append("\"coding\": [")
+                        .append("{")
+                        .append("\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\",")
+                        .append("\"code\": \"confirmed\",")
+                        .append("\"display\": \"Confirmed\"")
                         .append("}")
                         .append("]")
                         .append("},")
@@ -642,6 +656,8 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                         .append("\"reference\": \"Encounter/").append(tbObat.getValueAt(row, 9).toString()).append("\",")
                         .append("\"display\": \"Diagnosa ").append(tbObat.getValueAt(row, 4).toString()).append(" selama kunjungan/dirawat dari tanggal ").append(tbObat.getValueAt(row, 1).toString()).append(" sampai ").append(tbObat.getValueAt(row, 8).toString()).append("\"")
                         .append("}")
+                        .append(tglJson)
+                        .append(buildConditionRecorderJson(tbObat.getValueAt(row, 2).toString()))
                         .append("},")
                         .append("\"request\": {")
                         .append("\"method\": \"POST\",")
@@ -758,6 +774,11 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                         entryBuilder.append(",");
                     }
                     
+                    String tglRegRaw = tbObat.getValueAt(row, 1).toString().trim();
+                    String tglIso = tglRegRaw.length() >= 19 ? tglRegRaw.substring(0, 19).replace(" ", "T") + "+07:00"
+                                  : (tglRegRaw.length() >= 10 ? tglRegRaw.substring(0, 10) + "T00:00:00+07:00" : "");
+                    String tglJson = tglIso.isEmpty() ? "" : ",\"onsetDateTime\": \"" + tglIso + "\",\"recordedDate\": \"" + tglIso + "\"";
+
                     entryBuilder.append("{")
                         .append("\"fullUrl\": \"urn:uuid:").append(java.util.UUID.randomUUID().toString()).append("\",")
                         .append("\"resource\": {")
@@ -769,6 +790,15 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                         .append("\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\",")
                         .append("\"code\": \"active\",")
                         .append("\"display\": \"Active\"")
+                        .append("}")
+                        .append("]")
+                        .append("},")
+                        .append("\"verificationStatus\": {")
+                        .append("\"coding\": [")
+                        .append("{")
+                        .append("\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\",")
+                        .append("\"code\": \"confirmed\",")
+                        .append("\"display\": \"Confirmed\"")
                         .append("}")
                         .append("]")
                         .append("},")
@@ -800,6 +830,8 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
                         .append("\"reference\": \"Encounter/").append(tbObat.getValueAt(row, 9).toString()).append("\",")
                         .append("\"display\": \"Diagnosa ").append(tbObat.getValueAt(row, 4).toString()).append(" selama kunjungan/dirawat dari tanggal ").append(tbObat.getValueAt(row, 1).toString()).append(" sampai ").append(tbObat.getValueAt(row, 8).toString()).append("\"")
                         .append("}")
+                        .append(tglJson)
+                        .append(buildConditionRecorderJson(tbObat.getValueAt(row, 2).toString()))
                         .append("},")
                         .append("\"request\": {")
                         .append("\"method\": \"PUT\",")
@@ -952,6 +984,26 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     
+    private String buildConditionRecorderJson(String noRawat) {
+        try {
+            String nikDokter = Sequel.cariIsi(
+                "select pegawai.no_ktp from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter " +
+                "inner join pegawai on dokter.kd_dokter=pegawai.nik where reg_periksa.no_rawat=?", noRawat);
+            if (nikDokter != null && !nikDokter.trim().isEmpty()) {
+                String idPraktisi = cekViaSatuSehat.tampilIDParktisi(nikDokter.trim());
+                if (idPraktisi != null && !idPraktisi.trim().isEmpty()) {
+                    String nmDokter = Sequel.cariIsi(
+                        "select dokter.nm_dokter from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter where reg_periksa.no_rawat=?", noRawat);
+                    return ",\"recorder\": {\"reference\": \"Practitioner/" + idPraktisi.trim()
+                         + "\", \"display\": \"" + SatuSehatFhirClient.esc(nmDokter) + "\"}";
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif buildConditionRecorderJson : " + e);
+        }
+        return "";
+    }
+
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{

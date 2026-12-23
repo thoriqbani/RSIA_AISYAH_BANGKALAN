@@ -323,7 +323,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -530,7 +530,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(KdSep.getText().trim().equals("")||NmSep.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih spesialis dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih spesialis dulu..!!");
             BtnPropinsi.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -693,7 +693,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
                 }
             }else {
                 if(!nameNode.path("code").asText().equals("201")){
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }                                    
             }   
         } catch (Exception ex) {
@@ -733,7 +733,7 @@ public final class BPJSCekReferensiDokterDPJP extends javax.swing.JDialog {
                 }
             }else {
                 if(!nameNode.path("code").asText().equals("201")){
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }                 
             }   
         } catch (Exception ex) {

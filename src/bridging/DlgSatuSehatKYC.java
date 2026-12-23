@@ -783,17 +783,17 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
      */
     private void btnGenerateActionPerformed() {
         if (TNoKTPPasien.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "NIK Pasien belum diisi. Pastikan data pasien sudah dipilih!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "NIK Pasien belum diisi. Pastikan data pasien sudah dipilih!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             TNoKTPPasien.requestFocus();
             return;
         }
         if (TAgentNIK.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "NIK Petugas Validator (Agent) belum diisi. Masukkan NIK petugas yang berwenang!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "NIK Petugas Validator (Agent) belum diisi. Masukkan NIK petugas yang berwenang!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             TAgentNIK.requestFocus();
             return;
         }
         if (TAgentName.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Nama Petugas Validator (Agent) belum diisi!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Nama Petugas Validator (Agent) belum diisi!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             TAgentName.requestFocus();
             return;
         }
@@ -845,12 +845,12 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
             } else {
                 lblStatusBadge.setText("STATUS: GAGAL GENERATE");
                 lblStatusBadge.setForeground(Color.RED);
-                JOptionPane.showMessageDialog(null, "Gagal Generate URL KYC:\n" + message, "Kesalahan", JOptionPane.ERROR_MESSAGE);
+                fungsi.validasi.showMessage( "Gagal Generate URL KYC:\n" + message, "Kesalahan", JOptionPane.ERROR_MESSAGE);
             }
 
             tampil();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Terjadi kesalahan: " + e.getMessage(), "Kesalahan", JOptionPane.ERROR_MESSAGE);
+            fungsi.validasi.showMessage( "Terjadi kesalahan: " + e.getMessage(), "Kesalahan", JOptionPane.ERROR_MESSAGE);
         } finally {
             BtnGenerate.setEnabled(true);
             setCursor(Cursor.getDefaultCursor());
@@ -862,7 +862,7 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
      */
     private void btnBukaBrowserActionPerformed() {
         if (currentUrl.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Belum ada URL Validasi yang tersedia.");
+            fungsi.validasi.showMessage( "Belum ada URL Validasi yang tersedia.");
             return;
         }
         bukaUrlDiBrowser(currentUrl);
@@ -873,10 +873,10 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
             if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
                 Desktop.getDesktop().browse(new URI(url));
             } else {
-                JOptionPane.showMessageDialog(null, "Browser desktop tidak didukung secara otomatis.\nSilakan salin URL dan buka secara manual:\n" + url);
+                fungsi.validasi.showMessage( "Browser desktop tidak didukung secara otomatis.\nSilakan salin URL dan buka secara manual:\n" + url);
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal membuka browser: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal membuka browser: " + e.getMessage());
         }
     }
 
@@ -890,9 +890,9 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
         try {
             StringSelection selection = new StringSelection(currentUrl);
             Toolkit.getDefaultToolkit().getSystemClipboard().setContents(selection, selection);
-            JOptionPane.showMessageDialog(null, "Tautan Validasi KYC berhasil disalin ke Clipboard!", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+            fungsi.validasi.showMessage( "Tautan Validasi KYC berhasil disalin ke Clipboard!", "Informasi", JOptionPane.INFORMATION_MESSAGE);
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal menyalin: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal menyalin: " + e.getMessage());
         }
     }
 
@@ -901,7 +901,7 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
      */
     private void btnChallengeActionPerformed() {
         if (TNoKTPPasien.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "NIK Pasien belum diisi!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "NIK Pasien belum diisi!", "Peringatan", JOptionPane.WARNING_MESSAGE);
             TNoKTPPasien.requestFocus();
             return;
         }
@@ -925,15 +925,15 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
 
             TChallengeCode.setText(code);
             if (success) {
-                JOptionPane.showMessageDialog(null, 
+                fungsi.validasi.showMessage( 
                     "Challenge Code berhasil dikirim ke aplikasi SATUSEHAT Mobile pasien!\n\nKode Verifikasi: " + code,
                     "Sukses", JOptionPane.INFORMATION_MESSAGE);
             } else {
-                JOptionPane.showMessageDialog(null, "Gagal request Challenge Code:\n" + message, "Kesalahan", JOptionPane.ERROR_MESSAGE);
+                fungsi.validasi.showMessage( "Gagal request Challenge Code:\n" + message, "Kesalahan", JOptionPane.ERROR_MESSAGE);
             }
             tampil();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Kesalahan: " + e.getMessage());
+            fungsi.validasi.showMessage( "Kesalahan: " + e.getMessage());
         } finally {
             BtnChallenge.setEnabled(true);
             setCursor(Cursor.getDefaultCursor());
@@ -945,7 +945,7 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
      */
     private void btnVerifikasiSelesaiActionPerformed() {
         if (currentIdKyc <= 0) {
-            JOptionPane.showMessageDialog(null, "Pilih baris riwayat KYC yang ingin diupdate terlebih dahulu!");
+            fungsi.validasi.showMessage( "Pilih baris riwayat KYC yang ingin diupdate terlebih dahulu!");
             return;
         }
 
@@ -957,10 +957,10 @@ public final class DlgSatuSehatKYC extends javax.swing.JDialog {
             if (ok) {
                 lblStatusBadge.setText("STATUS: TERVERIFIKASI");
                 lblStatusBadge.setForeground(new Color(0, 150, 0));
-                JOptionPane.showMessageDialog(null, "Status KYC Pasien berhasil diperbarui menjadi TERVERIFIKASI!", "Informasi", JOptionPane.INFORMATION_MESSAGE);
+                fungsi.validasi.showMessage( "Status KYC Pasien berhasil diperbarui menjadi TERVERIFIKASI!", "Informasi", JOptionPane.INFORMATION_MESSAGE);
                 tampil();
             } else {
-                JOptionPane.showMessageDialog(null, "Gagal memperbarui status di database.");
+                fungsi.validasi.showMessage( "Gagal memperbarui status di database.");
             }
         }
     }

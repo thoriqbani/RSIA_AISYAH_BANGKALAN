@@ -74,6 +74,15 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
      * @param modal */
     public RMTriaseIGD(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
+        initTriase();
+    }
+
+    public RMTriaseIGD(java.awt.Window parent, boolean modal) {
+        super(parent, modal ? java.awt.Dialog.ModalityType.APPLICATION_MODAL : java.awt.Dialog.ModalityType.MODELESS);
+        initTriase();
+    }
+
+    private void initTriase() {
         initComponents();
         this.setLocation(8,1);
         tabMode=new DefaultTableModel(null,new Object[]{
@@ -1975,8 +1984,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             Valid.textKosong(TNoRw,"Pasien");
         }else if(KdKasus.getText().trim().equals("")||NmKasus.getText().trim().equals("")){
             Valid.textKosong(btnKasus,"Macam Kasus");
-        }else if(KeteranganKedatangan.equals("")){
-            Valid.textKosong(btnKasus,"Keterangan");
+        }else if(KeteranganKedatangan.getText().trim().equals("")){
+            Valid.textKosong(KeteranganKedatangan,"Keterangan");
         }else{
             Sequel.AutoComitFalse();
             sukses=true;
@@ -2213,7 +2222,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            JOptionPane.showMessageDialog(this,"Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else{
             if(tbTriase.getSelectedRow()!= -1){
@@ -2223,11 +2232,11 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     if(akses.getkode().equals(kodepetugas)){
                         hapus();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
+                        JOptionPane.showMessageDialog(this,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau dihapus terlebih dahulu ...!!!!");
+                JOptionPane.showMessageDialog(this,"Maaf, silahkan pilih data yang mau dihapus terlebih dahulu ...!!!!");
             }
         }
 }//GEN-LAST:event_BtnHapusActionPerformed
@@ -2245,8 +2254,8 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             Valid.textKosong(TNoRw,"Pasien");
         }else if(KdKasus.getText().trim().equals("")||NmKasus.getText().trim().equals("")){
             Valid.textKosong(btnKasus,"Macam Kasus");
-        }else if(KeteranganKedatangan.equals("")){
-            Valid.textKosong(btnKasus,"Keterangan");
+        }else if(KeteranganKedatangan.getText().trim().equals("")){
+            Valid.textKosong(KeteranganKedatangan,"Keterangan");
         }else{
             if(tbTriase.getSelectedRow()> -1){
                 if(akses.getkode().equals("Admin Utama")){
@@ -2255,7 +2264,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     if(akses.getkode().equals(kodepetugas)){
                         ganti();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
+                        JOptionPane.showMessageDialog(this,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
                     }
                 }
             }
@@ -2283,10 +2292,10 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            JOptionPane.showMessageDialog(this,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){ 
-            keputusan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Laporan Triase IGD",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1","Laporan 2"},"Laporan 1");
+            keputusan = (String)JOptionPane.showInputDialog(this,"Silahkan pilih laporan..!","Laporan Triase IGD",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1","Laporan 2"},"Laporan 1");
             switch (keputusan) {
                 case "Laporan 1":
                     Map<String, Object> param = new HashMap<>(); 
@@ -2784,7 +2793,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                         File f;
                         BufferedWriter bw;
 
-                        String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                        String pilihan =(String) JOptionPane.showInputDialog(this,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
                         if(pilihan==null){
                             pilihan="";
                         }
@@ -3530,7 +3539,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         if(tbPemeriksaan.getSelectedRow()!= -1){
             runBackground(() ->LoadSkalaPrimer());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih pemeriksaan terlebih dahulu..!!");
+            JOptionPane.showMessageDialog(this,"Silahkan pilih pemeriksaan terlebih dahulu..!!");
         }
     }//GEN-LAST:event_BtnCariSkala1ActionPerformed
 
@@ -3694,7 +3703,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
         if(tbPemeriksaan2.getSelectedRow()!= -1){
             runBackground(() ->LoadSkalaSekunder());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih pemeriksaan terlebih dahulu..!!");
+            JOptionPane.showMessageDialog(this,"Silahkan pilih pemeriksaan terlebih dahulu..!!");
         }
     }//GEN-LAST:event_BtnCariSkala2ActionPerformed
 
@@ -3881,7 +3890,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
             isMenu();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
+            JOptionPane.showMessageDialog(this,"Maaf, silahkan pilih data yang mau ditampilkan triasenya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -4002,7 +4011,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }
                       
                     try {
-                        pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih Lembar/PDF Triase Skala 1..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 1","PDF Triase Skala 1"},"Lambar Triase Skala 1");
+                        pilihan = (String)JOptionPane.showInputDialog(this,"Silahkan pilih Lembar/PDF Triase Skala 1..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 1","PDF Triase Skala 1"},"Lambar Triase Skala 1");
                         switch (pilihan) {
                             case "Lembar Triase Skala 1":
                                   Valid.MyReportqry("rptLembarTriaseSkala1.jasper","report","::[ Triase Skala 1 ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
@@ -4123,7 +4132,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }
                       
                     try {
-                        pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih Lembar/PDF Triase Skala 2..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 2","PDF Triase Skala 2"},"Lambar Triase Skala 2");
+                        pilihan = (String)JOptionPane.showInputDialog(this,"Silahkan pilih Lembar/PDF Triase Skala 2..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 2","PDF Triase Skala 2"},"Lambar Triase Skala 2");
                         switch (pilihan) {
                             case "Lembar Triase Skala 2":
                                   Valid.MyReportqry("rptLembarTriaseSkala2.jasper","report","::[ Triase Skala 2 ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
@@ -4243,7 +4252,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }
                        
                     try {
-                        pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih Lembar/PDF Triase Skala 3..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 3","PDF Triase Skala 3"},"Lembar Triase Skala 3");
+                        pilihan = (String)JOptionPane.showInputDialog(this,"Silahkan pilih Lembar/PDF Triase Skala 3..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 3","PDF Triase Skala 3"},"Lembar Triase Skala 3");
                         switch (pilihan) {
                             case "Lembar Triase Skala 3":
                                   Valid.MyReportqry("rptLembarTriaseSkala3.jasper","report","::[ Triase Skala 3 ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
@@ -4363,7 +4372,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }
                       
                     try {
-                        pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih Lembar/PDF Triase Skala 4..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 4","PDF Triase Skala 4"},"Lembar Triase Skala 4");
+                        pilihan = (String)JOptionPane.showInputDialog(this,"Silahkan pilih Lembar/PDF Triase Skala 4..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 4","PDF Triase Skala 4"},"Lembar Triase Skala 4");
                         switch (pilihan) {
                             case "Lembar Triase Skala 4":
                                   Valid.MyReportqry("rptLembarTriaseSkala4.jasper","report","::[ Triase Skala 4 ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
@@ -4483,7 +4492,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                     }
                         
                     try {
-                        pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih Lembar/PDF Triase Skala 5..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 5","PDF Triase Skala 5"},"Lembar Triase Skala 5");
+                        pilihan = (String)JOptionPane.showInputDialog(this,"Silahkan pilih Lembar/PDF Triase Skala 5..!","Pilihan",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Lembar Triase Skala 5","PDF Triase Skala 5"},"Lembar Triase Skala 5");
                         switch (pilihan) {
                             case "Lembar Triase Skala 5":
                                   Valid.MyReportqry("rptLembarTriaseSkala5.jasper","report","::[ Triase Skala 5 ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
@@ -4497,7 +4506,7 @@ public final class RMTriaseIGD extends javax.swing.JDialog {
                 }
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih terlebih dahulu data yang mau dicetak data personal triasenya..!!!");
+                JOptionPane.showMessageDialog(this,"Silahkan pilih terlebih dahulu data yang mau dicetak data personal triasenya..!!!");
             }
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed

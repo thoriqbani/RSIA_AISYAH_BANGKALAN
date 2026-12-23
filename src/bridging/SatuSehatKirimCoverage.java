@@ -234,7 +234,7 @@ public final class SatuSehatKirimCoverage extends javax.swing.JDialog {
             String nmPasien = String.valueOf(tbData.getValueAt(i, 6));
             String idEncounter = String.valueOf(tbData.getValueAt(i, 7));
             if (idEncounter.trim().isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Pasien " + nmPasien + " (" + noRawat + ") belum memiliki ID Encounter SATUSEHAT!");
+                fungsi.validasi.showMessage( "Pasien " + nmPasien + " (" + noRawat + ") belum memiliki ID Encounter SATUSEHAT!");
                 continue;
             }
             String nikPasien = Sequel.cariIsi("select p.no_ktp from reg_periksa rp inner join pasien p on rp.no_rkm_medis=p.no_rkm_medis where rp.no_rawat=?", noRawat);
@@ -256,6 +256,8 @@ public final class SatuSehatKirimCoverage extends javax.swing.JDialog {
                 "}]," +
                 "\"identifier\": [{\"system\": \"http://sys-ids.kemkes.go.id/account/" + idOrg + "\", \"value\": \"" + escJson(noRawat) + "\"}]," +
                 "\"status\": \"active\"," +
+                "\"description\": \"Akun Billing Pasien BPJS\"," +
+                "\"servicePeriod\": {\"start\": \"" + fungsi.IsoTime.toUtc(tglIso) + "\"}," +
                 "\"subject\": [{\"reference\": \"Patient/" + idPasien + "\"}]," +
                 "\"coverage\": [{\"coverage\": {\"reference\": \"#data-kepesertaan-bpjs\"}, \"priority\": 1}]," +
                 "\"owner\": {\"reference\": \"Organization/" + idOrg + "\"}," +

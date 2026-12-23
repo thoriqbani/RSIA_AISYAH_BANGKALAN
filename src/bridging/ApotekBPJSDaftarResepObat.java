@@ -592,7 +592,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
         if(TabData.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabMode.getRowCount()!=0){
                 try{
@@ -836,7 +836,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
         }else if(TabData.getSelectedIndex()==1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRekap.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModeRekap.getRowCount()!=0){
                 try{
@@ -1228,7 +1228,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
                                                Sequel.Commit();
                                            }else{
                                                sukses=false;
-                                               JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi piutang gagal dibatalkan...!!");
+                                               fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi piutang gagal dibatalkan...!!");
                                                Sequel.RollBack();
                                            }
 
@@ -1251,13 +1251,13 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
                         }
                     }
                 }else if(ChkAccor.isSelected()==false){
-                    JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail resep obat apotek online BPJS...!!!");
+                    fungsi.validasi.showMessage("Silahkan tampilkan data detail resep obat apotek online BPJS...!!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data resep obat apotek online BPJS...!!!");
+                fungsi.validasi.showMessage("Silahkan pilih data resep obat apotek online BPJS...!!!");
             }
         }else if(TabData.getSelectedIndex()==1){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data resep obat apotek online BPJS...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data resep obat apotek online BPJS...!!!");
             TabData.setSelectedIndex(0);
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
@@ -1387,7 +1387,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data resep...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data resep...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -1660,7 +1660,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
             System.out.println("message : "+nameNode.path("message").asText());
             if(!nameNode.path("code").asText().equals("200")){
                 sukses=false;
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
                 if(nameNode.path("code").asText().equals("404")){
                     if(tipeobat.equals("N")){
                         Sequel.queryu2("delete from bridging_resep_apotek_bpjs_nonracikan where no_sep_apotek=? and kode_brng_apotek_bpjs=?",2,new String[]{nosepapotek,kodeobat});
@@ -1673,7 +1673,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
             sukses=false;
             System.out.println("Notif : "+e);
             if(e.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }
@@ -1724,7 +1724,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
             System.out.println("message : "+nameNode.path("message").asText());
             if(!nameNode.path("code").asText().equals("200")){
                 sukses=false;
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
             }else{
                 if(!tbResep.getValueAt(tbResep.getSelectedRow(),12).toString().equals("0. Tanpa Iterasi")){
                     ps=koneksi.prepareStatement(
@@ -1755,7 +1755,7 @@ public final class ApotekBPJSDaftarResepObat extends javax.swing.JDialog {
             sukses=false;
             System.out.println("Notif : "+e);
             if(e.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }

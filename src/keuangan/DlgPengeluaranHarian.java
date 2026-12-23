@@ -849,7 +849,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                 System.out.println("Notif : "+e);
             }
             if(kontrakun.equals("")){
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan akun bayar, silahkan hubungi administrator..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan akun bayar, silahkan hubungi administrator..!!");
             }else{
                 if(kontrakun.equals(Host_to_Host_Bank_Mandiri)){
                     Valid.autoNomer3("select ifnull(MAX(CONVERT(RIGHT(pembayaran_pihak_ke3_bankmandiri.nomor_pembayaran,6),signed)),0) from pembayaran_pihak_ke3_bankmandiri where left(pembayaran_pihak_ke3_bankmandiri.tgl_pembayaran,10)='"+Valid.SetTgl(Tanggal.getSelectedItem()+"")+"' ",kodemcm+"14"+Tanggal.getSelectedItem().toString().substring(0,10).replaceAll("-",""),6,Nomor); 
@@ -887,7 +887,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                         Sequel.Commit();
                     }else{
                         sukses=false;
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
 
@@ -926,10 +926,10 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+             fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
              Keterangan.requestFocus();
         }else if(Keterangan.getText().trim().equals("")){
-             JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+             fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(!(Keterangan.getText().trim().equals(""))){
             if(tbResep.getSelectedRow()>-1){
                 Sequel.AutoComitFalse();
@@ -991,7 +991,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
                     Sequel.Commit();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
@@ -1027,7 +1027,7 @@ public final class DlgPengeluaranHarian extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1491,7 +1491,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 Sequel.Commit();
             }else{
                 sukses=false;
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             }
 
@@ -1613,7 +1613,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     if(rs.next()){
                         Valid.panggilUrl("billing/LaporanBuktiKasKeluar.php?kode="+Nomor.getText()+"&tanggal="+Valid.SetTgl(Tanggal.getSelectedItem()+"")+"&akunbayar="+rs.getString("nm_rek").replaceAll(" ","_")+"&petugas="+tbResep.getValueAt(tbResep.getSelectedRow(),3).toString().replaceAll(" ","_")+"&dibayarkankepada=-&keterangan="+Keterangan.getText().replaceAll(" ","_")+"&notagihan="+tbResep.getValueAt(tbResep.getSelectedRow(),2).toString().replaceAll(" ","_")+"&nominal="+Pengeluaran.getText()+"&usere="+koneksiDB.USERHYBRIDWEB()+"&passwordte="+koneksiDB.PASHYBRIDWEB());
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, kategori pengeluaran tidak ditemukan...!!!!");
+                        fungsi.validasi.showMessage("Maaf, kategori pengeluaran tidak ditemukan...!!!!");
                     } 
                 } catch (Exception e) {
                     kontrakun="";
@@ -1630,7 +1630,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 System.out.println("Notif : "+e);
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau dicetak bukti kas keluarnya.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, pilih dulu data yang mau dicetak bukti kas keluarnya.\nKlik data pada table untuk memilih...!!!!");
         }
     }//GEN-LAST:event_cetakbuktiActionPerformed
 

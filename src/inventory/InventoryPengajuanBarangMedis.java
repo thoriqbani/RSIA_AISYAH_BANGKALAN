@@ -532,10 +532,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(nmptg.getText().trim().equals("")){
             Valid.textKosong(kdptg,"Petugas");
         }else if(tbDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(jml<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan permintaan...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan permintaan...!!!!");
             tbDokter.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -575,7 +575,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     total=0;
                     LTotal.setText("0");
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }  
                 Sequel.AutoComitTrue();
@@ -677,14 +677,14 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                                     try{
                                         tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),3).toString()),tbDokter.getSelectedRow(),11);
                                     }catch(Exception er){
-                                        JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
+                                        fungsi.validasi.showMessage("Gagal mengambil nilai konversi, nilai barang satuan kecil dianggap bernilai 1..!!");
                                         tbDokter.setValueAt(1,tbDokter.getSelectedRow(),11);
                                     }
 
                                     try{
                                         tbDokter.setValueAt(Double.parseDouble(datakonversi.getTable().getValueAt(datakonversi.getTable().getSelectedRow(),0).toString()),tbDokter.getSelectedRow(),12);
                                     }catch(Exception er){
-                                        JOptionPane.showMessageDialog(null,"Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
+                                        fungsi.validasi.showMessage("Gagal mengambil nilai konversi, nilai barang satuan besar dianggap bernilai 1..!!");
                                         tbDokter.setValueAt(1,tbDokter.getSelectedRow(),12);
                                     }   
                                 }   
@@ -718,7 +718,7 @@ private void tbDokterKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                         datakonversi.setLocationRelativeTo(internalFrame1);
                         datakonversi.setVisible(true);                       
                     }else{
-                        JOptionPane.showMessageDialog(null,"Silahkan masukkan jumlah pengajuan terelebih dahulu..!!");
+                        fungsi.validasi.showMessage("Silahkan masukkan jumlah pengajuan terelebih dahulu..!!");
                     }
                 }
             }

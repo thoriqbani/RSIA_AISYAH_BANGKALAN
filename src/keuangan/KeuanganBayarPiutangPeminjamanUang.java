@@ -769,7 +769,7 @@ public final class KeuanganBayarPiutangPeminjamanUang extends javax.swing.JDialo
                     Sequel.Commit();
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();
@@ -784,7 +784,7 @@ public final class KeuanganBayarPiutangPeminjamanUang extends javax.swing.JDialo
                     emptTeks();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"No.Nota Piutang untuk peminjam "+KdPeminjam.getText()+" "+NmPeminjam.getText()+" tidak ditemukan......!!!");
+                fungsi.validasi.showMessage("No.Nota Piutang untuk peminjam "+KdPeminjam.getText()+" "+NmPeminjam.getText()+" tidak ditemukan......!!!");
             }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -847,7 +847,7 @@ public final class KeuanganBayarPiutangPeminjamanUang extends javax.swing.JDialo
                 Sequel.Commit();
             }else{
                 sukses=false;
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             }
             Sequel.AutoComitTrue();
@@ -860,7 +860,7 @@ public final class KeuanganBayarPiutangPeminjamanUang extends javax.swing.JDialo
                 emptTeks();
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!");
         }   
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -885,7 +885,7 @@ public final class KeuanganBayarPiutangPeminjamanUang extends javax.swing.JDialo
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnKeluar.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1202,10 +1202,10 @@ private void KeteranganKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
 private void ppNotaPiutangBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppNotaPiutangBtnPrintActionPerformed
     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnKeluar.requestFocus();
         }else if(Cicilan.getText().equals("")||Cicilan.getText().equals("0")){
-            JOptionPane.showMessageDialog(null,"Maaf, pilih dulu data yang mau dicetak notanya...!!!!");
+            fungsi.validasi.showMessage("Maaf, pilih dulu data yang mau dicetak notanya...!!!!");
             tbKamar.requestFocus();
         }else if(tabMode.getRowCount()!=0){  
             if(tbKamar.getSelectedRow()>-1){
@@ -1290,7 +1290,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 sisapiutang=Sequel.cariIsiAngka("SELECT sisapiutang FROM piutang_lainlain where nota_piutang=?",NoNota.getText());
                 Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
             }else{
-                JOptionPane.showMessageDialog(null,"No.Nota Piutang tidak ditemukan......!!!");
+                fungsi.validasi.showMessage("No.Nota Piutang tidak ditemukan......!!!");
             }
         }
     }//GEN-LAST:event_BtnCari1ActionPerformed
@@ -1475,7 +1475,7 @@ private void BtnPeminjamActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         sisapiutang=Sequel.cariIsiAngka("SELECT piutang_lainlain.sisapiutang FROM piutang_lainlain where piutang_lainlain.nota_piutang=?",NoNota.getText());
         Sisa.setText(Valid.SetAngka(Valid.roundUp(sisapiutang,100)));
         if(sisapiutang<=0){
-            JOptionPane.showMessageDialog(null,"Piutang sudah lunas..!!");
+            fungsi.validasi.showMessage("Piutang sudah lunas..!!");
         }
     }
 

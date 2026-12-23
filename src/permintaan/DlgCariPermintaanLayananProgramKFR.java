@@ -711,7 +711,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
     private void BtnLayaniActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnLayaniActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 if(R1.isSelected()==true){
@@ -749,10 +749,10 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                     });
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang belum terlayani...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang belum terlayani...!!!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data...!!!!");
             }
         }
 }//GEN-LAST:event_BtnLayaniActionPerformed
@@ -763,7 +763,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
     private void BtnSelesaiProgramActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSelesaiProgramActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("layanan_kedokteran_fisik_rehabilitasi","no_rawat=?","status_program='Sudah Selesai'",1,new String[]{tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()})==true){
@@ -771,10 +771,10 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                         tabMode.removeRow(tbObat.getSelectedRow());
                         LCount.setText(""+tabMode.getRowCount());
                     }
-                    JOptionPane.showMessageDialog(null,"Rangkaian Layanan Program KFR Sudah Terselesaikan...!!!!");
+                    fungsi.validasi.showMessage("Rangkaian Layanan Program KFR Sudah Terselesaikan...!!!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data...!!!!");
             }
         }
 }//GEN-LAST:event_BtnSelesaiProgramActionPerformed
@@ -785,14 +785,14 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
     private void BtnPerpanjangProgramActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPerpanjangProgramActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 if(Sequel.mengedittf("layanan_kedokteran_fisik_rehabilitasi","no_rawat=?","status_program='Belum Selesai'",1,new String[]{tbObat.getValueAt(tbObat.getSelectedRow(),0).toString()})==true){
-                    JOptionPane.showMessageDialog(null,"Rangkaian Layanan Program KFR Berhasil Diperpanjang...!!!!");
+                    fungsi.validasi.showMessage("Rangkaian Layanan Program KFR Berhasil Diperpanjang...!!!!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data...!!!!");
             }
         }
 }//GEN-LAST:event_BtnPerpanjangProgramActionPerformed
@@ -927,7 +927,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
     private void BtnRiwayatProgramActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRiwayatProgramActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -945,17 +945,17 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                 form.setNoRm(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),new Date());
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnRiwayatProgramActionPerformed
 
     private void BtnRiwayatPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnRiwayatPasienActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data pasien sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data pasien sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbObat.getSelectedRow()== -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data kamar inap pada table...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu data kamar inap pada table...!!!");
             TCari.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -988,7 +988,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
     private void BtnSOAPTindakanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSOAPTindakanActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1003,7 +1003,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                 dlgrwjl.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnSOAPTindakanActionPerformed
@@ -1011,7 +1011,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
     private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCetakActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
         }else if(tabMode.getRowCount()!=0){
             try{
                 File g = new File("file2.css");            
@@ -1244,7 +1244,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
 
     private void BtnAwalFisioTerapiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAwalFisioTerapiActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
         }else{
             if(tbObat.getSelectedRow()!= -1){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1257,7 +1257,7 @@ public class DlgCariPermintaanLayananProgramKFR extends javax.swing.JDialog {
                 form.setNoRm(tbObat.getValueAt(tbObat.getSelectedRow(),1).toString(),Valid.SetTgl2(tbObat.getValueAt(tbObat.getSelectedRow(),7).toString()));
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data...!!!!");
             }
         }
     }//GEN-LAST:event_BtnAwalFisioTerapiActionPerformed

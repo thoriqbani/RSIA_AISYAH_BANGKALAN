@@ -704,7 +704,7 @@ public final class InformasiTelusurKunjunganPasien extends javax.swing.JDialog {
                 System.out.println("Notifikasi : "+e);
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data peserta...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data peserta...!!!!");
             TCari.requestFocus();
         }
     }

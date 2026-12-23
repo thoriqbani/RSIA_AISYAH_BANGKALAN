@@ -476,7 +476,7 @@ public final class DlgObservasiVaksin extends javax.swing.JDialog {
 
     private void simpan() {
         if (TNoRw.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "No.Rawat masih kosong!");
+            fungsi.validasi.showMessage( "No.Rawat masih kosong!");
             return;
         }
         String statusKipi = CmbStatusKIPI.getSelectedItem().toString();
@@ -485,7 +485,7 @@ public final class DlgObservasiVaksin extends javax.swing.JDialog {
         String gejalaDisp = "";
         if ("Ada Reaksi KIPI".equals(statusKipi)) {
             if ("-".equals(gejalaFull)) {
-                JOptionPane.showMessageDialog(null, "Pilih gejala KIPI terlebih dahulu!");
+                fungsi.validasi.showMessage( "Pilih gejala KIPI terlebih dahulu!");
                 CmbGejala.requestFocus();
                 return;
             }
@@ -519,21 +519,21 @@ public final class DlgObservasiVaksin extends javax.swing.JDialog {
             ps.setString(17, idImmunSS.isEmpty() ? null : idImmunSS);
             ps.setString(18, akses.getkode());
             ps.executeUpdate();
-            JOptionPane.showMessageDialog(null, "Data observasi vaksin berhasil disimpan.");
+            fungsi.validasi.showMessage( "Data observasi vaksin berhasil disimpan.");
             tampil();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal simpan observasi: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal simpan observasi: " + e.getMessage());
         }
     }
 
     private void hapus() {
         int r = tbData.getSelectedRow();
         if (r == -1) {
-            JOptionPane.showMessageDialog(null, "Pilih data pada tabel terlebih dahulu!");
+            fungsi.validasi.showMessage( "Pilih data pada tabel terlebih dahulu!");
             return;
         }
         if ("1".equals(tabMode.getValueAt(r, 23).toString())) {
-            JOptionPane.showMessageDialog(null, "Data sudah terkirim ke SatuSehat, tidak dapat dihapus!");
+            fungsi.validasi.showMessage( "Data sudah terkirim ke SatuSehat, tidak dapat dihapus!");
             return;
         }
         if (JOptionPane.showConfirmDialog(null, "Yakin hapus data observasi ini?", "Konfirmasi", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
@@ -544,7 +544,7 @@ public final class DlgObservasiVaksin extends javax.swing.JDialog {
             ps.executeUpdate();
             tampil();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal hapus: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal hapus: " + e.getMessage());
         }
     }
 

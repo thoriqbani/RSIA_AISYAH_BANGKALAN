@@ -1017,10 +1017,10 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
         }else if(TotalTagihan.getText().trim().equals("")){
             Valid.textKosong(TotalTagihan,"Total Tagihan");
         }else if(tbDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(grandtotal<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan piutang...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan piutang...!!!!");
             tbDokter.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -1068,7 +1068,7 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
                 if(sukses==true){
                     Sequel.Commit();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();
@@ -1118,10 +1118,10 @@ private void btnPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FI
         }else if(TotalTagihan.getText().trim().equals("")){
             Valid.textKosong(TotalTagihan,"Total Tagihan");
         }else if(tbDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(grandtotal<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan piutang...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan piutang...!!!!");
             tbDokter.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

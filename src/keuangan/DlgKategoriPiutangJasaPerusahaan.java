@@ -446,7 +446,7 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
                 LCount.setText(""+tabMode.getRowCount());
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus...!!!!");
         } 
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -473,7 +473,7 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
                     emptTeks();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diganti...!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau diganti...!!!!");
             }            
         }
 }//GEN-LAST:event_BtnEditActionPerformed
@@ -499,7 +499,7 @@ public final class DlgKategoriPiutangJasaPerusahaan extends javax.swing.JDialog 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

@@ -1230,10 +1230,10 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 
                 if(sukses==true){
                     Sequel.Commit();
-                    JOptionPane.showMessageDialog(null,"Data Obat Apotek Online BPJS berhasil disimpan..!!");
+                    fungsi.validasi.showMessage("Data Obat Apotek Online BPJS berhasil disimpan..!!");
                 }else{
                     sukses=false;
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
                 Sequel.AutoComitTrue();
@@ -1321,7 +1321,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                     }
                     
                     if(Iterasi.getSelectedIndex()>0){
-                        JOptionPane.showMessageDialog(null,"Silahkan melanjutkan untuk menyimpan permintaan resep iterasi..!!");
+                        fungsi.validasi.showMessage("Silahkan melanjutkan untuk menyimpan permintaan resep iterasi..!!");
                         try {
                             file=new File("./cache/resepnonracikaniter.iyem");
                             file.createNewFile();

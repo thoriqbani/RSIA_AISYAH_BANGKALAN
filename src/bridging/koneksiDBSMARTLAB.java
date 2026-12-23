@@ -36,7 +36,7 @@ public class koneksiDBSMARTLAB {
                 connection=dataSource.getConnection();       
                 System.out.println("  Koneksi Berhasil. Menyambungkan ke database bridging SMARTLAB...!!!");
             }catch(Exception e){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server bridging SMARTLAB terputus : "+e);
+                fungsi.validasi.showMessage("Koneksi ke server bridging SMARTLAB terputus : "+e);
             }
         }
         return connection;        

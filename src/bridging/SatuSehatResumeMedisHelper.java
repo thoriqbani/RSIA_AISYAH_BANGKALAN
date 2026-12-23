@@ -423,6 +423,12 @@ public final class SatuSehatResumeMedisHelper {
         root.put("title", title.trim());
 
         root.putArray("author").addObject().put("reference", "Practitioner/" + nz(d.idDokter));
+        if (!nz(d.idDokter).isEmpty()) {
+            ObjectNode attester = root.putArray("attester").addObject();
+            attester.put("mode", "legal");
+            attester.put("time", resolveDateIso(d.tglRegIso, d.tglMasuk));
+            attester.putObject("party").put("reference", "Practitioner/" + nz(d.idDokter));
+        }
         root.putObject("custodian").put("reference", "Organization/" + koneksiDB.IDSATUSEHAT());
         root.putObject("encounter").put("reference", "Encounter/" + nz(d.idEncounter));
 

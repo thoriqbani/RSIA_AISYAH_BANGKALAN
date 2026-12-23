@@ -287,7 +287,7 @@ public class DlgSetEmbalase extends javax.swing.JDialog {
             runBackground(() ->tampil());
             emptTeks();
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Embalase & Tuslah ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Set Embalase & Tuslah ...!!!!");
             Embalase.requestFocus();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -312,10 +312,10 @@ public class DlgSetEmbalase extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             Embalase.requestFocus();
         }else if(Embalase.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! Embalase.getText().trim().equals("")){
             Sequel.queryu("delete from set_embalase");
             runBackground(() ->tampil());
@@ -333,7 +333,7 @@ public class DlgSetEmbalase extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data Embalase & Tuslah tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data Embalase & Tuslah tidak boleh kosong ...!!!!");
             Embalase.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

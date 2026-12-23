@@ -2312,7 +2312,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2608,7 +2608,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
             nosep="";
             ChkCari.setSelected(false);
             isForm();
-            JOptionPane.showMessageDialog(null,"Maaf, data peserta Inhealth masih kosong. Silahkan lakukan pencarian berdasar No.Kartu...!!!!");
+            fungsi.validasi.showMessage("Maaf, data peserta Inhealth masih kosong. Silahkan lakukan pencarian berdasar No.Kartu...!!!!");
         }else{
             TTmp.requestFocus();
             isForm();
@@ -3059,7 +3059,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
             pilihan.setLocationRelativeTo(internalFrame1);
             pilihan.setVisible(true);
         }else{
-            JOptionPane.showMessageDialog(null,"Data SJP belum tersimpan, berkas tidak bisa dicetak...!");
+            fungsi.validasi.showMessage("Data SJP belum tersimpan, berkas tidak bisa dicetak...!");
         }
     }//GEN-LAST:event_MnDocumentActionPerformed
 
@@ -4504,7 +4504,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                         KdJenpel.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),3).toString());  
                         KdPoli.requestFocus();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, status kamar isi. Silahkan cari yang kosong..!!");
+                        fungsi.validasi.showMessage("Maaf, status kamar isi. Silahkan cari yang kosong..!!");
                         KdPoli.requestFocus();
                     }
                 }  
@@ -4992,7 +4992,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                 }
             }else {
                 emptTeks();
-                JOptionPane.showMessageDialog(null,root.path("ERRORDESC").asText());                
+                fungsi.validasi.showMessage(root.path("ERRORDESC").asText());                
             } 
         } catch (Exception e) {
             System.out.println("Notifikasi Peserta : "+e);
@@ -5285,7 +5285,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
                 if(statuspasien.equals("Baru")){
                     Sequel.meghapus3("pasien","no_rkm_medis",TNo.getText());
                 }
-                JOptionPane.showMessageDialog(null,root.path("ERRORDESC").asText());
+                fungsi.validasi.showMessage(root.path("ERRORDESC").asText());
                 NoKartu.requestFocus();
             }
         }catch (Exception ex) {
@@ -5298,7 +5298,7 @@ public final class InhealthCekEligibilitas extends javax.swing.JDialog {
             }
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Inhealth terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Inhealth terputus...!");
             }
         }
     }

@@ -475,7 +475,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
             runBackground(() ->tampil());
             emptTeks();
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu record ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu record ...!!!!");
             
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -534,7 +534,7 @@ public class DlgSetTarif extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data Set Tarif tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data Set Tarif tidak boleh kosong ...!!!!");
             YesNo1.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

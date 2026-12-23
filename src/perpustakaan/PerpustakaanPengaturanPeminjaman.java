@@ -320,7 +320,7 @@ public class PerpustakaanPengaturanPeminjaman extends javax.swing.JDialog {
             runBackground(() ->tampil());
             emptTeks();
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Pengaturan Peminjaman di Perpustakaan...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Pengaturan Peminjaman di Perpustakaan...!!!!");
             MakBuku.requestFocus();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -345,10 +345,10 @@ public class PerpustakaanPengaturanPeminjaman extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             MakBuku.requestFocus();
         }else if(MakBuku.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! MakBuku.getText().trim().equals("")){
             Sequel.queryu("delete from perpustakaan_set_peminjaman");
             runBackground(() ->tampil());
@@ -366,7 +366,7 @@ public class PerpustakaanPengaturanPeminjaman extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data Pengaturan Peminjaman di Perpustakaan tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data Pengaturan Peminjaman di Perpustakaan tidak boleh kosong ...!!!!");
             MakBuku.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

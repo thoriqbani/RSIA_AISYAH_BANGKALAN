@@ -125,6 +125,7 @@ final class SatuSehatAlkesHelper {
                 "\"status\": \"active\"," +
                 "\"manufacturer\": \"" + escJson(manufacturer) + "\"," +
                 "\"serialNumber\": \"" + escJson(udiSerial) + "\"," +
+                (nz(udiSerial).isEmpty() ? "" : "\"lotNumber\": \"" + escJson(udiSerial) + "\",") +
                 "\"modelNumber\": \"" + escJson(modelName) + "\"," +
                 "\"deviceName\": [{\"name\": \"" + escJson(deviceName) + "\", \"type\": \"user-friendly-name\"}]," +
                 "\"type\": {\"coding\": [{\"system\": \"http://snomed.info/sct\", \"code\": \"49062001\", \"display\": \"Device\"}]}," +
@@ -140,6 +141,7 @@ final class SatuSehatAlkesHelper {
                 "\"resourceType\": \"DeviceRequest\"," +
                 "\"status\": \"active\"," +
                 "\"intent\": \"order\"," +
+                "\"priority\": \"routine\"," +
                 "\"codeReference\": {\"reference\": \"Device/" + idDevice + "\"}," +
                 "\"subject\": {\"reference\": \"Patient/" + idPatient + "\"}," +
                 "\"encounter\": {\"reference\": \"Encounter/" + idEncounter + "\"}," +
@@ -157,6 +159,7 @@ final class SatuSehatAlkesHelper {
                 "\"status\": \"completed\"," +
                 "\"subject\": {\"reference\": \"Patient/" + idPatient + "\"}," +
                 "\"recordedOn\": \"" + escJson(authoredIso) + "\"," +
+                "\"timingPeriod\": {\"start\": \"" + escJson(authoredIso) + "\", \"end\": \"" + escJson(authoredIso) + "\"}," +
                 "\"source\": {\"reference\": \"Practitioner/" + idPractitioner + "\"}," +
                 "\"device\": {\"reference\": \"Device/" + idDevice + "\"}" +
             "}";

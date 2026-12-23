@@ -634,7 +634,7 @@ public final class SatuSehatKirimQuestionnaireResponse extends javax.swing.JDial
                     iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,10).toString());
                     idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
                     if (tbObat.getValueAt(i,8).toString().trim().equals("")) {
-                        JOptionPane.showMessageDialog(null, "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
+                        fungsi.validasi.showMessage( "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
                         continue;
                     }
                     try{
@@ -815,7 +815,7 @@ public final class SatuSehatKirimQuestionnaireResponse extends javax.swing.JDial
                 }
             }
         }
-        JOptionPane.showMessageDialog(null,"Questionnare Response berhasil dikirimkan...");
+        fungsi.validasi.showMessage("Questionnare Response berhasil dikirimkan...");
     }//GEN-LAST:event_BtnKirimActionPerformed
 
     private void ppPilihSemuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPilihSemuaActionPerformed
@@ -841,7 +841,7 @@ public final class SatuSehatKirimQuestionnaireResponse extends javax.swing.JDial
                     idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
                     iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,10).toString());
                     if (tbObat.getValueAt(i,8).toString().trim().equals("")) {
-                        JOptionPane.showMessageDialog(null, "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
+                        fungsi.validasi.showMessage( "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
                         continue;
                     }
                     try{
@@ -1014,7 +1014,7 @@ public final class SatuSehatKirimQuestionnaireResponse extends javax.swing.JDial
                 }
             }
         }
-        JOptionPane.showMessageDialog(null,"Procudure selesai diperbaharui...");
+        fungsi.validasi.showMessage("Procudure selesai diperbaharui...");
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed

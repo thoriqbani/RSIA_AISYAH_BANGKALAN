@@ -1508,7 +1508,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                     runBackground(() ->tampilnorm());
                     emptTeks();
                 }else if(tabMode.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     norm.requestFocus();
                 }   break;
             case 1:
@@ -1516,7 +1516,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                     Sequel.menyimpan("set_urut_no_rkm_medis","'"+cmburut.getSelectedItem()+"','"+cmbYesTahun.getSelectedItem()+"','"+cmbYesBulan.getSelectedItem()+"','"+cmbPosisi.getSelectedItem()+"'","Pengurutan");
                     runBackground(() ->tampilurut());
                 }else if(tabMode2.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     cmburut.requestFocus();
                 }   break;
             case 2:
@@ -1529,7 +1529,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                     );
                     runBackground(() ->tampilalamat());
                 }else if(tabMode3.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     cmburut.requestFocus();
                 }   break;
             case 3:
@@ -1588,7 +1588,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                         emptTeks2();
                     }
                 }else if(tabMode4.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     norm.requestFocus();
                 }   break;
             case 4:
@@ -1598,7 +1598,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                     );
                     runBackground(() ->tampilvalidasiregistrasi());
                 }else if(tabMode5.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     ValidasiRegistrasi.requestFocus();
                 }   break;
             case 5:
@@ -1608,7 +1608,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                     );
                     runBackground(() ->tampilvalidasicatatan());
                 }else if(tabMode6.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     ValidasiCatatan.requestFocus();
                 }   break;
             case 6:
@@ -1618,7 +1618,7 @@ public class DlgSetRM extends javax.swing.JDialog {
                     );
                     runBackground(() ->tampiltni());
                 }else if(tabMode7.getRowCount()>0){
-                    JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                     TampilkanTNI.requestFocus();
                 }   break;
             default:
@@ -1695,7 +1695,7 @@ public class DlgSetRM extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data No.RM Terakhir tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data No.RM Terakhir tidak boleh kosong ...!!!!");
             norm.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

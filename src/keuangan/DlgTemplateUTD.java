@@ -276,7 +276,7 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
        tabMode.removeRow(tbKamar.getSelectedRow());
        urut();
    }catch(Exception ex){
-       JOptionPane.showMessageDialog(null,"Pilih dulu data yang mau dihapus..!!");
+       fungsi.validasi.showMessage("Pilih dulu data yang mau dihapus..!!");
    }
 }//GEN-LAST:event_BtnHapusActionPerformed
 

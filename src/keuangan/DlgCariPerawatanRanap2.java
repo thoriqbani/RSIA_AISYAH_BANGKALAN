@@ -1653,10 +1653,10 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                                                      
                     if(sukses==true){
                         Sequel.Commit();
-                        JOptionPane.showMessageDialog(null,"Proses simpan selesai...!"); 
+                        fungsi.validasi.showMessage("Proses simpan selesai...!"); 
                         runBackground(() ->tampil2());
                     }else{
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
 
@@ -1664,7 +1664,7 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                 }  
             } catch (Exception ex) {
                 System.out.println(ex);
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada data yang sama dimasukkan sebelumnya...!");
+                fungsi.validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada data yang sama dimasukkan sebelumnya...!");
             }
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed

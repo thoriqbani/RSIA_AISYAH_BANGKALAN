@@ -6812,7 +6812,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRalanDokter() {
         if(tabModeRalanDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRalanDokter.getRowCount()!=0){
             try{
@@ -7224,7 +7224,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRalanParamedis() {
         if(tabModeRalanParamedis.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRalanParamedis.getRowCount()!=0){
             try{
@@ -7639,7 +7639,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRalanDokterParamedis() {
         if(tabModeRalanDokterParamedis.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRalanDokterParamedis.getRowCount()!=0){
             try{
@@ -8088,7 +8088,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakOperasi() {
         if(tabModeOperasi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeOperasi.getRowCount()!=0){
             try{
@@ -9021,7 +9021,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRanapDokter() {
         if(tabModeRanapDokter.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRanapDokter.getRowCount()!=0){
             try{
@@ -9449,7 +9449,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRanapParamedis() {
         if(tabModeRanapParamedis.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRanapParamedis.getRowCount()!=0){
             try{
@@ -9877,7 +9877,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRanapDokterParamedis() {
         if(tabModeRanapDokterParamedis.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRanapDokterParamedis.getRowCount()!=0){
             try{
@@ -10333,7 +10333,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakRadiologi() {
         if(tabModeRadiologi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeRadiologi.getRowCount()!=0){
             try{
@@ -10841,7 +10841,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakLab() {
         if(tabModeLaborat.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeLaborat.getRowCount()!=0){
             try{
@@ -11348,7 +11348,7 @@ public final class DlgDetailTindakan extends javax.swing.JDialog {
 
     private void CetakDetailLab() {
         if(tabModeDetailLaborat.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeDetailLaborat.getRowCount()!=0){
             try{

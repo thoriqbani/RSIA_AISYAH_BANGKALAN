@@ -1271,7 +1271,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
             }
         }
         if(jml==0){
-            JOptionPane.showMessageDialog(null,"Silahkan centang minimal satu item evaluasi..!!");
+            fungsi.validasi.showMessage("Silahkan centang minimal satu item evaluasi..!!");
         }else if(NoEvaluasi.getText().trim().equals("")){
             Valid.textKosong(NoEvaluasi,"No.Evaluasi");
         }else if(NoICRA.getText().trim().equals("")){
@@ -1335,7 +1335,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh Tim PPI yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh Tim PPI yang bersangkutan..!!");
                 }
             }
         }else{
@@ -1359,7 +1359,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
             }
         }
         if(jml==0){
-            JOptionPane.showMessageDialog(null,"Silahkan centang minimal satu item evaluasi..!!");
+            fungsi.validasi.showMessage("Silahkan centang minimal satu item evaluasi..!!");
         }else if(NoEvaluasi.getText().trim().equals("")){
             Valid.textKosong(NoEvaluasi,"No.Evaluasi");
         }else if(NoICRA.getText().trim().equals("")){
@@ -1380,7 +1380,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
                             ganti();
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh Tim PPI yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh Tim PPI yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -1410,7 +1410,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -2141,7 +2141,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
             isMenu();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -2506,7 +2506,7 @@ public final class PCRAICRAEvaluasiAkhirRisikoInfeksi extends javax.swing.JDialo
             TNamaProyekData.setText("");
             Valid.tabelKosong(tabModeItemData);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

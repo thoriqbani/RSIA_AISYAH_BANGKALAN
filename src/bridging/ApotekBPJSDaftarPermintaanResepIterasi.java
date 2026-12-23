@@ -478,7 +478,7 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -785,7 +785,7 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data resep...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data resep...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -815,7 +815,7 @@ public final class ApotekBPJSDaftarPermintaanResepIterasi extends javax.swing.JD
                    "where resep_obat.no_resep='"+tbResep.getValueAt(tbResep.getSelectedRow(),7).toString()+"'",param);
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan resep iterasi...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan resep iterasi...!!!");
         }
     }//GEN-LAST:event_BtnPrint1ActionPerformed
 

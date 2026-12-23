@@ -3290,7 +3290,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
                 tampil();
                 emptTeks();
             }else{
-                JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+                fungsi.validasi.showMessage("Gagal menghapus..!!");
             }
         }else{
             JOptionPane.showMessageDialog(rootPane,"Silahkan anda pilih data terlebih dahulu..!!");
@@ -3372,7 +3372,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -4884,7 +4884,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat10ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=10;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -4910,7 +4910,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat9ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=9;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -4936,7 +4936,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat8ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=8;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -4962,7 +4962,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat7ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=7;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -4988,7 +4988,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat6ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=6;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -5014,7 +5014,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat5ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=5;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -5040,7 +5040,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat4ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=4;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -5066,7 +5066,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat3ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=3;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -5092,7 +5092,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat2ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=2;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -5118,7 +5118,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
 
     private void BtnObat1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnObat1ActionPerformed
         if(TNoRw.getText().equals("")&&TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             i=1;
             cariobatdosis.setNoRawat(TNoRw.getText());
@@ -6060,7 +6060,7 @@ public final class RMPelaporanEfekSampingObat extends javax.swing.JDialog {
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
     

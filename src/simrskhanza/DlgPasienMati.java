@@ -854,7 +854,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){            
             try{
@@ -1198,7 +1198,7 @@ public class DlgPasienMati extends javax.swing.JDialog {
 
 private void MnCetakSuratMatiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratMatiActionPerformed
       if(TPasien.getText().trim().equals("")){
-          JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");                
+          fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");                
       }else{
           Map<String, Object> param = new HashMap<>(); 
           param.put("namars",akses.getnamars());
@@ -1248,7 +1248,7 @@ private void MnCetakSuratMatiActionPerformed(java.awt.event.ActionEvent evt) {//
 
     private void MnAngkutJenazahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnAngkutJenazahActionPerformed
         if(TPasien.getText().trim().equals("")){
-          JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");                
+          fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");                
         }else{
             Map<String, Object> param = new HashMap<>();
             param.put("namars",akses.getnamars());
@@ -1317,7 +1317,7 @@ private void MnCetakSuratMatiActionPerformed(java.awt.event.ActionEvent evt) {//
 
     private void MnCetakSuratMati1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnCetakSuratMati1ActionPerformed
         if(TPasien.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");                
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");                
         }else{
             Map<String, Object> param = new HashMap<>(); 
             param.put("namars",akses.getnamars());

@@ -676,7 +676,7 @@ public final class BPJSRujukanKhusus extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1001,7 +1001,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 requestEntity = new HttpEntity(requestJson,headers);
                 root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.POST, requestEntity, String.class).getBody());
                 nameNode = root.path("metaData");
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText()); 
+                fungsi.validasi.showMessage(nameNode.path("message").asText()); 
                 if(nameNode.path("code").asText().equals("200")){
                     response = mapper.readTree(api.Decrypt(root.path("response").asText(),utc));
                     Sequel.menyimpan("bridging_rujukan_bpjs_khusus","?,?,?,?,?",5,new String[]{
@@ -1072,7 +1072,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnCari2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari2ActionPerformed
        if(Diagnosa.getText().trim().equals("")){
-           JOptionPane.showMessageDialog(null,"Silahkan masukkan pencarian diagnosa ..!!");
+           fungsi.validasi.showMessage("Silahkan masukkan pencarian diagnosa ..!!");
        }else{
            runBackground(() ->tampilDiagnosa());
        }
@@ -1108,7 +1108,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnCari3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari3ActionPerformed
         if(Diagnosa.getText().trim().equals("")){
-           JOptionPane.showMessageDialog(null,"Silahkan masukkan pencarian prosedur ..!!");
+           fungsi.validasi.showMessage("Silahkan masukkan pencarian prosedur ..!!");
        }else{
            runBackground(() ->tampilProsedur());
        }
@@ -1154,7 +1154,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                         }
                     }
                 }else {
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());                
                 }   
             } catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);
@@ -1168,12 +1168,12 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 }catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
                     if(ex.toString().contains("UnknownHostException")){
-                        JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                        fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                     }
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1435,7 +1435,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
@@ -1498,7 +1498,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
@@ -1587,7 +1587,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                 Sequel.meghapus("bridging_rujukan_bpjs_khusus_prosedur","no_rujukan",tbProgramPRB.getValueAt(tbProgramPRB.getSelectedRow(),0).toString());
                 runBackground(() ->tampil());
             }else{
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
             }
         } catch (Exception e) {            
         }

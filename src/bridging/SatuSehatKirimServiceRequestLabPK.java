@@ -664,6 +664,8 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"," +
                                         "\"display\": \"Permintaan "+tbObat.getValueAt(i,12).toString()+" atas nama pasien "+tbObat.getValueAt(i,3).toString()+" No.RM "+tbObat.getValueAt(i,2).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", pada tanggal "+tbObat.getValueAt(i,10).toString()+"\"" +
                                     "}," +
+                                    "\"priority\": \"routine\"," +
+                                    "\"occurrenceDateTime\": \""+tbObat.getValueAt(i,10).toString().trim().replaceAll(" ","T")+"+07:00\"," +
                                     "\"authoredOn\" : \""+tbObat.getValueAt(i,10).toString().trim().replaceAll(" ","T")+"+07:00\"," +
                                     "\"requester\": {" +
                                         "\"reference\": \"Practitioner/"+iddokter+"\"," +
@@ -771,6 +773,8 @@ public final class SatuSehatKirimServiceRequestLabPK extends javax.swing.JDialog
                                         "\"reference\": \"Encounter/"+tbObat.getValueAt(i,8).toString()+"\"," +
                                         "\"display\": \"Permintaan "+tbObat.getValueAt(i,12).toString()+" atas nama pasien "+tbObat.getValueAt(i,3).toString()+" No.RM "+tbObat.getValueAt(i,2).toString()+" No.Rawat "+tbObat.getValueAt(i,1).toString()+", pada tanggal "+tbObat.getValueAt(i,10).toString()+"\"" +
                                     "}," +
+                                    "\"priority\": \"routine\"," +
+                                    "\"occurrenceDateTime\": \""+tbObat.getValueAt(i,10).toString().trim().replaceAll(" ","T")+"+07:00\"," +
                                     "\"authoredOn\" : \""+tbObat.getValueAt(i,10).toString().trim().replaceAll(" ","T")+"+07:00\"," +
                                     "\"requester\": {" +
                                         "\"reference\": \"Practitioner/"+iddokter+"\"," +

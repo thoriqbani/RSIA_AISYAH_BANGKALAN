@@ -547,7 +547,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabModePembayaran.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModePembayaran.getRowCount()!=0){
             try{
@@ -785,7 +785,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tbPembayaran.getSelectedRow()!= -1){
             if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail pembayaran terlebih dahulu...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan data detail pembayaran terlebih dahulu...!!!");
             }else{
                 berhasil=true;
                 Sequel.AutoComitFalse();
@@ -815,19 +815,19 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 if(berhasil==true){
                     Sequel.queryu("update labkesling_validasi_pengujian_sampel set status='Belum Bayar' where no_permintaan='"+tbPembayaran.getValueAt(tbPembayaran.getSelectedRow(),3).toString()+"'");
                     Sequel.Commit();
-                    JOptionPane.showMessageDialog(null,"Proses hapus berhasil...!");  
+                    fungsi.validasi.showMessage("Proses hapus berhasil...!");  
                     tabModePembayaran.removeRow(tbPembayaran.getSelectedRow());
                     Valid.tabelKosong(tabModeDetailPermintaan);
                     LTotal.setText(tabModePembayaran.getRowCount()+"");
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
                 Sequel.AutoComitTrue();
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data pembayaran...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data pembayaran...!!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -882,7 +882,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data pembayaran...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data pembayaran...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

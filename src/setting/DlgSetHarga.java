@@ -1676,7 +1676,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
     private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(TabSetting.getSelectedIndex()==0){
             if(tabModePengaturanUmum.getRowCount()>0){
-                JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                 cmbPengaturan.requestFocus();
             }else{
                 Sequel.menyimpan("set_harga_obat","?,?,?",3,new String[]{
@@ -1689,7 +1689,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
             }
         }else if(TabSetting.getSelectedIndex()==1){
             if(tabModePengaturanHargaUmum.getRowCount()>0){
-                JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+                fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
                 ralanumum.requestFocus();
             }else{
                 if(ralanumum.getText().trim().equals("")){
@@ -1819,10 +1819,10 @@ public class DlgSetHarga extends javax.swing.JDialog {
             emptTeks();
         }else if(TabSetting.getSelectedIndex()==1){
             if(tabModePengaturanHargaUmum.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 ranapvipumum.requestFocus();
             }else if(ranapvvipumum.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(! ranapvvipumum.getText().trim().equals("")){
                 Sequel.queryu("delete from setpenjualanumum");
                 runBackground(() ->tampilpengaturanhargaumum());
@@ -1830,10 +1830,10 @@ public class DlgSetHarga extends javax.swing.JDialog {
             }
         }else if(TabSetting.getSelectedIndex()==2){
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 ranapvip.requestFocus();
             }else if(ranapvvip.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(! ranapvvip.getText().trim().equals("")){
                 Sequel.queryu("delete from setpenjualan where kdjns='"+kdjns.getText()+"'");
                 runBackground(() ->tampil());
@@ -1841,10 +1841,10 @@ public class DlgSetHarga extends javax.swing.JDialog {
             }
         }else if(TabSetting.getSelectedIndex()==3){
             if(tabModePengaturanHargaPerBarang.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 ranapvipperbarang.requestFocus();
             }else if(ranapvvipperbarang.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(! ranapvvipperbarang.getText().trim().equals("")){
                 Sequel.queryu("delete from setpenjualanperbarang where kode_brng='"+kdbarang.getText()+"'");
                 runBackground(() ->tampilpengaturanhargaperbarang());
@@ -1863,7 +1863,7 @@ public class DlgSetHarga extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabModePengaturanUmum.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, pengaturan harga tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, pengaturan harga tidak boleh kosong ...!!!!");
             TabSetting.setSelectedIndex(0);
             cmbPengaturan.requestFocus();
         }else if(! (tabModePengaturanUmum.getRowCount()==0)) {

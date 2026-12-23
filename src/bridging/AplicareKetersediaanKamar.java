@@ -778,12 +778,12 @@ public final class AplicareKetersediaanKamar extends javax.swing.JDialog {
                             runBackground(() ->tampil());
                     }                     
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }
@@ -832,12 +832,12 @@ public final class AplicareKetersediaanKamar extends javax.swing.JDialog {
                             tbJnsPerawatan.getValueAt(i,1).toString(),tbJnsPerawatan.getValueAt(i,2).toString(),tbJnsPerawatan.getValueAt(i,4).toString()
                         });
                     }else{
-                        JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                        fungsi.validasi.showMessage(nameNode.path("message").asText());
                     }
                 }catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
                     if(ex.toString().contains("UnknownHostException")){
-                        JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                        fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                     }
                 }
             }
@@ -906,12 +906,12 @@ public final class AplicareKetersediaanKamar extends javax.swing.JDialog {
                         runBackground(() ->tampil());
                     }                     
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }
@@ -941,7 +941,7 @@ public final class AplicareKetersediaanKamar extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

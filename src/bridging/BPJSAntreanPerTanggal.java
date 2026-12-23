@@ -462,7 +462,7 @@ public final class BPJSAntreanPerTanggal extends javax.swing.JDialog {
             detail.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau dicek...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau dicek...!!!!");
             tbJnsPerawatan.requestFocus();
         }
     }//GEN-LAST:event_MnCekKodeBookingActionPerformed

@@ -630,7 +630,7 @@ public class AkunRekeningBankMandiri extends javax.swing.JDialog {
                 emptTeks();
             }
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu akun pengaturan ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu akun pengaturan ...!!!!");
             Username.requestFocus();
         }
         

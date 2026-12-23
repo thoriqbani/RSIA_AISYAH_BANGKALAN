@@ -791,7 +791,7 @@ public final class DlgHarian extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(Nm.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
             tbBangsal.requestFocus();
         }else{
             Valid.hapusTable(tabMode,Idpresensi,"rekap_presensi","jam_datang='"+tgl[no]+"' and  id");
@@ -810,10 +810,10 @@ public final class DlgHarian extends javax.swing.JDialog {
 
     private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnEditActionPerformed
         if(tbBangsal.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
+            fungsi.validasi.showMessage("Maaf, Tabel kosong. Tidak ada data yang bisa Anda edit..!!!!");
             BtnTambah.requestFocus();
         }else if(Nm.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang akan Anda edit dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data yang akan Anda edit dengan menklik data pada tabel...!!!");
             tbBangsal.requestFocus();
         }else if(! Nm.getText().trim().equals("")){
             Cari.setEnabled(false);
@@ -837,7 +837,7 @@ public final class DlgHarian extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tbBangsal.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tbBangsal.getRowCount()!=0){
             try{

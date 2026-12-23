@@ -422,7 +422,7 @@ public final class TokoKeuntunganBarang extends javax.swing.JDialog {
         param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
         if(TabRawat.getSelectedIndex()==0){
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             }else if(tabMode.getRowCount()!=0){
                 try{
                     File g = new File("file2.css");
@@ -669,7 +669,7 @@ public final class TokoKeuntunganBarang extends javax.swing.JDialog {
             }   
         }else if(TabRawat.getSelectedIndex()==1){
             if(tabMode2.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             }else if(tabMode2.getRowCount()!=0){
                 try{
                     File g = new File("file2.css");

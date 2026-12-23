@@ -242,7 +242,7 @@ public class SatuSehatCekNIK1 {
         }
         
         if(name.equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Belum Ada data di Server Satu Sehat");
+            fungsi.validasi.showMessage("Maaf, Belum Ada data di Server Satu Sehat");
         }
     }
     

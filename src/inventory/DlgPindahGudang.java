@@ -996,7 +996,7 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
         if(!akses.getkode().equals("Admin Utama")){
             if(!DEPOAKTIFOBAT.equals("")){
                 if(!DEPOAKTIFOBAT.equals(kddari.getText())){
-                    JOptionPane.showMessageDialog(null,"Anda tidak punya hak akses untuk menghapus mutasi dari depo ini...!");
+                    fungsi.validasi.showMessage("Anda tidak punya hak akses untuk menghapus mutasi dari depo ini...!");
                 }else{
                     hapus();
                 }
@@ -1092,7 +1092,7 @@ public final class DlgPindahGudang extends javax.swing.JDialog {
 private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCetakActionPerformed
        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             BtnKeluar.requestFocus();
         }else {   
             if(ceksukses==false){
@@ -1366,7 +1366,7 @@ private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
                     System.out.println("Notifikasi : "+e);
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+                fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
             }
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -1852,7 +1852,7 @@ private void BtnCetakKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
             if(sukses==true){
                 Sequel.Commit();
             }else{
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             } 
             Sequel.AutoComitTrue();
@@ -1862,7 +1862,7 @@ private void BtnCetakKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
                 LCount.setText(""+tabMode.getRowCount());
             } 
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data untuk menghapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih data untuk menghapus..!!");
         }
     }
     

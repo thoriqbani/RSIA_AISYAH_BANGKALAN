@@ -1972,10 +1972,10 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
         }else if(ManifestasiESO.getText().trim().equals("")){
             Valid.textKosong(ManifestasiESO,"Manifestasi ESO");
         }else if(tabModeObat.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Silahkan tambahkan minimal satu obat..!!");
+            fungsi.validasi.showMessage("Silahkan tambahkan minimal satu obat..!!");
             NamaObat.requestFocus();
         }else if(!obatDicurigai){
-            JOptionPane.showMessageDialog(null,"Silahkan tandai minimal satu obat yang dicurigai..!!");
+            fungsi.validasi.showMessage("Silahkan tandai minimal satu obat yang dicurigai..!!");
             NamaObat.requestFocus();
         }else{
             if(akses.getkode().equals("Admin Utama")){
@@ -2019,7 +2019,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh petugas yang bersangkutan..!!");
                 }
             }
         }else{
@@ -2051,10 +2051,10 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
         }else if(ManifestasiESO.getText().trim().equals("")){
             Valid.textKosong(ManifestasiESO,"Manifestasi ESO");
         }else if(tabModeObat.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Silahkan tambahkan minimal satu obat..!!");
+            fungsi.validasi.showMessage("Silahkan tambahkan minimal satu obat..!!");
             NamaObat.requestFocus();
         }else if(!obatDicurigai){
-            JOptionPane.showMessageDialog(null,"Silahkan tandai minimal satu obat yang dicurigai..!!");
+            fungsi.validasi.showMessage("Silahkan tandai minimal satu obat yang dicurigai..!!");
             NamaObat.requestFocus();
         }else{
             if(tbObat.getSelectedRow()>-1){
@@ -2071,7 +2071,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh petugas yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh petugas yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -2101,7 +2101,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try {
@@ -2602,7 +2602,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             );
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data terlebih dahulu..!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data terlebih dahulu..!!!!");
         }
     }//GEN-LAST:event_MnFormulirActionPerformed
 
@@ -3043,7 +3043,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             isMenu();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data yang mau ditampilkan...!!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -3592,7 +3592,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
             if(NmPetugas.getText().equals("")){
                 KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
+                fungsi.validasi.showMessage("User login bukan petugas...!!");
             }
         }            
     }
@@ -3745,7 +3745,7 @@ public final class RMLaporanMESO extends javax.swing.JDialog {
             Valid.tabelKosong(tabModeObatData);
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
     private void runBackground(Runnable task) {

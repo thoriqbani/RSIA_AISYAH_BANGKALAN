@@ -632,7 +632,9 @@ public final class SatuSehatKirimSpecimenLabPK extends javax.swing.JDialog {
                                             "\"reference\": \"ServiceRequest/"+tbObat.getValueAt(i,11).toString()+"\"" +
                                         "}" +
                                     "]," +
-                                    "\"receivedTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"" +
+                                    "\"receivedTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"," +
+                                    "\"collection\": {\"collectedDateTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"}," +
+                                    "\"processing\": [{\"procedure\": {\"coding\": [{\"system\": \"http://snomed.info/sct\",\"code\": \"9265001\",\"display\": \"Specimen processing\"}]},\"timeDateTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"}]" +
                                 "}";
                         System.out.println("URL : "+link+"/Specimen");
                         System.out.println("Request JSON : "+json);
@@ -712,7 +714,9 @@ public final class SatuSehatKirimSpecimenLabPK extends javax.swing.JDialog {
                                             "\"reference\": \"ServiceRequest/"+tbObat.getValueAt(i,11).toString()+"\"" +
                                         "}" +
                                     "]," +
-                                    "\"receivedTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"" +
+                                    "\"receivedTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"," +
+                                    "\"collection\": {\"collectedDateTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"}," +
+                                    "\"processing\": [{\"procedure\": {\"coding\": [{\"system\": \"http://snomed.info/sct\",\"code\": \"9265001\",\"display\": \"Specimen processing\"}]},\"timeDateTime\": \""+tbObat.getValueAt(i,6).toString().replaceAll(" ","T")+"+08:00\"}]" +
                                 "}";
                         System.out.println("URL : "+link+"/Specimen/"+tbObat.getValueAt(i,13).toString());
                         System.out.println("Request JSON : "+json);

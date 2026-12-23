@@ -558,7 +558,7 @@ public final class KeuanganPersetujuanPengajuanBiaya extends javax.swing.JDialog
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -942,7 +942,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
             Jumlah.requestFocus();
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pengajuan yang diajukan..!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Pengajuan yang diajukan..!!");
         }
     }//GEN-LAST:event_BtnSetujuiActionPerformed
 
@@ -952,7 +952,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
     private void BtnTolakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTolakActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         }else{
             if(tbBangsal.getSelectedRow()> -1){
                 if(Sequel.mengedittf("pengajuan_biaya","no_pengajuan=?","status='Ditolak'",1,new String[]{
@@ -962,7 +962,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                         hitung();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data terlebih dahulu..!!!!");
+                fungsi.validasi.showMessage("Maaf, Silahkan pilih data terlebih dahulu..!!!!");
             }
         }
     }//GEN-LAST:event_BtnTolakActionPerformed
@@ -1002,7 +1002,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
                     DlgPersetujuan.dispose();
                 }   
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih No.Pengajuan yang diajukan..!!");
+                fungsi.validasi.showMessage("Silahkan pilih No.Pengajuan yang diajukan..!!");
             }
         }
     }//GEN-LAST:event_BtnSimpanRekonActionPerformed

@@ -1050,7 +1050,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                         } 
                     }   
                     Sequel.AutoComitTrue();                   
-                    JOptionPane.showMessageDialog(null,"Proses simpan selesai...!");
+                    fungsi.validasi.showMessage("Proses simpan selesai...!");
                 } catch (Exception e) {
                     System.out.println(e);
                 }    
@@ -1751,7 +1751,7 @@ private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
             NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
             if(NmPetugas.getText().equals("")){
                 KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
+                fungsi.validasi.showMessage("User login bukan petugas...!!");
             }
         }  
     }

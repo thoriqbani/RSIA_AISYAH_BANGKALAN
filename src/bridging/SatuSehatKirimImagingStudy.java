@@ -464,7 +464,7 @@ public final class SatuSehatKirimImagingStudy extends javax.swing.JDialog {
             }
         }
         if (!selected) {
-            JOptionPane.showMessageDialog(null, "Maaf, Silahkan centang data pemeriksaan pada tabel terlebih dahulu..!!");
+            fungsi.validasi.showMessage( "Maaf, Silahkan centang data pemeriksaan pada tabel terlebih dahulu..!!");
             return;
         }
 
@@ -767,13 +767,13 @@ public final class SatuSehatKirimImagingStudy extends javax.swing.JDialog {
         if (errSummary.length() > 0) {
             msg += "\n\nDetail Error:" + errSummary.toString();
         }
-        JOptionPane.showMessageDialog(null, msg);
+        fungsi.validasi.showMessage( msg);
     }//GEN-LAST:event_BtnKirimActionPerformed
 
     private void BtnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCetakActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
         } else {
             Valid.panggilUrl("laporan/rptSatuSehatImagingStudy.php");
@@ -1311,7 +1311,7 @@ public final class SatuSehatKirimImagingStudy extends javax.swing.JDialog {
             }
         }
         if (selectedCount == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang baris yang ingin di-reset status kirimnya terlebih dahulu..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang baris yang ingin di-reset status kirimnya terlebih dahulu..!!");
             return;
         }
         int confirm = JOptionPane.showConfirmDialog(null,
@@ -1342,7 +1342,7 @@ public final class SatuSehatKirimImagingStudy extends javax.swing.JDialog {
             }
         }
         tampil();
-        JOptionPane.showMessageDialog(null, "Status kirim lokal berhasil di-reset untuk " + selectedCount + " baris.");
+        fungsi.validasi.showMessage( "Status kirim lokal berhasil di-reset untuk " + selectedCount + " baris.");
     }
 
     private void ensureRadiologiUsgTable() {

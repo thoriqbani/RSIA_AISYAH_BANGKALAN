@@ -674,6 +674,7 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
                                         "\"end\": \""+tbObat.getValueAt(i,8).toString()+"\""+
                                     "}"+
                                     buildPerformerJson(noRawat) +
+                                    buildReasonCodeJson(noRawat) +
                                 "}";
                         System.out.println("URL : "+link+"/Procedure");
                         System.out.println("Request JSON : "+json);
@@ -774,6 +775,7 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
                                         "\"end\": \""+tbObat.getValueAt(i,8).toString()+"\""+
                                     "}"+
                                     buildPerformerJson(tbObat.getValueAt(i,2).toString()) +
+                                    buildReasonCodeJson(tbObat.getValueAt(i,2).toString()) +
                                 "}";
                         System.out.println("URL : "+link+"/Procedure/"+tbObat.getValueAt(i,12).toString());
                         System.out.println("Request JSON : "+json);
@@ -914,6 +916,22 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
             "}]";
         } catch (Exception e) {
             System.out.println("Notif buildPerformerJson : " + e);
+            return "";
+        }
+    }
+
+    private String buildReasonCodeJson(String noRawat) {
+        try {
+            String kdPenyakit = Sequel.cariIsi(
+                "select kd_penyakit from diagnosa_pasien where no_rawat=? order by prioritas asc limit 1", noRawat);
+            if (kdPenyakit == null || kdPenyakit.trim().isEmpty()) return "";
+            String kodeIcd = kdPenyakit.trim().replace(" ", "").toUpperCase();
+            if (kodeIcd.startsWith("O09")) kodeIcd = kodeIcd.replaceFirst("O09", "Z35");
+            String nmPenyakit = Sequel.cariIsi("select nm_penyakit from penyakit where kd_penyakit=?", kdPenyakit.trim());
+            return ",\"reasonCode\": [{\"coding\": [{\"system\": \"http://hl7.org/fhir/sid/icd-10\", " +
+                "\"code\": \"" + escJson(kodeIcd) + "\", \"display\": \"" + escJson(nmPenyakit) + "\"}]}]";
+        } catch (Exception e) {
+            System.out.println("Notif buildReasonCodeJson : " + e);
             return "";
         }
     }

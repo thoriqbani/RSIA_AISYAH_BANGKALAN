@@ -524,7 +524,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){            
             try{
@@ -750,6 +750,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "]" +
                                             "}" +
                                         "]," +
+                                        "\"effectiveDateTime\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"dateAsserted\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"informationSource\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -841,6 +842,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "]" +
                                             "}" +
                                         "]," +
+                                        "\"effectiveDateTime\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"dateAsserted\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"informationSource\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -979,6 +981,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "]" +
                                             "}" +
                                         "]," +
+                                        "\"effectiveDateTime\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"dateAsserted\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"informationSource\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +
@@ -1062,6 +1065,7 @@ public final class SatuSehatKirimMedicationStatement extends javax.swing.JDialog
                                                 "]" +
                                             "}" +
                                         "]," +
+                                        "\"effectiveDateTime\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"dateAsserted\": \""+tbObat.getValueAt(i,21).toString().replaceAll(" ","T")+"+08:00\"," +
                                         "\"informationSource\": {" +
                                             "\"reference\": \"Patient/"+idpasien+"\"," +

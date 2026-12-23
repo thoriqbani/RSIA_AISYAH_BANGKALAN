@@ -188,7 +188,7 @@ public final class SatuSehatKirimSupplyDelivery extends javax.swing.JDialog {
             String idDevice = String.valueOf(tbData.getValueAt(i, 5)).trim();
             String idReq = String.valueOf(tbData.getValueAt(i, 6)).trim();
             if (idDevice.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Pastikan ID Device sudah tersedia untuk " + noRawat);
+                fungsi.validasi.showMessage( "Pastikan ID Device sudah tersedia untuk " + noRawat);
                 continue;
             }
             String idPatient = SatuSehatAlkesHelper.getPatientId(koneksi, cekViaSatuSehat, noRawat);

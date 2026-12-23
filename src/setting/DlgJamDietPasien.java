@@ -470,7 +470,7 @@ public class DlgJamDietPasien extends javax.swing.JDialog {
         for(int i=0;i<tbJadwal.getRowCount();i++){ 
             if(tbJadwal.getValueAt(i,0).toString().equals("true")){
                 if(Sequel.queryutf2("delete from jam_diet_pasien where waktu='"+tbJadwal.getValueAt(i,1).toString()+"'")==false){
-                    JOptionPane.showMessageDialog(null,"Maaf, Tidak bisa dihapus karena data digunakan...!!!!");     
+                    fungsi.validasi.showMessage("Maaf, Tidak bisa dihapus karena data digunakan...!!!!");     
                 }
             }
         } 
@@ -518,7 +518,7 @@ public class DlgJamDietPasien extends javax.swing.JDialog {
             BtnCariActionPerformed(evt);
         }
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{

@@ -488,7 +488,7 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         } else if (tabMode.getRowCount() != 0) {
             try {
@@ -613,15 +613,15 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                         continue;
                     }
                     if (tbObat.getValueAt(i, 8).toString().trim().equals("")) {
-                        JOptionPane.showMessageDialog(null, "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
+                        fungsi.validasi.showMessage( "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
                         continue;
                     }
                     if (tbObat.getValueAt(i, 10).toString().trim().equals("")) {
-                        JOptionPane.showMessageDialog(null, "No. Resep belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ".");
+                        fungsi.validasi.showMessage( "No. Resep belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ".");
                         continue;
                     }
                     if (tbObat.getValueAt(i, 12).toString().trim().equals("")) {
-                        JOptionPane.showMessageDialog(null, "Data Telaah Farmasi belum lengkap untuk No. Resep " + tbObat.getValueAt(i, 10).toString() + ".");
+                        fungsi.validasi.showMessage( "Data Telaah Farmasi belum lengkap untuk No. Resep " + tbObat.getValueAt(i, 10).toString() + ".");
                         continue;
                     }
                     if (tbObat.getValueAt(i, 11).toString().equals("")) {
@@ -848,15 +848,15 @@ public final class SatuSehatKirimQRTelaahFarmasi extends javax.swing.JDialog {
                     }
                     if (!tbObat.getValueAt(i, 11).toString().equals("")) {
                         if (tbObat.getValueAt(i, 8).toString().trim().equals("")) {
-                            JOptionPane.showMessageDialog(null, "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
+                            fungsi.validasi.showMessage( "ID Encounter Satu Sehat belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ". Silakan kirim Encounter terlebih dahulu.");
                             continue;
                         }
                         if (tbObat.getValueAt(i, 10).toString().trim().equals("")) {
-                            JOptionPane.showMessageDialog(null, "No. Resep belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ".");
+                            fungsi.validasi.showMessage( "No. Resep belum ada untuk No. Rawat " + tbObat.getValueAt(i, 2).toString() + ".");
                             continue;
                         }
                         if (tbObat.getValueAt(i, 12).toString().trim().equals("")) {
-                            JOptionPane.showMessageDialog(null, "Data Telaah Farmasi belum lengkap untuk No. Resep " + tbObat.getValueAt(i, 10).toString() + ".");
+                            fungsi.validasi.showMessage( "Data Telaah Farmasi belum lengkap untuk No. Resep " + tbObat.getValueAt(i, 10).toString() + ".");
                             continue;
                         }
                         try {

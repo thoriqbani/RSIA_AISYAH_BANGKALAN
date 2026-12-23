@@ -414,7 +414,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
             runBackground(() ->tampil());
             emptTeks();
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu setup ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu setup ...!!!!");
             Jam.requestFocus();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -439,10 +439,10 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             Jam.requestFocus();
         }else if(Jam.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! Jam.getText().trim().equals("")){
             Sequel.queryu("delete from set_jam_minimal");
             runBackground(() ->tampil());
@@ -460,7 +460,7 @@ public class DlgSetKamarInap extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data jam minimal tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data jam minimal tidak boleh kosong ...!!!!");
             Jam.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

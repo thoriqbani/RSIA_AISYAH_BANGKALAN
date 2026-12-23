@@ -133,12 +133,12 @@ public class ApiLICA {
                     System.out.println("JSON : "+requestJson);
                     requestEntity = new HttpEntity(requestJson,headers);	    
                     stringbalik=getRest().exchange(URL+"/insert", HttpMethod.POST, requestEntity, String.class).getBody();
-                    JOptionPane.showMessageDialog(null,stringbalik);
+                    fungsi.validasi.showMessage(stringbalik);
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server LICA terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server LICA terputus...!");
                  }
              } finally{
                  if(rs!=null){
@@ -151,7 +151,7 @@ public class ApiLICA {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server LICA terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server LICA terputus...!");
             }
         }
     }
@@ -233,12 +233,12 @@ public class ApiLICA {
                     System.out.println("JSON : "+requestJson);
                     requestEntity = new HttpEntity(requestJson,headers);	    
                     stringbalik=getRest().exchange(URL+"/insert", HttpMethod.POST, requestEntity, String.class).getBody();
-                    JOptionPane.showMessageDialog(null,stringbalik);
+                    fungsi.validasi.showMessage(stringbalik);
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server LICA terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server LICA terputus...!");
                  }
              } finally{
                  if(rs!=null){
@@ -251,7 +251,7 @@ public class ApiLICA {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server LICA terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server LICA terputus...!");
             }
         }
     }
@@ -284,7 +284,7 @@ public class ApiLICA {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server LICA terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server LICA terputus...!");
             }
         }
     }

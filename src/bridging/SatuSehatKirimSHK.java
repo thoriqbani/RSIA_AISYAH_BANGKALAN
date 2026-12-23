@@ -485,7 +485,7 @@ public final class SatuSehatKirimSHK extends javax.swing.JDialog {
 
     private void cetak() {
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
             return;
         }

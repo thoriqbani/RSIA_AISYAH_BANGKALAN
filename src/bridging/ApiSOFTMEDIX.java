@@ -152,12 +152,12 @@ public class ApiSOFTMEDIX {
                     requestEntity = new HttpEntity(requestJson,headers);	
                     System.out.println("URL : "+URLAPISOFTMEDIX+"/order");
                     stringbalik=getRest().exchange(URLAPISOFTMEDIX+"/order", HttpMethod.POST, requestEntity, String.class).getBody();
-                    JOptionPane.showMessageDialog(null,stringbalik);
+                    fungsi.validasi.showMessage(stringbalik);
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server SOFTMEDIX terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server SOFTMEDIX terputus...!");
                  }
              } finally{
                  if(rs!=null){
@@ -170,7 +170,7 @@ public class ApiSOFTMEDIX {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server SOFTMEDIX terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server SOFTMEDIX terputus...!");
             }
         }
     }
@@ -269,12 +269,12 @@ public class ApiSOFTMEDIX {
                     requestEntity = new HttpEntity(requestJson,headers);	
                     System.out.println("URL : "+URLAPISOFTMEDIX+"/order");
                     stringbalik=getRest().exchange(URLAPISOFTMEDIX+"/order", HttpMethod.POST, requestEntity, String.class).getBody();
-                    JOptionPane.showMessageDialog(null,stringbalik);
+                    fungsi.validasi.showMessage(stringbalik);
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server SOFTMEDIX terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server SOFTMEDIX terputus...!");
                  }
              } finally{
                  if(rs!=null){
@@ -287,7 +287,7 @@ public class ApiSOFTMEDIX {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server SOFTMEDIX terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server SOFTMEDIX terputus...!");
             }
         }
     }
@@ -322,7 +322,7 @@ public class ApiSOFTMEDIX {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server SOFTMEDIX terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server SOFTMEDIX terputus...!");
             }
         }
     }

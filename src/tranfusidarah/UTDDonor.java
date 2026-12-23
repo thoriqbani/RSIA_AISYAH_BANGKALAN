@@ -1637,10 +1637,10 @@ public final class UTDDonor extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 try {
@@ -1691,7 +1691,7 @@ public final class UTDDonor extends javax.swing.JDialog {
                     System.out.println("Notifikasi : "+e);
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }                  
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
@@ -1720,10 +1720,10 @@ public final class UTDDonor extends javax.swing.JDialog {
         }else if(KdPetugas2.getText().trim().equals("")||NmPetugas2.getText().trim().equals("")){
             Valid.textKosong(KdPetugas2,"Petugas Uji Saring");
         }else if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 if(Sequel.mengedittf("utd_donor","no_donor=?","no_donor=?,no_pendonor=?,tanggal=?,dinas=?,tensi=?,no_bag=?,jenis_bag=?,"+
@@ -1813,12 +1813,12 @@ public final class UTDDonor extends javax.swing.JDialog {
                         }                             
                         emptTeks();
                         TabRawat.setSelectedIndex(1);                        
-                        JOptionPane.showMessageDialog(null,"Proses ganti selesai..");
+                        fungsi.validasi.showMessage("Proses ganti selesai..");
                 }
                 TabRawat.setSelectedIndex(1);
                 runBackground(() ->tampil());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }
         }
     }//GEN-LAST:event_BtnEditActionPerformed
@@ -1834,7 +1834,7 @@ public final class UTDDonor extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeTranfusi.getRowCount()!=0){
             try{
@@ -2378,10 +2378,10 @@ public final class UTDDonor extends javax.swing.JDialog {
 
     private void ppHapusBHPMedisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusBHPMedisActionPerformed
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, Yakin mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -2415,17 +2415,17 @@ public final class UTDDonor extends javax.swing.JDialog {
                     }
                 }                    
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }                
         }
     }//GEN-LAST:event_ppHapusBHPMedisActionPerformed
 
     private void ppHapusBHPNonMedisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusBHPNonMedisActionPerformed
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, Yakin mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -2459,17 +2459,17 @@ public final class UTDDonor extends javax.swing.JDialog {
                     }
                 }                    
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }                  
         }
     }//GEN-LAST:event_ppHapusBHPNonMedisActionPerformed
 
     private void ppHapusBHPMedisDanNonMedisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppHapusBHPMedisDanNonMedisActionPerformed
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau dihapus..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, Yakin mau dihapus..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -2522,17 +2522,17 @@ public final class UTDDonor extends javax.swing.JDialog {
                     }
                 }                    
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }                  
         }
     }//GEN-LAST:event_ppHapusBHPMedisDanNonMedisActionPerformed
 
     private void ppUbahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppUbahActionPerformed
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang mau diubah..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang mau diubah..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 TabRawat.setSelectedIndex(0);
@@ -2609,17 +2609,17 @@ public final class UTDDonor extends javax.swing.JDialog {
                     System.out.println("Notifikasi : "+e);
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }                  
         }
     }//GEN-LAST:event_ppUbahActionPerformed
 
     private void ppCekalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppCekalActionPerformed
         if(tabModeTranfusi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbTranfusiDarah.getSelectedRow()<= -1){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data darah yang mau dimusnahkan..!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan pilih data darah yang mau dimusnahkan..!!");
         }else{
             if(!tbTranfusiDarah.getValueAt(tbTranfusiDarah.getSelectedRow(),0).toString().equals("")){
                 this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2637,7 +2637,7 @@ public final class UTDDonor extends javax.swing.JDialog {
                 pemusnahan.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf,Pilih pada nomor donor...!!!!");
+                fungsi.validasi.showMessage("Maaf,Pilih pada nomor donor...!!!!");
             }                  
         }
     }//GEN-LAST:event_ppCekalActionPerformed
@@ -2713,7 +2713,7 @@ public final class UTDDonor extends javax.swing.JDialog {
                     if(Valid.SetAngka(tbMedis.getValueAt(tbMedis.getSelectedRow(),0).toString())>0){
                         if(Valid.SetAngka(tbMedis.getValueAt(tbMedis.getSelectedRow(),0).toString())>Valid.SetAngka(tbMedis.getValueAt(tbMedis.getSelectedRow(),6).toString())){
                             tbMedis.setValueAt("",tbMedis.getSelectedRow(),0);
-                            JOptionPane.showMessageDialog(null,"Stok tidak mencukupi..!!!");
+                            fungsi.validasi.showMessage("Stok tidak mencukupi..!!!");
                         }
                     }
                 }
@@ -2728,7 +2728,7 @@ public final class UTDDonor extends javax.swing.JDialog {
                     if(Valid.SetAngka(tbNonMedis.getValueAt(tbNonMedis.getSelectedRow(),0).toString())>0){
                         if(Valid.SetAngka(tbNonMedis.getValueAt(tbNonMedis.getSelectedRow(),0).toString())>Valid.SetAngka(tbNonMedis.getValueAt(tbNonMedis.getSelectedRow(),6).toString())){
                             tbNonMedis.setValueAt("",tbNonMedis.getSelectedRow(),0);
-                            JOptionPane.showMessageDialog(null,"Stok tidak mencukupi..!!!");
+                            fungsi.validasi.showMessage("Stok tidak mencukupi..!!!");
                         }
                     }
                 }

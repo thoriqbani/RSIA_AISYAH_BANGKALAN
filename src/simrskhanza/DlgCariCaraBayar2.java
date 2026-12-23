@@ -519,7 +519,7 @@ public final class DlgCariCaraBayar2 extends javax.swing.JDialog {
             panggilPhoto();
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih Perusahaan Penanggung/Askes/Asuransi...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih Perusahaan Penanggung/Askes/Asuransi...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

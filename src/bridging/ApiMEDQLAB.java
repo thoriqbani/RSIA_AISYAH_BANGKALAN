@@ -191,17 +191,17 @@ public class ApiMEDQLAB {
                     requestEntity = new HttpEntity(requestJson,headers);	    
                     root = mapper.readTree(getRest().exchange(URL+"/api/v1/saveOrder", HttpMethod.POST, requestEntity, String.class).getBody());
                     if(root.path("metaData").path("code").asText().equals("200")){
-                        JOptionPane.showMessageDialog(null,"Berhasil terkirim..");   
+                        fungsi.validasi.showMessage("Berhasil terkirim..");   
                     }else{
-                        JOptionPane.showMessageDialog(null,root.path("metaData").path("message").asText());  
+                        fungsi.validasi.showMessage(root.path("metaData").path("message").asText());  
                     }
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server MEDQLAB terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server MEDQLAB terputus...!");
                  }else{
-                    JOptionPane.showMessageDialog(null,"Pengiriman gagal, silahkan hubungi Administrator...!"); 
+                    fungsi.validasi.showMessage("Pengiriman gagal, silahkan hubungi Administrator...!"); 
                  }
              } finally{
                  if(rs!=null){
@@ -214,7 +214,7 @@ public class ApiMEDQLAB {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server MEDQLAB terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server MEDQLAB terputus...!");
             }
         }
     }
@@ -327,17 +327,17 @@ public class ApiMEDQLAB {
                     requestEntity = new HttpEntity(requestJson,headers);	    
                     root = mapper.readTree(getRest().exchange(URL+"/api/v1/saveOrder", HttpMethod.POST, requestEntity, String.class).getBody());
                     if(root.path("metaData").path("code").asText().equals("200")){
-                        JOptionPane.showMessageDialog(null,root.path("metaData").path("message").asText());  
+                        fungsi.validasi.showMessage(root.path("metaData").path("message").asText());  
                     }else{
-                        JOptionPane.showMessageDialog(null,"Gagal terkirim. Silahkan hubungi administrator");  
+                        fungsi.validasi.showMessage("Gagal terkirim. Silahkan hubungi administrator");  
                     }
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server MEDQLAB terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server MEDQLAB terputus...!");
                  }else{
-                    JOptionPane.showMessageDialog(null,"Pengiriman gagal, silahkan hubungi Administrator...!"); 
+                    fungsi.validasi.showMessage("Pengiriman gagal, silahkan hubungi Administrator...!"); 
                  }
              } finally{
                  if(rs!=null){
@@ -350,7 +350,7 @@ public class ApiMEDQLAB {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server MEDQLAB terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server MEDQLAB terputus...!");
             }
         }
     }
@@ -457,12 +457,12 @@ public class ApiMEDQLAB {
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,root.path("metaData").path("message").asText());  
+                fungsi.validasi.showMessage(root.path("metaData").path("message").asText());  
             }
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server MEDQLAB terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server MEDQLAB terputus...!");
             }
         }
     }

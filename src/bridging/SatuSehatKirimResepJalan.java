@@ -400,17 +400,17 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                 }
 
                 if (idEncounter.equals("")) {
-                    javax.swing.JOptionPane.showMessageDialog(null, "Gagal kirim resep " + noResep + "!\nID Encounter Satu Sehat belum ada. Silakan kirim Encounter terlebih dahulu.");
+                    fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nID Encounter Satu Sehat belum ada. Silakan kirim Encounter terlebih dahulu.");
                     continue;
                 }
 
                 if (ktpPasien.equals("")) {
-                    javax.swing.JOptionPane.showMessageDialog(null, "Gagal kirim resep " + noResep + "!\nNo. KTP Pasien (" + nmPasien + ") kosong.");
+                    fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nNo. KTP Pasien (" + nmPasien + ") kosong.");
                     continue;
                 }
 
                 if (ktpDokter.equals("")) {
-                    javax.swing.JOptionPane.showMessageDialog(null, "Gagal kirim resep " + noResep + "!\nNo. KTP Dokter (" + nmDokter + ") kosong di data pegawai/dokter.");
+                    fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nNo. KTP Dokter (" + nmDokter + ") kosong di data pegawai/dokter.");
                     continue;
                 }
 
@@ -419,12 +419,12 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                     idpasien = cekViaSatuSehat.tampilIDPasien(ktpPasien);
 
                     if (iddokter == null || iddokter.trim().equals("")) {
-                        javax.swing.JOptionPane.showMessageDialog(null, "Gagal kirim resep " + noResep + "!\nID Praktisi Dokter (" + nmDokter + ", KTP: " + ktpDokter + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK dokter valid dan terdaftar di SATUSEHAT Kemkes.");
+                        fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nID Praktisi Dokter (" + nmDokter + ", KTP: " + ktpDokter + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK dokter valid dan terdaftar di SATUSEHAT Kemkes.");
                         continue;
                     }
 
                     if (idpasien == null || idpasien.trim().equals("")) {
-                        javax.swing.JOptionPane.showMessageDialog(null, "Gagal kirim resep " + noResep + "!\nID Pasien (" + nmPasien + ", KTP: " + ktpPasien + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK pasien valid dan terdaftar di SATUSEHAT Kemkes.");
+                        fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nID Pasien (" + nmPasien + ", KTP: " + ktpPasien + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK pasien valid dan terdaftar di SATUSEHAT Kemkes.");
                         continue;
                     }
 
@@ -454,11 +454,11 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                             errMsg = ((org.springframework.web.client.HttpStatusCodeException) e).getResponseBodyAsString();
                         }
                         System.out.println("Notifikasi Bridging : " + e + " => " + errMsg);
-                        javax.swing.JOptionPane.showMessageDialog(null, "Respon SATUSEHAT Error (Resep " + noResep + "):\n" + errMsg);
+                        fungsi.validasi.showMessage( "Respon SATUSEHAT Error (Resep " + noResep + "):\n" + errMsg);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : " + e);
-                    javax.swing.JOptionPane.showMessageDialog(null, "Terjadi kesalahan saat memproses resep " + noResep + ":\n" + e.getMessage());
+                    fungsi.validasi.showMessage( "Terjadi kesalahan saat memproses resep " + noResep + ":\n" + e.getMessage());
                 }
             }
         }
@@ -481,17 +481,17 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                 }
 
                 if (idEncounter.equals("")) {
-                    javax.swing.JOptionPane.showMessageDialog(null, "Gagal update resep " + noResep + "!\nID Encounter Satu Sehat belum ada. Silakan kirim Encounter terlebih dahulu.");
+                    fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nID Encounter Satu Sehat belum ada. Silakan kirim Encounter terlebih dahulu.");
                     continue;
                 }
 
                 if (ktpPasien.equals("")) {
-                    javax.swing.JOptionPane.showMessageDialog(null, "Gagal update resep " + noResep + "!\nNo. KTP Pasien (" + nmPasien + ") kosong.");
+                    fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nNo. KTP Pasien (" + nmPasien + ") kosong.");
                     continue;
                 }
 
                 if (ktpDokter.equals("")) {
-                    javax.swing.JOptionPane.showMessageDialog(null, "Gagal update resep " + noResep + "!\nNo. KTP Dokter (" + nmDokter + ") kosong di data pegawai/dokter.");
+                    fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nNo. KTP Dokter (" + nmDokter + ") kosong di data pegawai/dokter.");
                     continue;
                 }
 
@@ -500,12 +500,12 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                     idpasien = cekViaSatuSehat.tampilIDPasien(ktpPasien);
 
                     if (iddokter == null || iddokter.trim().equals("")) {
-                        javax.swing.JOptionPane.showMessageDialog(null, "Gagal update resep " + noResep + "!\nID Praktisi Dokter (" + nmDokter + ", KTP: " + ktpDokter + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK dokter valid dan terdaftar di SATUSEHAT Kemkes.");
+                        fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nID Praktisi Dokter (" + nmDokter + ", KTP: " + ktpDokter + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK dokter valid dan terdaftar di SATUSEHAT Kemkes.");
                         continue;
                     }
 
                     if (idpasien == null || idpasien.trim().equals("")) {
-                        javax.swing.JOptionPane.showMessageDialog(null, "Gagal update resep " + noResep + "!\nID Pasien (" + nmPasien + ", KTP: " + ktpPasien + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK pasien valid dan terdaftar di SATUSEHAT Kemkes.");
+                        fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nID Pasien (" + nmPasien + ", KTP: " + ktpPasien + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK pasien valid dan terdaftar di SATUSEHAT Kemkes.");
                         continue;
                     }
 
@@ -526,11 +526,11 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                             errMsg = ((org.springframework.web.client.HttpStatusCodeException) e).getResponseBodyAsString();
                         }
                         System.out.println("Notifikasi Bridging : " + e + " => " + errMsg);
-                        javax.swing.JOptionPane.showMessageDialog(null, "Respon SATUSEHAT Error (Resep " + noResep + "):\n" + errMsg);
+                        fungsi.validasi.showMessage( "Respon SATUSEHAT Error (Resep " + noResep + "):\n" + errMsg);
                     }
                 } catch (Exception e) {
                     System.out.println("Notifikasi : " + e);
-                    javax.swing.JOptionPane.showMessageDialog(null, "Terjadi kesalahan saat memproses resep " + noResep + ":\n" + e.getMessage());
+                    fungsi.validasi.showMessage( "Terjadi kesalahan saat memproses resep " + noResep + ":\n" + e.getMessage());
                 }
             }
         }

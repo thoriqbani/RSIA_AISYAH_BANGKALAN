@@ -411,10 +411,10 @@ public final class DlgSetResepPerCaraBayar extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             KodeBayar.requestFocus();
         }else if(NamaBayar.getText().trim().equals("")&&NamaObat.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if((!NamaBayar.getText().trim().equals(""))&&(!NamaObat.getText().trim().equals(""))){
             if(Sequel.meghapustf("set_resep_per_cara_bayar","kd_pj","kode_brng",KodeBayar.getText(),KodeObat.getText())==true){
                 if(tbObatPenyakit.getSelectedRow()!= -1){

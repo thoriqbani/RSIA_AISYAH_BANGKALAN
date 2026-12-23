@@ -661,6 +661,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                                             "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
                                             "\"display\" : \""+nmPraktisi+"\"" +
                                         "}" +
+                                        buildCarePlanGoalJson(tbObat.getValueAt(i,2).toString()) +
                                     "}";
                             System.out.println("URL : "+link+"/CarePlan");
                             System.out.println("Request JSON : "+json);
@@ -779,6 +780,7 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
                                             "\"reference\" : \"Practitioner/"+idpraktisi+"\"," +
                                             "\"display\" : \""+nmPraktisi+"\"" +
                                         "}" +
+                                        buildCarePlanGoalJson(tbObat.getValueAt(i,2).toString()) +
                                     "}";
                             System.out.println("URL : "+link+"/CarePlan/"+tbObat.getValueAt(i,11).toString());
                             System.out.println("Request JSON : "+json);
@@ -878,6 +880,19 @@ public final class SatuSehatKirimCarePlan extends javax.swing.JDialog {
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables
     
+    private String buildCarePlanGoalJson(String noRawat) {
+        try {
+            String idGoal = Sequel.cariIsi(
+                "select id_goal from satu_sehat_goal where no_rawat=? and id_goal<>'' limit 1", noRawat);
+            if (idGoal != null && !idGoal.trim().isEmpty()) {
+                return ",\"goal\" : [{\"reference\" : \"Goal/" + idGoal.trim() + "\"}]";
+            }
+        } catch (Exception e) {
+            System.out.println("Notif buildCarePlanGoalJson : " + e);
+        }
+        return "";
+    }
+
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{

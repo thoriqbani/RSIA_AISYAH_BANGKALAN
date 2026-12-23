@@ -849,7 +849,7 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
             try{
                 if(tbObat.getSelectedRow()!= -1){
                     if(tbObat.getValueAt(tbObat.getSelectedRow(),21).toString().equals("")){
-                        JOptionPane.showMessageDialog(null,"Display snomed masih kosong, silakan mapping terlebih dahulu...!!");
+                        fungsi.validasi.showMessage("Display snomed masih kosong, silakan mapping terlebih dahulu...!!");
                     }else{
                         DTPTanggal.setDate(new Date());
                         StringBuilder iyembuilder = new StringBuilder();
@@ -2111,13 +2111,13 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
                         WindowFHIR.setVisible(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data..!!");
+                    fungsi.validasi.showMessage("Silahkan pilih dulu data..!!");
                 }
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data..!!");
         }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
@@ -2147,10 +2147,10 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
                 }    
                 resume.setVisible(true);
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data..!!");
+                fungsi.validasi.showMessage("Silahkan pilih dulu data..!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data..!!");
         }
     }//GEN-LAST:event_BtnRiwayatActionPerformed
 
@@ -2229,7 +2229,7 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
                             tbObat.setValueAt(Valid.SetTgl(DTPTanggal.getSelectedItem()+""),tbObat.getSelectedRow(),12);
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                        fungsi.validasi.showMessage(nameNode.path("message").asText());
                     }   
                 }catch (Exception ex) {
                     System.out.println("Notifikasi Bridging : "+ex);
@@ -2241,11 +2241,11 @@ public final class SmartKlaimBPJSKirimFHIR extends javax.swing.JDialog {
                     } else {
                         pesanError = "Error: " + ex.getMessage();
                     }
-                    JOptionPane.showMessageDialog(null, pesanError);
+                    fungsi.validasi.showMessage( pesanError);
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"JSON FHIR masih kosong ...!!");
+            fungsi.validasi.showMessage("JSON FHIR masih kosong ...!!");
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
 

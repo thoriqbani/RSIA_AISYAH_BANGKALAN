@@ -108,12 +108,12 @@ public class ApiCareStream {
                     System.out.println("URL : "+URL+"/putOrder/");
                     requestEntity = new HttpEntity(requestJson,headers);	    
                     stringbalik=getRest().exchange(URL+"/putOrder/", HttpMethod.POST, requestEntity, String.class).getBody();
-                    JOptionPane.showMessageDialog(null,stringbalik);
+                    fungsi.validasi.showMessage(stringbalik);
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server Care Stream terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server Care Stream terputus...!");
                  }
              } finally{
                  if(rs!=null){
@@ -126,7 +126,7 @@ public class ApiCareStream {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Care Stream terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Care Stream terputus...!");
             }
         }
     }
@@ -189,12 +189,12 @@ public class ApiCareStream {
                     System.out.println("URL : "+URL+"/putOrder/");
                     requestEntity = new HttpEntity(requestJson,headers);	    
                     stringbalik=getRest().exchange(URL+"/putOrder/", HttpMethod.POST, requestEntity, String.class).getBody();
-                    JOptionPane.showMessageDialog(null,stringbalik);
+                    fungsi.validasi.showMessage(stringbalik);
                 }
              } catch (Exception e) {
                  System.out.println("Notif : "+e);
                  if(e.toString().contains("UnknownHostException")||e.toString().contains("404")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server Care Stream terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server Care Stream terputus...!");
                  }
              } finally{
                  if(rs!=null){
@@ -207,7 +207,7 @@ public class ApiCareStream {
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);
             if(ex.toString().contains("UnknownHostException")||ex.toString().contains("404")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Care Stream terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Care Stream terputus...!");
             }
         }
     }

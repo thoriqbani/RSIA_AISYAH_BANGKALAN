@@ -704,6 +704,8 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                         "\"reference\": \"Encounter/"+idEncounter+"\"," +
                                         "\"display\": \"Permintaan "+nmPemeriksaan+" atas nama pasien "+nmPasien+" No.RM "+noRkmMedis+" No.Rawat "+noRawat+", pada tanggal "+tglJam+"\"" +
                                     "}," +
+                                    "\"priority\": \"routine\"," +
+                                    "\"occurrenceDateTime\": \""+tglJam.replaceAll(" ","T")+"+07:00\"," +
                                     "\"authoredOn\" : \""+tglJam.replaceAll(" ","T")+"+07:00\"," +
                                     "\"requester\": {" +
                                         "\"reference\": \"Practitioner/"+iddokter+"\"," +
@@ -853,6 +855,8 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
                                         "\"reference\": \"Encounter/"+idEncounter+"\"," +
                                         "\"display\": \"Permintaan "+nmPemeriksaan+" atas nama pasien "+nmPasien+" No.RM "+noRkmMedis+" No.Rawat "+noRawat+", pada tanggal "+tglJam+"\"" +
                                     "}," +
+                                    "\"priority\": \"routine\"," +
+                                    "\"occurrenceDateTime\": \""+tglJam.replaceAll(" ","T")+"+07:00\"," +
                                     "\"authoredOn\" : \""+tglJam.replaceAll(" ","T")+"+07:00\"," +
                                     "\"requester\": {" +
                                         "\"reference\": \"Practitioner/"+iddokter+"\"," +

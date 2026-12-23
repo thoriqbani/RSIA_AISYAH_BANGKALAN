@@ -98,12 +98,12 @@ public class BPJSCekNoKartu {
                 umurumurSekarang=response.path("peserta").path("umur").path("umurSekarang").asText();
                 informasi="OK";
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }

@@ -646,7 +646,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabModeHasilPengujian.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeHasilPengujian.getRowCount()!=0){
             try{
@@ -903,10 +903,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     LTotal.setText(tabModeHasilPengujian.getRowCount()+"");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Sudah dilakukan verifikasi, tidak bisa dihapus...!");
+                fungsi.validasi.showMessage("Sudah dilakukan verifikasi, tidak bisa dihapus...!");
             }   
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data hasil pengujian...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data hasil pengujian...!!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -921,7 +921,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnVerifikasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnVerifikasiActionPerformed
         if(tbHasilPengujian.getSelectedRow()!= -1){
             if(tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),5).toString().equals("Sudah Diverifikasi")){
-                JOptionPane.showMessageDialog(null,"Sudah dilakukan verifikasi...!!!");
+                fungsi.validasi.showMessage("Sudah dilakukan verifikasi...!!!");
             }else{
                 if(ChkAccor.isSelected()==true){
                     NoPermintaan.setText(tbHasilPengujian.getValueAt(tbHasilPengujian.getSelectedRow(),1).toString());
@@ -940,11 +940,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         verifikasi();
                     }
                 }else if(ChkAccor.isSelected()==false){
-                    JOptionPane.showMessageDialog(null,"Silahkan tampilkan detail permintaan...!!!");
+                    fungsi.validasi.showMessage("Silahkan tampilkan detail permintaan...!!!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data hasil pengujian...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data hasil pengujian...!!!");
         }
     }//GEN-LAST:event_BtnVerifikasiActionPerformed
 
@@ -1002,7 +1002,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

@@ -1408,7 +1408,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
             if(TabPilihRawat.getSelectedIndex()==0){
                 if(TabRawatJalan.getSelectedIndex()==0){
                     if(tabMode.getRowCount()==0){            
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                        // BtnBatal.requestFocus();
                     }else if(tabMode.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1681,7 +1681,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     }   
                 }else if(TabRawatJalan.getSelectedIndex()==1){
                     if(tabMode2.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                         TCari.requestFocus();
                     }else if(tabMode2.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1893,7 +1893,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
             }else if(TabPilihRawat.getSelectedIndex()==1){
                 if(TabRawatInap.getSelectedIndex()==0){
                     if(tabMode3.getRowCount()==0){            
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                        // BtnBatal.requestFocus();
                     }else if(tabMode3.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2154,7 +2154,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     }   
                 }else if(TabRawatInap.getSelectedIndex()==1){
                     if(tabMode4.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                         TCari.requestFocus();
                     }else if(tabMode4.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2364,7 +2364,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     }
                 }else if(TabRawatInap.getSelectedIndex()==2){
                     if(tabMode5.getRowCount()==0){            
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                        // BtnBatal.requestFocus();
                     }else if(tabMode5.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2613,7 +2613,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     }   
                 }else if(TabRawatInap.getSelectedIndex()==3){
                     if(tabMode6.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                         TCari.requestFocus();
                     }else if(tabMode6.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -2823,7 +2823,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     }
                 }else if(TabRawatInap.getSelectedIndex()==4){
                     if(tabMode7.getRowCount()==0){            
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                        // BtnBatal.requestFocus();
                     }else if(tabMode7.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -3072,7 +3072,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                     }   
                 }else if(TabRawatInap.getSelectedIndex()==5){
                     if(tabMode8.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                         TCari.requestFocus();
                     }else if(tabMode8.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -3283,7 +3283,7 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                 }
             } 
         }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
         }       
 }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -3332,10 +3332,10 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             JOptionPane.showMessageDialog(rootPane,"Resep sudah tervalidasi ..!!");
@@ -3360,21 +3360,21 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode3.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             JOptionPane.showMessageDialog(rootPane,"Resep sudah tervalidasi ..!!");
@@ -3387,19 +3387,19 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(akses.getstok_obat_pasien()==true){
                     if(tabMode5.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan stok pasien yang mau divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan stok pasien yang mau divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             JOptionPane.showMessageDialog(rootPane,"Permintaan Stok Pasien sudah tervalidasi ..!!");
@@ -3412,19 +3412,19 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(akses.getresep_pulang()==true){
                     if(tabMode7.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan resep pulang yang mau divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan resep pulang yang mau divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             JOptionPane.showMessageDialog(rootPane,"Permintaan Resep Pulang sudah tervalidasi ..!!");
@@ -3437,11 +3437,11 @@ public class DlgDaftarPermintaanResep extends javax.swing.JDialog {
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
                 TCari.requestFocus();
             }      
         }            
@@ -3468,10 +3468,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau diubah..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau diubah..!!");
                 }else{
                     if(Status.equals("Sudah Terlayani")){
                         JOptionPane.showMessageDialog(rootPane,"Resep sudah tervalidasi ..!!");
@@ -3488,16 +3488,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }                    
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
                 }else{
                     if(Status.equals("Sudah Terlayani")){
                         JOptionPane.showMessageDialog(rootPane,"Resep sudah tervalidasi ..!!");
@@ -3529,14 +3529,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }                    
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(tabMode5.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan stok yang mau divalidasi..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan stok yang mau divalidasi..!!");
                 }else{
                     if(Status.equals("Sudah Terlayani")){
                         JOptionPane.showMessageDialog(rootPane,"Permintaan stok sudah tervalidasi ..!!");
@@ -3569,14 +3569,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }                    
                 }
             }else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(tabMode7.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan stok yang mau divalidasi..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan stok yang mau divalidasi..!!");
                 }else{
                     if(Status.equals("Sudah Terlayani")){
                         JOptionPane.showMessageDialog(rootPane,"Permintaan stok sudah tervalidasi ..!!");
@@ -3609,7 +3609,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }                    
                 }
             }else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep...!!!!");
                 TCari.requestFocus();
             }  
         }
@@ -3810,10 +3810,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(akses.getresep_dokter()==true){
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau dihapus..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau dihapus..!!");
                     }else{
                         if(akses.getkode().equals("Admin Utama")){
                             if(Sequel.meghapustf("resep_obat","no_resep",NoResep)==true){
@@ -3837,17 +3837,17 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(akses.getresep_dokter()==true){
                     if(tabMode3.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau dihapus..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau dihapus..!!");
                     }else{
                         if(akses.getkode().equals("Admin Utama")){
                             if(Sequel.meghapustf("resep_obat","no_resep",NoResep)==true){
@@ -3871,15 +3871,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(akses.getpermintaan_stok_obat_pasien()==true){
                     if(tabMode5.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan stok yang mau dihapus..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan stok yang mau dihapus..!!");
                     }else{
                         if(akses.getkode().equals("Admin Utama")){
                             if(Sequel.meghapustf("permintaan_stok_obat_pasien","no_permintaan",NoResep)==true){
@@ -3903,15 +3903,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }
                 }
             }else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(akses.getpermintaan_resep_pulang()==true){
                     if(tabMode7.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan stok yang mau dihapus..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan stok yang mau dihapus..!!");
                     }else{
                         if(akses.getkode().equals("Admin Utama")){
                             if(Sequel.meghapustf("permintaan_resep_pulang","no_permintaan",NoResep)==true){
@@ -3935,7 +3935,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }
                 }
             }else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulag...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulag...!!!!");
                 TCari.requestFocus();
             }   
         }
@@ -3990,25 +3990,25 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau diserahkan..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau diserahkan..!!");
                     }else{
                         Sequel.queryu("delete from antriapotek3");
                         Sequel.queryu("insert into antriapotek3 values('"+NoResep+"','1','"+NoRawat+"')");
                         Sequel.queryu("delete from bukti_penyerahan_resep_obat where no_resep='"+NoResep+"'");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
-            JOptionPane.showMessageDialog(null,"Maaf, Penyerahan resep hanya untuk rawat jalan..!!!!");
+            fungsi.validasi.showMessage("Maaf, Penyerahan resep hanya untuk rawat jalan..!!!!");
             TCari.requestFocus();
         }
     }//GEN-LAST:event_BtnPenyerahanActionPerformed
@@ -4058,10 +4058,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang sudah divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang sudah divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             if (pemberianobat == null || !pemberianobat.isDisplayable()) {
@@ -4090,25 +4090,25 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             }
                             pemberianobat.setVisible(true);
                         }else{
-                            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang sudah divalidasi..!!");
+                            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang sudah divalidasi..!!");
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode3.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang sudah divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang sudah divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             if (pemberianobat == null || !pemberianobat.isDisplayable()) {
@@ -4137,23 +4137,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             }
                             pemberianobat.setVisible(true);
                         }else{
-                            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang sudah divalidasi..!!");
+                            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang sudah divalidasi..!!");
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(akses.getstok_obat_pasien()==true){
                     if(tabMode5.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan stok pasien yang sudah divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan stok pasien yang sudah divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -4166,23 +4166,23 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             opname.setVisible(true);
                             this.setCursor(Cursor.getDefaultCursor());
                         }else{
-                            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang sudah divalidasi..!!");
+                            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang sudah divalidasi..!!");
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
                     TCari.requestFocus();
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(akses.getresep_pulang()==true){
                     if(tabMode7.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data permintaan resep pulang yang sudah divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data permintaan resep pulang yang sudah divalidasi..!!");
                     }else{
                         if(Status.equals("Sudah Terlayani")){
                             DlgResepPulang reseppulang=new DlgResepPulang(null,false);
@@ -4193,15 +4193,15 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             reseppulang.setLocationRelativeTo(internalFrame1);
                             reseppulang.setVisible(true);
                         }else {                           
-                            JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang sudah divalidasi..!!");               
+                            fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang sudah divalidasi..!!");               
                         }
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
                 TCari.requestFocus();
             }      
         }
@@ -4211,10 +4211,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (piutangjual == null || !piutangjual.isDisplayable()) {
                         piutangjual=new DlgPiutang(null,false);
@@ -4243,16 +4243,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     piutangjual.setVisible(true);
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (piutangjual == null || !piutangjual.isDisplayable()) {
                         piutangjual=new DlgPiutang(null,false);
@@ -4281,14 +4281,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     piutangjual.setVisible(true);
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(tabMode5.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (piutangjual == null || !piutangjual.isDisplayable()) {
                         piutangjual=new DlgPiutang(null,false);
@@ -4317,14 +4317,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     piutangjual.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(tabMode7.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (piutangjual == null || !piutangjual.isDisplayable()) {
                         piutangjual=new DlgPiutang(null,false);
@@ -4353,7 +4353,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     piutangjual.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
                 TCari.requestFocus();
             }      
         }
@@ -4363,10 +4363,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
                 }else{
                     if (konselingfamasi == null || !konselingfamasi.isDisplayable()) {
                         konselingfamasi=new RMKonselingFarmasi(null,false);
@@ -4395,16 +4395,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     konselingfamasi.setVisible(true);
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
                 }else{
                     if (konselingfamasi == null || !konselingfamasi.isDisplayable()) {
                         konselingfamasi=new RMKonselingFarmasi(null,false);
@@ -4433,14 +4433,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     konselingfamasi.setVisible(true);
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(tabMode5.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
                 }else{
                     if (konselingfamasi == null || !konselingfamasi.isDisplayable()) {
                         konselingfamasi=new RMKonselingFarmasi(null,false);
@@ -4469,13 +4469,13 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     konselingfamasi.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }      
         }
@@ -4486,10 +4486,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data..!!");
                     }else{
                         if (resume == null || !resume.isDisplayable()) {
                             resume=new RMRiwayatPerawatan(null,true);
@@ -4516,21 +4516,21 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         resume.setVisible(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(akses.getberi_obat()==true){
                     if(tabMode3.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data..!!");
                     }else{
                         if (resume == null || !resume.isDisplayable()) {
                             resume=new RMRiwayatPerawatan(null,true);
@@ -4557,19 +4557,19 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         resume.setVisible(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
                     TCari.requestFocus();
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(akses.getstok_obat_pasien()==true){
                     if(tabMode5.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data..!!");
                     }else{
                         if (resume == null || !resume.isDisplayable()) {
                             resume=new RMRiwayatPerawatan(null,true);
@@ -4596,19 +4596,19 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         resume.setVisible(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk melihat data yang sudah divalidasi...!!!!");
                     TCari.requestFocus();
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(akses.getresep_pulang()==true){
                     if(tabMode7.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                         TCari.requestFocus();
                     }else if(NoRawat.equals("")){
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data..!!");
                     }else{
                         if (resume == null || !resume.isDisplayable()) {
                             resume=new RMRiwayatPerawatan(null,true);
@@ -4635,11 +4635,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         resume.setVisible(true);
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
+                    fungsi.validasi.showMessage("Maaf, Anda tidak punya hak akses untuk mengvalidasi...!!!!");
                     TCari.requestFocus();
                 }
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
                 TCari.requestFocus();
             }      
         }
@@ -4649,10 +4649,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (pio == null || !pio.isDisplayable()) {
                         pio=new DlgPermintaanPelayananInformasiObat(null,false);
@@ -4681,16 +4681,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     pio.setVisible(true);
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (pio == null || !pio.isDisplayable()) {
                         pio=new DlgPermintaanPelayananInformasiObat(null,false);
@@ -4719,14 +4719,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     pio.setVisible(true);
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(tabMode5.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (pio == null || !pio.isDisplayable()) {
                         pio=new DlgPermintaanPelayananInformasiObat(null,false);
@@ -4755,14 +4755,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     pio.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(tabMode7.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     if (pio == null || !pio.isDisplayable()) {
                         pio=new DlgPermintaanPelayananInformasiObat(null,false);
@@ -4791,7 +4791,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     pio.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
                 TCari.requestFocus();
             }      
         }
@@ -4801,10 +4801,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien terlebih dahulu..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien terlebih dahulu..!!");
                 }else{
                     if (datasep == null || !datasep.isDisplayable()) {
                         datasep=new BPJSDataSEP(null,false);
@@ -4832,11 +4832,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     datasep.setVisible(true);
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, hanya untuk rawat jalan kebutuhan klaim 23 hari...!!!!");
+                fungsi.validasi.showMessage("Maaf, hanya untuk rawat jalan kebutuhan klaim 23 hari...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
-            JOptionPane.showMessageDialog(null,"Maaf, hanya untuk rawat jalan kebutuhan klaim obat Apotek Online BPJS...!!!!");     
+            fungsi.validasi.showMessage("Maaf, hanya untuk rawat jalan kebutuhan klaim obat Apotek Online BPJS...!!!!");     
         }
     }//GEN-LAST:event_BtnSEPBPJSActionPerformed
 
@@ -4844,10 +4844,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien terlebih dahulu..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien terlebih dahulu..!!");
                 }else{
                     if(Status.equals("Sudah Terlayani")){
                         try {
@@ -4879,7 +4879,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     }
                                     apol.setVisible(true);
                                 }else{
-                                    JOptionPane.showMessageDialog(null,"Maaf, data SEP tidak ditemukan...!!!!");
+                                    fungsi.validasi.showMessage("Maaf, data SEP tidak ditemukan...!!!!");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notifikasi : "+e);
@@ -4895,20 +4895,20 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             System.out.println("Notifikasi : "+e);
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang sudah divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang sudah divalidasi..!!");
                     }
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, hanya untuk rawat jalan kebutuhan klaim obat Apotek Online BPJS...!!!!");
+                fungsi.validasi.showMessage("Maaf, hanya untuk rawat jalan kebutuhan klaim obat Apotek Online BPJS...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data resep dokter yang mau divalidasi..!!");
                 }else{
                     if(Status.equals("Sudah Terlayani")){
                         try {
@@ -4940,7 +4940,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                                     }
                                     apol.setVisible(true);
                                 }else{
-                                    JOptionPane.showMessageDialog(null,"Maaf, data SEP tidak ditemukan...!!!!");
+                                    fungsi.validasi.showMessage("Maaf, data SEP tidak ditemukan...!!!!");
                                 }
                             } catch (Exception e) {
                                 System.out.println("Notifikasi : "+e);
@@ -4956,11 +4956,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                             System.out.println("Notifikasi : "+e);
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data yang sudah divalidasi..!!");
+                        fungsi.validasi.showMessage("Maaf, Silahkan pilih data yang sudah divalidasi..!!");
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,"Maaf, hanya untuk rawat inap kebutuhan klaim obat Apotek Online BPJS...!!!!");
+                fungsi.validasi.showMessage("Maaf, hanya untuk rawat inap kebutuhan klaim obat Apotek Online BPJS...!!!!");
                 TCari.requestFocus();
             }    
         }
@@ -4970,10 +4970,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
                 }else{
                     if (resepluar == null || !resepluar.isDisplayable()) {
                         resepluar=new InventoryResepLuar(null,false);
@@ -5001,16 +5001,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     resepluar.setVisible(true);
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
                 }else{
                     if (resepluar == null || !resepluar.isDisplayable()) {
                         resepluar=new InventoryResepLuar(null,false);
@@ -5038,14 +5038,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     resepluar.setVisible(true);
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(tabMode5.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
                 }else{
                     if (resepluar == null || !resepluar.isDisplayable()) {
                         resepluar=new InventoryResepLuar(null,false);
@@ -5073,14 +5073,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     resepluar.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Stok...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Stok...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
                 if(tabMode7.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dibuatkan resep luar..!!");
                 }else{
                     if (resepluar == null || !resepluar.isDisplayable()) {
                         resepluar=new InventoryResepLuar(null,false);
@@ -5108,7 +5108,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     resepluar.setVisible(true);
                 }
             }else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Permintaan Resep Pulang...!!!!");
                 TCari.requestFocus();
             }      
         }
@@ -5118,10 +5118,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
          if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                     Sequel.queryu("delete from temporary_resep where temp37='"+akses.getalamatip()+"'");
@@ -5228,16 +5228,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dimasukkan piutang..!!");
                 }else{
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                     Sequel.queryu("delete from temporary_resep where temp37='"+akses.getalamatip()+"'");
@@ -5344,10 +5344,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     this.setCursor(Cursor.getDefaultCursor());
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka daftar resep Rawat Jalan/Rawat Inap...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka daftar resep Rawat Jalan/Rawat Inap...!!!!");
                 TCari.requestFocus();
             }    
         }
@@ -5357,10 +5357,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabPilihRawat.getSelectedIndex()==0){
             if(TabRawatJalan.getSelectedIndex()==0){
                 if(tabMode.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
                 }else{
                     if (telaahresep == null || !telaahresep.isDisplayable()) {
                         telaahresep=new InventoryTelaahResep(null,false);
@@ -5389,16 +5389,16 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     telaahresep.setVisible(true);
                 }
             }else if(TabRawatJalan.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }
         }else if(TabPilihRawat.getSelectedIndex()==1){
             if(TabRawatInap.getSelectedIndex()==0){
                 if(tabMode3.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
                 }else{
                     if (telaahresep == null || !telaahresep.isDisplayable()) {
                         telaahresep=new InventoryTelaahResep(null,false);
@@ -5427,14 +5427,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     telaahresep.setVisible(true);
                 }
             }else if(TabRawatInap.getSelectedIndex()==1){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==2){
                 if(tabMode5.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                     TCari.requestFocus();
                 }else if(NoRawat.equals("")){
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan pilih data pasien yang mau dilakukan konseling..!!");
                 }else{
                     if (telaahresep == null || !telaahresep.isDisplayable()) {
                         telaahresep=new InventoryTelaahResep(null,false);
@@ -5463,13 +5463,13 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     telaahresep.setVisible(true);
                 }
             } else if(TabRawatInap.getSelectedIndex()==3){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }else if(TabRawatInap.getSelectedIndex()==4){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             } else if(TabRawatInap.getSelectedIndex()==5){
-                JOptionPane.showMessageDialog(null,"Maaf, silahkan buka Daftar Resep...!!!!");
+                fungsi.validasi.showMessage("Maaf, silahkan buka Daftar Resep...!!!!");
                 TCari.requestFocus();
             }      
         }

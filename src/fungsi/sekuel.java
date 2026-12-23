@@ -79,7 +79,7 @@ public final class sekuel {
                 ps.executeUpdate();
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);            
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
+                validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
             }finally{
                 if(ps != null){
                     ps.close();
@@ -122,7 +122,7 @@ public final class sekuel {
             return true;           
         } catch (Exception e) {
             System.out.println("Notifikasi : "+e); 
-            JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
+            validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
             return false;
         }            
     }
@@ -203,7 +203,7 @@ public final class sekuel {
                 
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);            
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
+                validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
             }finally{
                 if(ps != null){
                     ps.close();
@@ -301,9 +301,9 @@ public final class sekuel {
         }catch(Exception e){
             System.out.println("Notifikasi : "+e);  
             if(e.toString().contains("Duplicate")){
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
+                validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
             }else{
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Ada kesalahan Query...!");
+                validasi.showMessage("Maaf, gagal menyimpan data. Ada kesalahan Query...!");
             }
             return false;
         }
@@ -551,7 +551,7 @@ public final class sekuel {
             }            
             ps.executeUpdate();
             
-            JOptionPane.showMessageDialog(null,"Proses simpan berhasil..!!");
+            validasi.showMessage("Proses simpan berhasil..!!");
             if(ps != null){
                 ps.close();
             } 
@@ -571,7 +571,7 @@ public final class sekuel {
                 } 
                 ps.executeUpdate();   
                 
-                JOptionPane.showMessageDialog(null,"Proses simpan berhasil..!!");
+                validasi.showMessage("Proses simpan berhasil..!!");
                 if(ps != null){
                     ps.close();
                 } 
@@ -685,7 +685,7 @@ public final class sekuel {
                 ps.executeUpdate();
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
+                validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
             }finally{
                 if(ps != null){
                     ps.close();
@@ -706,7 +706,7 @@ public final class sekuel {
                 ps.executeUpdate();
             }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
+                validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada "+sama+" yang sama dimasukkan sebelumnya...!");
             }finally{
                 if(ps != null){
                     ps.close();
@@ -726,7 +726,7 @@ public final class sekuel {
                 ps.executeUpdate(); 
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
+                validasi.showMessage("Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -749,7 +749,7 @@ public final class sekuel {
              }catch(Exception e){
                 bool=false;
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
+                validasi.showMessage("Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -775,7 +775,7 @@ public final class sekuel {
              }catch(Exception e){
                 bool=false;
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
+                validasi.showMessage("Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -798,7 +798,7 @@ public final class sekuel {
                 ps.executeUpdate(); 
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
+                validasi.showMessage("Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -816,10 +816,10 @@ public final class sekuel {
             try{       
                 ps.setString(1,nilai_field);
                 ps.executeUpdate(); 
-                JOptionPane.showMessageDialog(null,"Proses hapus berhasil...!!!!");
+                validasi.showMessage("Proses hapus berhasil...!!!!");
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
+                validasi.showMessage("Maaf, data gagal dihapus. Kemungkinan data tersebut masih dipakai di table lain...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -857,7 +857,7 @@ public final class sekuel {
                 ps.executeUpdate();       
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal Mengedit. Mungkin kode sudah digunakan sebelumnya...!!!!");
+                validasi.showMessage("Maaf, Gagal Mengedit. Mungkin kode sudah digunakan sebelumnya...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -879,7 +879,7 @@ public final class sekuel {
              }catch(Exception e){
                 bool=false;
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal Mengedit. Mungkin kode sudah digunakan sebelumnya...!!!!");
+                validasi.showMessage("Maaf, Gagal Mengedit. Mungkin kode sudah digunakan sebelumnya...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -903,7 +903,7 @@ public final class sekuel {
                 ps.executeUpdate();       
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
+                validasi.showMessage("Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -930,10 +930,10 @@ public final class sekuel {
                     ps.setString(angka,a[angka-1]);
                 } 
                 ps.executeUpdate();   
-                JOptionPane.showMessageDialog(null,"Proses edit berhasil...!!!!");
+                validasi.showMessage("Proses edit berhasil...!!!!");
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Periksa kembali data...!!!!");
+                validasi.showMessage("Maaf, Gagal mengedit. Periksa kembali data...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -989,7 +989,7 @@ public final class sekuel {
                 ps.executeUpdate();       
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
+                validasi.showMessage("Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1021,7 +1021,7 @@ public final class sekuel {
              }catch(Exception e){
                 bool=false;
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
+                validasi.showMessage("Maaf, Gagal Mengedit. Periksa kembali data...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1081,7 +1081,7 @@ public final class sekuel {
                 ps.executeUpdate();
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang mau anda edit...\n Klik data pada table untuk memilih...!!!!");
+                validasi.showMessage("Maaf, Pilih dulu data yang mau anda edit...\n Klik data pada table untuk memilih...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1099,7 +1099,7 @@ public final class sekuel {
                 ps.executeQuery();
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                validasi.showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1118,7 +1118,7 @@ public final class sekuel {
                 ps.executeUpdate(); 
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                validasi.showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1141,7 +1141,7 @@ public final class sekuel {
              }catch(Exception e){
                 bool=false;
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");                
+                validasi.showMessage("Maaf, Query tidak bisa dijalankan...!!!!");                
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1186,7 +1186,7 @@ public final class sekuel {
                 ps.executeUpdate();
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                validasi.showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(ps != null){
                     ps.close();
@@ -1353,7 +1353,7 @@ public final class sekuel {
             connect.rollback();
         } catch (Exception e) {
             System.out.println("Notif : "+e);
-            JOptionPane.showMessageDialog(null,"Gagal melakukan rollback..!");
+            validasi.showMessage("Gagal melakukan rollback..!");
         }
     }
     
@@ -1455,7 +1455,7 @@ public final class sekuel {
             bedawaktu = (kegiatan.getTime()-waktumulai.getTime())/1000;
             if(bedawaktu<0){
                 bool=false;
-                JOptionPane.showMessageDialog(null,"Maaf, jam input data / perubahan data minimal di jam "+tanggalregistrasi+" !");
+                validasi.showMessage("Maaf, jam input data / perubahan data minimal di jam "+tanggalregistrasi+" !");
             }else{
                 bool=true;
             }
@@ -1474,7 +1474,7 @@ public final class sekuel {
             bedawaktu = (kegiatan.getTime()-waktumulai.getTime())/1000;
             if(bedawaktu>172800){
                 bool=false;
-                JOptionPane.showMessageDialog(null,"Maaf, perubahan data / penghapusan data tidak boleh lebih dari 2 x 24 jam !");
+                validasi.showMessage("Maaf, perubahan data / penghapusan data tidak boleh lebih dari 2 x 24 jam !");
             }else{
                 bool=true;
             }

@@ -365,7 +365,7 @@ public final class ApotekBPJSResepObat extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -643,7 +643,7 @@ public final class ApotekBPJSResepObat extends javax.swing.JDialog {
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -915,7 +915,7 @@ public final class ApotekBPJSResepObat extends javax.swing.JDialog {
                         }
                     }
                 }else {
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());                
                 } 
             }     
         } catch (Exception ex) {
@@ -989,12 +989,12 @@ public final class ApotekBPJSResepObat extends javax.swing.JDialog {
             if(nameNode.path("code").asText().equals("200")){
                 tabMode.removeRow(tbKamar.getSelectedRow());
             }else{
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                fungsi.validasi.showMessage(nameNode.path("message").asText());
             }
         } catch (Exception e) {   
             System.out.println("Notif : "+e);
             if(e.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }

@@ -6,10 +6,13 @@
 package fungsi;
 
 
+import java.awt.Component;
 import java.awt.Desktop;
 import java.awt.Dialog.ModalExclusionType;
 import java.awt.Dimension;
+import java.awt.KeyboardFocusManager;
 import java.awt.Toolkit;
+import java.awt.Window;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -26,6 +29,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Map;
 import java.util.Properties;
+import javax.swing.Icon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -34,6 +38,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import jxl.Workbook;
 import jxl.write.Label;
@@ -168,7 +173,7 @@ public final class validasi {
                 teks.setText(strAwal+s1+s);
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(rs != null){
                     rs.close();
@@ -201,7 +206,7 @@ public final class validasi {
                 teks.setText((strAwal+s1+s).substring(4,6)+(strAwal+s1+s).substring(2,4)+(strAwal+s1+s).substring(0,2));
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(rs != null){
                     rs.close();
@@ -234,7 +239,7 @@ public final class validasi {
                 teks.setText((strAwal+s1+s).substring(2,4)+(strAwal+s1+s).substring(0,2)+(strAwal+s1+s).substring(4,6));
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(rs != null){
                     rs.close();
@@ -267,7 +272,7 @@ public final class validasi {
                 teks.setText(s1+s+strAwal);
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(rs != null){
                     rs.close();
@@ -312,7 +317,7 @@ public final class validasi {
                 auto=strAwal+s1+s;             
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(rs != null){
                     rs.close();
@@ -348,7 +353,7 @@ public final class validasi {
                 auto=strAwal+s1+s;
              }catch(Exception e){
                 System.out.println("Notifikasi : "+e);
-                JOptionPane.showMessageDialog(null,"Maaf, Query tidak bisa dijalankan...!!!!");
+                showMessage("Maaf, Query tidak bisa dijalankan...!!!!");
              }finally{
                 if(rs != null){
                     rs.close();
@@ -367,10 +372,10 @@ public final class validasi {
 
     public void editTable(DefaultTableModel tabMode,String table,String field_acuan,JTextField nilai_field,String update) {
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.getText().trim().equals("")){            
             sek.mengedit(table,field_acuan+"='"+nilai_field.getText()+"'", update);                 
         }
@@ -380,11 +385,11 @@ public final class validasi {
         status=true;
         if(tabMode.getRowCount()==0){
             status=false;
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getText().trim().equals("")){
             status=false;
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.getText().trim().equals("")){            
             status=sek.mengedittf(table,field_acuan+"='"+nilai_field.getText()+"'", update);                 
         }
@@ -393,7 +398,7 @@ public final class validasi {
     
     public void editTable(String table,String field_acuan,JTextField nilai_field,String update) {
         if(nilai_field.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.getText().trim().equals("")){            
             sek.mengedit(table,field_acuan+"='"+nilai_field.getText()+"'", update);                 
         }
@@ -401,9 +406,9 @@ public final class validasi {
     
     public void editTable(DefaultTableModel tabMode,String table,String field_acuan,String nilai_field,String update,int i, String[] a) {
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
         }else if(nilai_field.trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.trim().equals("")){            
             sek.mengedit(table,field_acuan+"="+nilai_field, update,i,a);                 
         }
@@ -413,10 +418,10 @@ public final class validasi {
         status=true;
         if(tabMode.getRowCount()==0){
             status=false;
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
         }else if(nilai_field.trim().equals("")){
             status=false;
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.trim().equals("")){            
             status=sek.mengedittf(table,field_acuan+"="+nilai_field, update,i,a);                 
         }
@@ -425,10 +430,10 @@ public final class validasi {
 
     public void editTable(DefaultTableModel tabMode,String table,String field_acuan,JComboBox nilai_field,String update) {
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getSelectedItem().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(nilai_field.getSelectedItem()!=""){            
             sek.mengedit(table,field_acuan+"='"+nilai_field.getSelectedItem()+"'", update);            
             
@@ -437,10 +442,10 @@ public final class validasi {
 
     public void editTable(DefaultTableModel tabMode,String table,String field_acuan,JLabel nilai_field,String update) {
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal mengedit. Pilih dulu data yang mau diedit.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.getText().trim().equals("")){            
             sek.mengedit(table,field_acuan+"='"+nilai_field.getText()+"'", update);            
             
@@ -473,10 +478,10 @@ public final class validasi {
 
     public void hapusTable(DefaultTableModel tabMode,JTextField nilai_field,String table,String field) {
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.getText().trim().equals("")){            
             sek.meghapus(table,field,nilai_field.getText());   
         }
@@ -486,11 +491,11 @@ public final class validasi {
         status=true;
         if(tabMode.getRowCount()==0){
             status=false;
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getText().trim().equals("")){
             status=false;
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nilai_field.getText().trim().equals("")){            
             status=sek.meghapustf(table,field,nilai_field.getText());   
         }
@@ -499,10 +504,10 @@ public final class validasi {
 
     public void hapusTable(DefaultTableModel tabMode,JComboBox nilai_field,String table,String field) {
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            showMessage("Maaf, data sudah habis...!!!!");
             nilai_field.requestFocus();
         }else if(nilai_field.getSelectedItem().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(nilai_field.getSelectedItem()!=""){            
             String data=nilai_field.getSelectedItem().toString();
             sek.meghapus(table,field,data);     
@@ -651,7 +656,7 @@ public final class validasi {
                     jasperViewer.setVisible(true);
                 } catch (Exception rptexcpt) {
                     System.out.println("Report Can't view because : " + rptexcpt);
-                    JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                    showMessage("Report Can't view because : "+ rptexcpt);
                 }
             }
         } catch (Exception e) {
@@ -691,7 +696,7 @@ public final class validasi {
                     Desktop.getDesktop().open(f);
                 } catch (Exception rptexcpt) {
                     System.out.println("Report Can't view because : " + rptexcpt);
-                    JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                    showMessage("Report Can't view because : "+ rptexcpt);
                 }
             }
         } catch (Exception e) {
@@ -730,7 +735,7 @@ public final class validasi {
                     JasperExportManager.exportReportToPdfFile(jasperPrint,"./"+reportDirName+"/"+reportName.replaceAll("jasper","pdf"));
                 } catch (Exception rptexcpt) {
                     System.out.println("Report Can't view because : " + rptexcpt);
-                    JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                    showMessage("Report Can't view because : "+ rptexcpt);
                 }
             }
         } catch (Exception e) {
@@ -776,7 +781,7 @@ public final class validasi {
                     jasperViewer.setVisible(true);
                 } catch (Exception rptexcpt) {
                     System.out.println("Report Can't view because : " + rptexcpt);
-                    JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                    showMessage("Report Can't view because : "+ rptexcpt);
                 }
             }
         } catch (Exception e) {
@@ -823,7 +828,7 @@ public final class validasi {
                 jasperViewer.setVisible(true);
             } catch (Exception rptexcpt) {
                 System.out.println("Report Can't view because : " + rptexcpt);
-                JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                showMessage("Report Can't view because : "+ rptexcpt);
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -870,7 +875,7 @@ public final class validasi {
                 Desktop.getDesktop().open(f);
             } catch (Exception rptexcpt) {
                 System.out.println("Report Can't view because : " + rptexcpt);
-                JOptionPane.showMessageDialog(null,"Report Can't view because : "+ rptexcpt);
+                showMessage("Report Can't view because : "+ rptexcpt);
             } finally{
                 if(rs!=null){
                     rs.close();
@@ -1390,18 +1395,65 @@ public final class validasi {
         return s;
     }
     
+    public static Window getActiveWindow() {
+        KeyboardFocusManager kfm = KeyboardFocusManager.getCurrentKeyboardFocusManager();
+        Window w = kfm.getActiveWindow();
+        if (w != null && w.isShowing()) {
+            return w;
+        }
+        w = kfm.getFocusedWindow();
+        return (w != null && w.isShowing()) ? w : null;
+    }
+
+    private static void bringToFrontLater(Window w) {
+        if (w != null && w.isShowing()) {
+            SwingUtilities.invokeLater(() -> {
+                if (w.isShowing()) {
+                    w.toFront();
+                }
+            });
+        }
+    }
+
+    public static void showMessage(Object message) {
+        Window w = getActiveWindow();
+        JOptionPane.showMessageDialog(w, message);
+        bringToFrontLater(w);
+    }
+
+    public static void showMessage(Object message, String title, int messageType) {
+        Window w = getActiveWindow();
+        JOptionPane.showMessageDialog(w, message, title, messageType);
+        bringToFrontLater(w);
+    }
+
+    public static void showMessage(Object message, String title, int messageType, Icon icon) {
+        Window w = getActiveWindow();
+        JOptionPane.showMessageDialog(w, message, title, messageType, icon);
+        bringToFrontLater(w);
+    }
+
+    static void showMessage(Component comp, Object message) {
+        Window w = comp != null ? SwingUtilities.getWindowAncestor(comp) : null;
+        if (w == null || !w.isShowing()) {
+            w = getActiveWindow();
+        }
+        JOptionPane.showMessageDialog(w, message);
+        bringToFrontLater(w);
+    }
+
     public void textKosong(JTextField teks,String pesan){
-        JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
+        showMessage(teks,"Maaf, "+pesan+" tidak boleh kosong...!!!");
         teks.requestFocus();
     }
 
     public void textKosong(JTextArea teks,String pesan){
-        JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
+        showMessage(teks,"Maaf, "+pesan+" tidak boleh kosong...!!!");
         teks.requestFocus();
     }
     
     public void textKosong(JButton teks,String pesan){
-        JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
+        showMessage(teks,"Maaf, "+pesan+" tidak boleh kosong...!!!");
         teks.requestFocus();
     }
 
@@ -1410,7 +1462,7 @@ public final class validasi {
     }
 
     public void textKosong(JComboBox teks, String pesan) {
-        JOptionPane.showMessageDialog(null,"Maaf, "+pesan+" tidak boleh kosong...!!!");
+        showMessage(teks,"Maaf, "+pesan+" tidak boleh kosong...!!!");
         teks.requestFocus();
     }
     

@@ -259,7 +259,7 @@ public final class BPJSCekDetailSEP2 extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -453,7 +453,7 @@ public final class BPJSCekDetailSEP2 extends javax.swing.JDialog {
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(SEP.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"No.SEP masih ksong..!!!");
+            fungsi.validasi.showMessage("No.SEP masih ksong..!!!");
         }else{
             runBackground(() ->tampil(SEP.getText()));
         }
@@ -613,7 +613,7 @@ public final class BPJSCekDetailSEP2 extends javax.swing.JDialog {
                     "","   Nomor Surat",": "+response.path("kontrol").path("noSurat").asText()
                 });
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);

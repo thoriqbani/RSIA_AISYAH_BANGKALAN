@@ -319,10 +319,10 @@ public class DlgPenyakitPd3i extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             kdpenyakit.requestFocus();
         }else if(nmpenyakit.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! nmpenyakit.getText().trim().equals("")){
             Sequel.queryu("delete from penyakit_pd3i where kd_penyakit='"+kdpenyakit.getText()+"'");
             runBackground(() ->tampil());
@@ -340,7 +340,7 @@ public class DlgPenyakitPd3i extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data admin tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data admin tidak boleh kosong ...!!!!");
             kdpenyakit.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

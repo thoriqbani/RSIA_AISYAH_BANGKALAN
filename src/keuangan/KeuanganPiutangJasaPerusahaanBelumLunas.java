@@ -497,7 +497,7 @@ public final class KeuanganPiutangJasaPerusahaanBelumLunas extends javax.swing.J
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -805,7 +805,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
 private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDetailPiutangActionPerformed
      if(tabMode.getRowCount()==0){
-        JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+        fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         TCari.requestFocus();
     }else{
          if(tbBangsal.getSelectedRow()!= -1){
@@ -818,7 +818,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             form.setVisible(true);
             this.setCursor(Cursor.getDefaultCursor());
          }else{
-             JOptionPane.showMessageDialog(null,"Silahkan pilih data terlebih dahulu...!!");
+             fungsi.validasi.showMessage("Silahkan pilih data terlebih dahulu...!!");
          }                   
     } 
 }//GEN-LAST:event_MnDetailPiutangActionPerformed
@@ -826,9 +826,9 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
     private void BtnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBayarActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
         }else if(total<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih piutang yang mau dibayar..!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih piutang yang mau dibayar..!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             Sequel.AutoComitFalse();
@@ -859,7 +859,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             for(i=0;i<row;i++){  
                 if(tabMode.getValueAt(i,0).toString().equals("true")){
                     if(Double.parseDouble(tabMode.getValueAt(i,8).toString())<0){
-                        JOptionPane.showMessageDialog(null,"Nilai pelunasan lebih besar dari sisa piutang...!!");
+                        fungsi.validasi.showMessage("Nilai pelunasan lebih besar dari sisa piutang...!!");
                         tbBangsal.setValueAt(false,i,0);
                         sukses=false;
                     }else{
@@ -893,7 +893,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                 Sequel.Commit();
             }else{
                 sukses=false;
-                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                 Sequel.RollBack();
             }
             Sequel.AutoComitTrue();
@@ -1115,7 +1115,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             if(tbBangsal.getSelectedRow()!= -1){
                 if(tbBangsal.getValueAt(tbBangsal.getSelectedRow(),0).toString().equals("true")){
                     if(Double.parseDouble(tabMode.getValueAt(tbBangsal.getSelectedRow(),8).toString())<0){
-                        JOptionPane.showMessageDialog(null,"Nilai pelunasan lebih besar dari sisa piutang...!!");
+                        fungsi.validasi.showMessage("Nilai pelunasan lebih besar dari sisa piutang...!!");
                        tbBangsal.setValueAt(false,tbBangsal.getSelectedRow(),0);
                     }else{
                         tbBangsal.setValueAt(
@@ -1148,7 +1148,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             if(pilih!= -1){
                 if(tbBangsal.getValueAt(pilih,0).toString().equals("true")){
                     if(Double.parseDouble(tabMode.getValueAt(pilih,8).toString())<0){
-                        JOptionPane.showMessageDialog(null,"Nilai pelunasan lebih besar dari sisa piutang...!!");
+                        fungsi.validasi.showMessage("Nilai pelunasan lebih besar dari sisa piutang...!!");
                        tbBangsal.setValueAt(false,pilih,0);
                     }else{
                         tbBangsal.setValueAt(

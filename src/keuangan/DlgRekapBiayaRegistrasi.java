@@ -557,7 +557,7 @@ public final class DlgRekapBiayaRegistrasi extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(nmpenjab.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih cara bayar/jenis bayar terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih cara bayar/jenis bayar terlebih dahulu");
         }else{
             runBackground(() ->tampil());
         }

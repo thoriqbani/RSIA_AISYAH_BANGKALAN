@@ -852,7 +852,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         if(TabData.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModePenugasan.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModePenugasan.getRowCount()!=0){
                 try{
@@ -1090,7 +1090,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(TabData.getSelectedIndex()==1){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabModeRekapPenugasan.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabModeRekapPenugasan.getRowCount()!=0){
                 try{
@@ -1524,14 +1524,14 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         form.setVisible(true);
                         this.setCursor(Cursor.getDefaultCursor());
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hasil hanya bisa dikeluarkan oleh analis yang ditugaskan..!!");
+                        fungsi.validasi.showMessage("Hasil hanya bisa dikeluarkan oleh analis yang ditugaskan..!!");
                     }
                 }
             }else if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan detail penugasan...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan detail penugasan...!!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data penugasan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data penugasan...!!!");
         }
     }//GEN-LAST:event_ppHasilPengujianActionPerformed
 
@@ -1589,7 +1589,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data penugasan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data penugasan...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
@@ -1600,7 +1600,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void ppSuratPenugasanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppSuratPenugasanActionPerformed
         if(tbPenugasan.getSelectedRow()!= -1){
             if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail penugasan terlebih dahulu...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan data detail penugasan terlebih dahulu...!!!");
             }else{
                 if(tbDetailPenugasan.getRowCount()!=0){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1632,11 +1632,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     Valid.MyReport("rptPenugasanPengujianSampelLaboratKesling.jasper","report","::[ Penugasan Pengujian Sampel Laborat Kesehatan Lingkungan ]::",param);       
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail penugasan terlebih dahulu...!!!");
+                    fungsi.validasi.showMessage("Silahkan tampilkan data detail penugasan terlebih dahulu...!!!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data penugasan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data penugasan...!!!");
         }
     }//GEN-LAST:event_ppSuratPenugasanActionPerformed
 
@@ -1652,10 +1652,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         LTotal.setText(tabModePenugasan.getRowCount()+"");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Sudah keluar hasil, tidak bisa dihapus...!");
+                    fungsi.validasi.showMessage("Sudah keluar hasil, tidak bisa dihapus...!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data penugasan...!!!");
+                fungsi.validasi.showMessage("Silahkan pilih data penugasan...!!!");
             }
         }else if(TabData.getSelectedIndex()==1){
             if(tbRekapPenugasan.getSelectedRow()!= -1){
@@ -1665,10 +1665,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                         LTotal.setText(tabModeRekapPenugasan.getRowCount()+"");
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Sudah keluar hasil, tidak bisa dihapus...!");
+                    fungsi.validasi.showMessage("Sudah keluar hasil, tidak bisa dihapus...!");
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih data rekap penugasan...!!!");
+                fungsi.validasi.showMessage("Silahkan pilih data rekap penugasan...!!!");
             }
         }
     }//GEN-LAST:event_BtnHapusActionPerformed

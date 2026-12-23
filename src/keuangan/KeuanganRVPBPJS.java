@@ -717,7 +717,7 @@ public final class KeuanganRVPBPJS extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1461,7 +1461,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
 
 private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDetailPiutangActionPerformed
      if(tabMode.getRowCount()==0){
-        JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+        fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         TCari.requestFocus();
     }else{
          if(tbBangsal.getSelectedRow()!= -1){
@@ -1489,16 +1489,16 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             }
             this.setCursor(Cursor.getDefaultCursor());
          }else{
-             JOptionPane.showMessageDialog(null,"Silahkan pilih data terlebih dahulu...!!");
+             fungsi.validasi.showMessage("Silahkan pilih data terlebih dahulu...!!");
          }                   
     } 
 }//GEN-LAST:event_MnDetailPiutangActionPerformed
 
     private void BtnBayarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBayarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis..!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis..!!!!");
         }else if(total<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih piutang yang mau dibayar..!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih piutang yang mau dibayar..!!!!");
             TCari.requestFocus();
         }else if(NmPetugas.getText().trim().equals("")){
             Valid.textKosong(KdPetugas,"Petugas");
@@ -1528,7 +1528,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             }
 
             if(koderekening.equals("")){
-                JOptionPane.showMessageDialog(null,"Kode akun bayar tidak ditemukan, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                fungsi.validasi.showMessage("Kode akun bayar tidak ditemukan, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
             }else{
                 row=tabMode.getRowCount();
                 for(i=0;i<row;i++){  
@@ -2758,7 +2758,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                             if(sukses==true){
                                 Sequel.Commit();
                             }else{
-                                JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi No.Rawat "+notagihan+" dibatalkan...!!");
+                                fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi No.Rawat "+notagihan+" dibatalkan...!!");
                                 Sequel.RollBack();
                             }
                             Sequel.AutoComitTrue();
@@ -4828,7 +4828,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                         tbBangsal.setValueAt(0,pilih,13);
                     } 
                 }else{
-                    JOptionPane.showMessageDialog(null,"Ditemukan perbedaan Total Biaya pada closing billing,\nsilahkan cek data billing dengan Hapus Nota Salah... !!! ");
+                    fungsi.validasi.showMessage("Ditemukan perbedaan Total Biaya pada closing billing,\nsilahkan cek data billing dengan Hapus Nota Salah... !!! ");
                     tbBangsal.setValueAt(false,pilih,0);
                     tbBangsal.setValueAt(null,pilih,10);
                     tbBangsal.setValueAt(0,pilih,11);

@@ -423,7 +423,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
         if(ceksukses==false){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 BtnKeluar.requestFocus();
             }else if(tabMode.getRowCount()!=0){
                 try{
@@ -688,7 +688,7 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -753,16 +753,16 @@ public final class PCRAICRARekapStatusProyek extends javax.swing.JDialog {
             panggilRiwayat();
         }else{
             ChkAccor.setVisible(false);
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data proyek yang mau ditampilkan riwayatnya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data proyek yang mau ditampilkan riwayatnya...!!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 
     private void MnLaporanProyekActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnLaporanProyekActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TCari.requestFocus();
         }else if(tbObat.getSelectedRow()== -1){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data proyek terlebih dahulu...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data proyek terlebih dahulu...!!!!");
             tbObat.requestFocus();
         }else{
             if(ChkAccor.isSelected()==false){

@@ -547,12 +547,12 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(nmke.getText().trim().equals("")||kdke.getText().trim().equals("")){
             Valid.textKosong(kdke,"Stok Tujuan");
         }else if(kdke.getText().trim().equals(kddari.getText().trim())){
-            JOptionPane.showMessageDialog(null,"Dari dan Ke harus beda...!!!");
+            fungsi.validasi.showMessage("Dari dan Ke harus beda...!!!");
             kdke.requestFocus();
         }else if(aktifkanbatch.equals("yes")&&(row>0)){
             Valid.textKosong(TCari,"No.Batch/No.Faktur");
         }else if(index<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan jumlah mutasi...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan masukkan jumlah mutasi...!!!!");
             tbDokter.requestFocus();
         }else if(Keterangan.getText().trim().equals("")){
             Valid.textKosong(Keterangan,"Keterangan");
@@ -605,7 +605,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     }
                     nomorpermintaan="";
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 } 
                 Sequel.AutoComitTrue();
@@ -679,7 +679,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 
     private void btnDariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDariActionPerformed
         if(index>0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan bersihkan jumlah jika ingin mengganti lokasi depo...!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan bersihkan jumlah jika ingin mengganti lokasi depo...!!!");
             tbDokter.requestFocus();
         }else{
             if (lokasidepo == null || !lokasidepo.isDisplayable()) {
@@ -721,7 +721,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
 
     private void btnKeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKeActionPerformed
         if(index>0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan bersihkan jumlah jika ingin mengganti lokasi depo...!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan bersihkan jumlah jika ingin mengganti lokasi depo...!!!");
             tbDokter.requestFocus();
         }else{
             if (lokasidepo == null || !lokasidepo.isDisplayable()) {
@@ -1033,7 +1033,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                 tbDokter.setValueAt(stok_asal,tbDokter.getSelectedRow(),6);
                 tbDokter.setValueAt(stok_tujuan,tbDokter.getSelectedRow(),7);
                 if(Double.parseDouble(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString())>stok_asal){
-                    JOptionPane.showMessageDialog(null,"Eiiitsss, stok tidak mencukupi..!!");
+                    fungsi.validasi.showMessage("Eiiitsss, stok tidak mencukupi..!!");
                     tbDokter.setValueAt("",tbDokter.getSelectedRow(),0);
                     tbDokter.setValueAt(0,tbDokter.getSelectedRow(),2);
                 }   
@@ -1344,7 +1344,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                                     rs.getString("kode_sat"),rsstok.getDouble(1),0,rsstok.getString("no_batch"),rsstok.getString("no_faktur"),rsstok.getString("tgl_kadaluarsa")
                                 });
                             }else{
-                                JOptionPane.showMessageDialog(null,"No.Batch & No.Faktur untuk Obat/BHP "+rs.getString("kode_brng")+" "+rs.getString("nama_brng")+" tidak ditemukan.. !!");
+                                fungsi.validasi.showMessage("No.Batch & No.Faktur untuk Obat/BHP "+rs.getString("kode_brng")+" "+rs.getString("nama_brng")+" tidak ditemukan.. !!");
                             } 
                         } catch (Exception e) {
                             System.out.println("Note : "+e);
@@ -1367,7 +1367,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                             if(rsstok.next()){
                                 tabMode.addRow(new Object[]{rs.getString("jumlah"),rs.getDouble("dasar"),rs.getDouble("total"),rs.getString("kode_brng"),rs.getString("nama_brng"),rs.getString("kode_sat"),rsstok.getDouble(1),0,"","",rs.getString("expire")});
                             }else{
-                                JOptionPane.showMessageDialog(null,"Eiiitsss, stok tidak mencukupi..!!");
+                                fungsi.validasi.showMessage("Eiiitsss, stok tidak mencukupi..!!");
                                 tabMode.addRow(new Object[]{"",rs.getDouble("dasar"),rs.getDouble("total"),rs.getString("kode_brng"),rs.getString("nama_brng"),rs.getString("kode_sat"),0,0,"","",rs.getString("expire")});
                             } 
                         } catch (Exception e) {
@@ -1508,7 +1508,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         tbDokter.setValueAt(stok_asal,tbDokter.getSelectedRow(),6);
                         tbDokter.setValueAt(stok_tujuan,tbDokter.getSelectedRow(),7);
                         if(Double.parseDouble(tbDokter.getValueAt(tbDokter.getSelectedRow(),0).toString())>stok_asal){
-                            JOptionPane.showMessageDialog(null,"Eiiitsss, stok tidak mencukupi..!!");
+                            fungsi.validasi.showMessage("Eiiitsss, stok tidak mencukupi..!!");
                             tbDokter.setValueAt("",tbDokter.getSelectedRow(),0);
                         }  
                     }else{
@@ -1619,7 +1619,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     tbDokter.setValueAt(stok_asal,i,6);
                     tbDokter.setValueAt(stok_tujuan,i,7);
                     if(Double.parseDouble(tbDokter.getValueAt(i,0).toString())>stok_asal){
-                        JOptionPane.showMessageDialog(null,"Eiiitsss, stok tidak mencukupi..!!");
+                        fungsi.validasi.showMessage("Eiiitsss, stok tidak mencukupi..!!");
                         tbDokter.setValueAt("",i,0);
                     }
                 } catch (Exception e) {
@@ -1702,7 +1702,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                     tbDokter.setValueAt(stok_asal,i,6);
                     tbDokter.setValueAt(stok_tujuan,i,7);
                     if(Double.parseDouble(tbDokter.getValueAt(i,0).toString())>stok_asal){
-                        JOptionPane.showMessageDialog(null,"Eiiitsss, stok tidak mencukupi..!!");
+                        fungsi.validasi.showMessage("Eiiitsss, stok tidak mencukupi..!!");
                         tbDokter.setValueAt("",i,0);
                     }else{
                         tbDokter.setValueAt((Double.parseDouble(tabMode.getValueAt(i,0).toString())*Double.parseDouble(tabMode.getValueAt(i,1).toString())),i,2);

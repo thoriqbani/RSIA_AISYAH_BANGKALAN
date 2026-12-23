@@ -875,7 +875,7 @@ public final class KeuanganPenagihanPiutangPasien extends javax.swing.JDialog {
 
 private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnDetailPiutangActionPerformed
      if(tabMode.getRowCount()==0){
-        JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+        fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
         TCari.requestFocus();
     }else{
          if(tbBelumLunas.getSelectedRow()!= -1){
@@ -903,7 +903,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             }
             this.setCursor(Cursor.getDefaultCursor());
          }else{
-             JOptionPane.showMessageDialog(null,"Silahkan pilih data terlebih dahulu...!!");
+             fungsi.validasi.showMessage("Silahkan pilih data terlebih dahulu...!!");
          }                   
     } 
 }//GEN-LAST:event_MnDetailPiutangActionPerformed
@@ -1031,7 +1031,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         }else if(Catatan.getText().trim().equals("")){
             Valid.textKosong(Catatan,"Catatan");
         }else if(jml<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan penagihan...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan penagihan...!!!!");
             TCari.requestFocus();
         }else{
             if(TabRawat.getSelectedIndex()==0){
@@ -1059,7 +1059,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                     if(sukses==true){
                         Sequel.Commit();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue();
@@ -1099,7 +1099,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
                     if(sukses==true){
                         Sequel.Commit();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                        fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                         Sequel.RollBack();
                     }
                     Sequel.AutoComitTrue();
@@ -1140,7 +1140,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
         }else if(Ditujukan.getText().trim().equals("")){
             Valid.textKosong(Ditujukan,"Ditujukan");
         }else if(jml<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan masukkan penagihan...!!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan masukkan penagihan...!!!!");
             TCari.requestFocus();
         }else{
             if(TabRawat.getSelectedIndex()==0){
@@ -1485,7 +1485,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             if(tbBelumLunas.getSelectedRow()!= -1){
                 tbBelumLunas.setValueAt(false,tbBelumLunas.getSelectedRow(),0);
             }
-            JOptionPane.showMessageDialog(null,"Silahkan pilih cara bayar/penjamin terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih cara bayar/penjamin terlebih dahulu");
         }else{
             if(TabRawat.getSelectedIndex()==0){
                 total=0;
@@ -1526,7 +1526,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
             if(tbBelumLunas.getSelectedRow()!= -1){
                 tbBelumLunas.setValueAt(false,tbBelumLunas.getSelectedRow(),0);
             }
-            JOptionPane.showMessageDialog(null,"Silahkan pilih cara bayar/penjamin terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih cara bayar/penjamin terlebih dahulu");
         }else{
             if(TabRawat.getSelectedIndex()==0){
                 total=0;
@@ -2194,7 +2194,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
     private void getdata() {
         if(kdpenjab.getText().equals("")||nmpenjab.getText().equals("")){
             tbBelumLunas.setValueAt(false,tbBelumLunas.getSelectedRow(),0);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih penjamin terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih penjamin terlebih dahulu");
         }else{
             total=0;
             jml=0;
@@ -2212,7 +2212,7 @@ private void MnDetailPiutangActionPerformed(java.awt.event.ActionEvent evt) {//G
     private void getdata2() {
         if(kdpenjab.getText().equals("")||nmpenjab.getText().equals("")){
             tbBelumDitagihkan.setValueAt(false,tbBelumDitagihkan.getSelectedRow(),0);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih penjamin terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih penjamin terlebih dahulu");
         }else{
             total=0;
             jml=0;

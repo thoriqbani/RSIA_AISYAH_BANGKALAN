@@ -193,7 +193,7 @@ public class DlgBerkasRawat extends javax.swing.JDialog {
                                         }
                                         ut.setDestinationFileName("merge.pdf");
                                         ut.mergeDocuments(MemoryUsageSetting.setupMainMemoryOnly());
-                                        JOptionPane.showMessageDialog(null,"Proses gabung file selesai..!");
+                                        fungsi.validasi.showMessage("Proses gabung file selesai..!");
                                         Properties systemProp = System.getProperties();
                                         String currentDir = systemProp.getProperty("user.dir");
                                         File dir = new File(currentDir);
@@ -204,7 +204,7 @@ public class DlgBerkasRawat extends javax.swing.JDialog {
                                         System.out.println("Notif : "+e);
                                     } catch (IOException e) {
                                         System.out.println("Notif : "+e);
-                                        JOptionPane.showMessageDialog(null,"Gagal menggabungkan file, cek kembali file apakah sudah dalam bentuk PDF.\nAtau cek kembali hak akses file di server dokumen..!!");
+                                        fungsi.validasi.showMessage("Gagal menggabungkan file, cek kembali file apakah sudah dalam bentuk PDF.\nAtau cek kembali hak akses file di server dokumen..!!");
                                     } finally{
                                         if(rs!=null){
                                             rs.close();

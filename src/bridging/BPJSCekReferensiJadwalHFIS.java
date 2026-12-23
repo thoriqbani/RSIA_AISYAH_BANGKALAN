@@ -548,7 +548,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -848,7 +848,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
         if(KdPoli.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih poli terlebih dahulu...!!");
+            fungsi.validasi.showMessage("Silahkan pilih poli terlebih dahulu...!!");
             BtnPoli.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -918,7 +918,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
                 if(nameNode.path("code").asText().equals("200")){
                     runBackground(() ->tampil());
                 }else {
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());                
                 }   
             } catch (Exception ex) {
                 System.out.println("Notifikasi : "+ex);
@@ -1146,7 +1146,7 @@ public final class BPJSCekReferensiJadwalHFIS extends javax.swing.JDialog {
                     }
                 }
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

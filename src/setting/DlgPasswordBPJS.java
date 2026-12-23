@@ -485,7 +485,7 @@ public class DlgPasswordBPJS extends javax.swing.JDialog {
                 emptTeks();
             }
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu pengaturan ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu pengaturan ...!!!!");
             TKd.requestFocus();
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed

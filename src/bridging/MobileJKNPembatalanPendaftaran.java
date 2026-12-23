@@ -329,7 +329,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -591,7 +591,7 @@ public final class MobileJKNPembatalanPendaftaran extends javax.swing.JDialog {
             Sequel.meghapus("referensi_mobilejkn_bpjs_batal","nomorreferensi",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),3).toString());
             runBackground(() ->tampil());
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data yang mau dihapus..!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data yang mau dihapus..!!!");
             tbJnsPerawatan.requestFocus();
         }
     }//GEN-LAST:event_BtnHapusActionPerformed

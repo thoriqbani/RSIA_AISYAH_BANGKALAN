@@ -309,7 +309,7 @@ public class DlgMasterBerkasDigital extends javax.swing.JDialog {
         }
 
         if (Sequel.cariInteger("SELECT count(kode) FROM master_berkas_digital WHERE kode=?", TKd.getText().trim()) > 0) {
-            JOptionPane.showMessageDialog(null, "Kode berkas " + TKd.getText() + " sudah terdaftar di database! Gunakan kode lain atau klik Ganti.", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Kode berkas " + TKd.getText() + " sudah terdaftar di database! Gunakan kode lain atau klik Ganti.", "Peringatan", JOptionPane.WARNING_MESSAGE);
             TKd.requestFocus();
             return;
         }
@@ -338,14 +338,14 @@ public class DlgMasterBerkasDigital extends javax.swing.JDialog {
 
     private void hapus() {
         if (TKd.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Pilih kategori berkas yang ingin dihapus pada tabel!");
+            fungsi.validasi.showMessage( "Pilih kategori berkas yang ingin dihapus pada tabel!");
             return;
         }
 
         // Proteksi integritas foreign key
         int countUsed = Sequel.cariInteger("SELECT count(kode) FROM berkas_digital_perawatan WHERE kode=?", TKd.getText().trim());
         if (countUsed > 0) {
-            JOptionPane.showMessageDialog(null, 
+            fungsi.validasi.showMessage( 
                 "Kategori berkas [" + TKd.getText() + " - " + TNm.getText() + "] tidak dapat dihapus!\n" +
                 "Kategori ini masih digunakan pada " + countUsed + " berkas perawatan pasien di database.", 
                 "Peringatan Proteksi Data", JOptionPane.WARNING_MESSAGE);

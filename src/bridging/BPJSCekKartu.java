@@ -2978,7 +2978,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -3183,7 +3183,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
         ChkRM.setSelected(true);
         emptTeks();
         if(NoKartu.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"No.Kartu masih kosong...!!");
+            fungsi.validasi.showMessage("No.Kartu masih kosong...!!");
         }else{
             runBackground(() ->tampil(NoKartu.getText()));
         }
@@ -3203,7 +3203,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             nosep="";
             ChkCari.setSelected(false);
             isForm();
-            JOptionPane.showMessageDialog(null,"Maaf, data peserta BPJS masih kosong. Silahkan lakukan pencarian berdasar No.Kartu...!!!!");
+            fungsi.validasi.showMessage("Maaf, data peserta BPJS masih kosong. Silahkan lakukan pencarian berdasar No.Kartu...!!!!");
         }else{
             TTmp.requestFocus();
             isForm();
@@ -3375,7 +3375,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             Alamat.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             if(KdKec.getText().trim().equals("")||Kecamatan.getText().trim().equals("")||Kecamatan.getText().trim().equals("KECAMATAN")){
-                JOptionPane.showMessageDialog(null,"Silahkan pilih kecamatan dulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih kecamatan dulu..!!");
                 BtnKelurahan.requestFocus();
             }else{
                 pilih=1;
@@ -3463,7 +3463,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             Kelurahan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             if(KdKab.getText().trim().equals("")||Kabupaten.getText().trim().equals("")||Kabupaten.getText().trim().equals("KABUPATEN")){
-                JOptionPane.showMessageDialog(null,"Silahkan pilih kabupaten dulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih kabupaten dulu..!!");
                 BtnKabupaten.requestFocus();
             }else{
                 pilih=1;
@@ -3551,7 +3551,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             Kecamatan.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             if(KdProp.getText().trim().equals("")||Propinsi.getText().trim().equals("")||Propinsi.getText().trim().equals("PROPINSI")){
-                JOptionPane.showMessageDialog(null,"Silahkan pilih propinsi dulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih propinsi dulu..!!");
                 BtnPropinsi.requestFocus();
             }else{
                 pilih=1;
@@ -3761,7 +3761,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             KelurahanPj.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             if(KdKab.getText().trim().equals("")||KabupatenPj.getText().trim().equals("")||KabupatenPj.getText().trim().equals("KABUPATEN")){
-                JOptionPane.showMessageDialog(null,"Silahkan pilih kabupaten dulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih kabupaten dulu..!!");
                 BtnKabupaten.requestFocus();
             }else{
                 pilih=2;
@@ -3878,7 +3878,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             KecamatanPj.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             if(KdProp.getText().trim().equals("")||PropinsiPj.getText().trim().equals("")||PropinsiPj.getText().trim().equals("PROPINSI")){
-                JOptionPane.showMessageDialog(null,"Silahkan pilih propinsi dulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih propinsi dulu..!!");
                 BtnPropinsi.requestFocus();
             }else{
                 pilih=2;
@@ -4024,7 +4024,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             AlamatPj.requestFocus();
         }else if(evt.getKeyCode()==KeyEvent.VK_UP){
             if(KdKec.getText().trim().equals("")||KecamatanPj.getText().trim().equals("")||KecamatanPj.getText().trim().equals("KECAMATAN")){
-                JOptionPane.showMessageDialog(null,"Silahkan pilih kecamatan dulu..!!");
+                fungsi.validasi.showMessage("Silahkan pilih kecamatan dulu..!!");
                 BtnKelurahan.requestFocus();
             }else{
                 pilih=2;
@@ -4214,7 +4214,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                             TBiaya.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),5).toString());  
                             KdPoli.requestFocus();
                         }else{
-                            JOptionPane.showMessageDialog(null,"Maaf, status kamar isi. Silahkan cari yang kosong..!!");
+                            fungsi.validasi.showMessage("Maaf, status kamar isi. Silahkan cari yang kosong..!!");
                             KdPoli.requestFocus();
                         }
                     }  
@@ -4474,7 +4474,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
         }else if(Sequel.cariInteger("select count(pasien.no_rkm_medis) from pasien inner join reg_periksa inner join kamar_inap "+
             "on reg_periksa.no_rkm_medis=pasien.no_rkm_medis and reg_periksa.no_rawat=kamar_inap.no_rawat "+
             "where kamar_inap.stts_pulang='-' and pasien.no_rkm_medis=?",TNo.getText())>0){
-                JOptionPane.showMessageDialog(null,"Pasien sedang dalam masa perawatan di kamar inap..!!");
+                fungsi.validasi.showMessage("Pasien sedang dalam masa perawatan di kamar inap..!!");
                 NoRujukan.requestFocus();
         }else if(NoKartu.getText().trim().equals("")){
             Valid.textKosong(NoKartu, "Nomor Kartu");
@@ -4491,14 +4491,14 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
         }else{            
             if((JenisPelayanan.getSelectedIndex()==1)&&(NmPoli.getText().toLowerCase().contains("darurat"))){
                 if(Sequel.cariInteger("select count(bridging_sep.no_kartu) from bridging_sep where bridging_sep.no_kartu='"+no_peserta+"' and bridging_sep.jnspelayanan='"+JenisPelayanan.getSelectedItem().toString().substring(0,1)+"' and bridging_sep.tglsep like '%"+Valid.SetTgl(TanggalSEP.getSelectedItem()+"").substring(0,10)+"%' and bridging_sep.nmpolitujuan like '%darurat%'")>=3){
-                    JOptionPane.showMessageDialog(null,"Maaf, sebelumnya sudah dilakukan 3x pembuatan SEP di jenis pelayanan yang sama..!!");
+                    fungsi.validasi.showMessage("Maaf, sebelumnya sudah dilakukan 3x pembuatan SEP di jenis pelayanan yang sama..!!");
                     NoKartu.requestFocus();
                 }else{
                    insertPasien(); 
                 }
             }else if((JenisPelayanan.getSelectedIndex()==1)&&(!NmPoli.getText().toLowerCase().contains("darurat"))){
                 if(Sequel.cariInteger("select count(bridging_sep.no_kartu) from bridging_sep where bridging_sep.no_kartu='"+no_peserta+"' and bridging_sep.jnspelayanan='"+JenisPelayanan.getSelectedItem().toString().substring(0,1)+"' and bridging_sep.tglsep like '%"+Valid.SetTgl(TanggalSEP.getSelectedItem()+"").substring(0,10)+"%' and bridging_sep.nmpolitujuan='"+NmPoli.getText()+"'")>=1){
-                    JOptionPane.showMessageDialog(null,"Maaf, sebelumnya sudah dilakukan pembuatan SEP di jenis pelayanan rawat jalan..!!");
+                    fungsi.validasi.showMessage("Maaf, sebelumnya sudah dilakukan pembuatan SEP di jenis pelayanan rawat jalan..!!");
                     NoKartu.requestFocus();
                 }else{
                    insertPasien(); 
@@ -4610,7 +4610,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             pilihan.setLocationRelativeTo(internalFrame1);
             pilihan.setVisible(true);
         }else{
-            JOptionPane.showMessageDialog(null,"Data SEP belum tersimpan, berkas tidak bisa dicetak...!");
+            fungsi.validasi.showMessage("Data SEP belum tersimpan, berkas tidak bisa dicetak...!");
         }
     }//GEN-LAST:event_MnDocumentActionPerformed
 
@@ -4656,18 +4656,18 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                 System.out.println("code : "+nameNode.path("code").asText());
                 System.out.println("message : "+nameNode.path("message").asText());
                 if(nameNode.path("code").asText().equals("200")){
-                    JOptionPane.showMessageDialog(null,"Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
+                    fungsi.validasi.showMessage("Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
             NoRujukan.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -4703,18 +4703,18 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                 System.out.println("code : "+nameNode.path("code").asText());
                 System.out.println("message : "+nameNode.path("message").asText());
                 if(nameNode.path("code").asText().equals("200")){
-                    JOptionPane.showMessageDialog(null,"Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
+                    fungsi.validasi.showMessage("Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
             NoRujukan.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -5721,7 +5721,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
 
     private void btnKabupatenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKabupatenActionPerformed
         if(KdPropinsi.getText().trim().equals("")||NmPropinsi.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih propinsi dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih propinsi dulu..!!");
             btnPropinsi.requestFocus();
         }else{
             if (kabupatenkll == null || !kabupatenkll.isDisplayable()) {
@@ -5768,7 +5768,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
 
     private void btnKecamatanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKecamatanActionPerformed
         if(KdKabupaten.getText().trim().equals("")||NmKabupaten.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih kabupaten dulu..!!");
+            fungsi.validasi.showMessage("Silahkan pilih kabupaten dulu..!!");
             btnKabupaten.requestFocus();
         }else{
             if (kecamatankll == null || !kecamatankll.isDisplayable()) {
@@ -6151,18 +6151,18 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                 System.out.println("code : "+nameNode.path("code").asText());
                 System.out.println("message : "+nameNode.path("message").asText());
                 if(nameNode.path("code").asText().equals("200")){
-                    JOptionPane.showMessageDialog(null,"Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
+                    fungsi.validasi.showMessage("Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
             NoRujukan.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -6198,18 +6198,18 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                 System.out.println("code : "+nameNode.path("code").asText());
                 System.out.println("message : "+nameNode.path("message").asText());
                 if(nameNode.path("code").asText().equals("200")){
-                    JOptionPane.showMessageDialog(null,"Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
+                    fungsi.validasi.showMessage("Proses mapping selesai, data nomor rawat berhasil dikirim ke SEP..!!");
                 }else{
-                    JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+                    fungsi.validasi.showMessage(nameNode.path("message").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
             NoRujukan.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -6234,16 +6234,16 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                 //System.out.println("message : "+nameNode.path("message").asText());
                 if(nameNode.path("code").asText().equals("200")){
                     response = mapper.readTree(api.Decrypt(root.path("response").asText(),utc));
-                    JOptionPane.showMessageDialog(null,response.path("status").asText());
+                    fungsi.validasi.showMessage(response.path("status").asText());
                 }
             }catch (Exception ex) {
                 System.out.println("Notifikasi Bridging : "+ex);
                 if(ex.toString().contains("UnknownHostException")){
-                    JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                    fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan masukkan data yang mau dimapping transaksinya...!!!!");
             NoRujukan.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -6278,7 +6278,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
 
     private void btnSuplesiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSuplesiActionPerformed
         if(NoKartu.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"No.Kartu masih kosong...!!");
+            fungsi.validasi.showMessage("No.Kartu masih kosong...!!");
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             BPJSCekSuplesiJasaRaharja suplesi=new BPJSCekSuplesiJasaRaharja(null,false);
@@ -7321,7 +7321,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             nameNode = root.path("metaData");
             System.out.println("code : "+nameNode.path("code").asText());
             System.out.println("message : "+nameNode.path("message").asText());
-            JOptionPane.showMessageDialog(null,nameNode.path("message").asText());
+            fungsi.validasi.showMessage(nameNode.path("message").asText());
             if(nameNode.path("code").asText().equals("200")){
                 response = mapper.readTree(api.Decrypt(root.path("response").asText(),utc)).path("sep").path("noSep");
                 //response = root.path("response").path("sep").path("noSep");
@@ -7345,7 +7345,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                              response.asText()
                         }); 
                     }    
-                    JOptionPane.showMessageDialog(null,"Proses Selesai...!");
+                    fungsi.validasi.showMessage("Proses Selesai...!");
                     if(!nosep.equals("")){
                         DlgPilihanCetakDokumen pilihan=new DlgPilihanCetakDokumen(null,false);
                         pilihan.tampil();
@@ -7394,7 +7394,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                                  response.asText()
                             }); 
                         }    
-                        JOptionPane.showMessageDialog(null,"Proses Selesai...!");
+                        fungsi.validasi.showMessage("Proses Selesai...!");
                         if(!nosep.equals("")){
                             DlgPilihanCetakDokumen pilihan=new DlgPilihanCetakDokumen(null,false);
                             pilihan.tampil();
@@ -7446,7 +7446,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
             }
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server BPJS terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server BPJS terputus...!");
             }
         }
     }
@@ -7532,7 +7532,7 @@ public final class BPJSCekKartu extends javax.swing.JDialog {
                             if(statuspasien.equals("Baru")){
                                 Sequel.meghapus3("pasien","no_rkm_medis",TNo.getText());
                             }
-                            JOptionPane.showMessageDialog(null,"Maaf, antrian mobile JKN gagal dibuat. Silahkan cek jadwal dokter / Nomor Referensi..!!");
+                            fungsi.validasi.showMessage("Maaf, antrian mobile JKN gagal dibuat. Silahkan cek jadwal dokter / Nomor Referensi..!!");
                         }
                     }else{
                         insertSEP();

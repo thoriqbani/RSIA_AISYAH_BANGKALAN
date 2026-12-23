@@ -2880,13 +2880,13 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(NoRM.getText().trim().equals("")||NmPasien.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage("Pasien masih kosong...!!!");
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             switch (TabRawat.getSelectedIndex()) {
                 case 0:
                     if(tabModeRegistrasi.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     }else if(tabModeRegistrasi.getRowCount()!=0){
                         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
                         try{
@@ -3171,7 +3171,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
 
     private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
         if (NoRM.getText().trim().isEmpty() || NmPasien.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Pasien masih kosong...!!!");
+            fungsi.validasi.showMessage( "Pasien masih kosong...!!!");
             return;
         }
 
@@ -3673,7 +3673,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private void MnGeneratePDFActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnGeneratePDFActionPerformed
         R4.setSelected(true);
         if(NoRawat.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"No.Rawat masih kosong...!!!");
+            fungsi.validasi.showMessage("No.Rawat masih kosong...!!!");
             NoRawat.requestFocus();
         }else{
             try{
@@ -3933,26 +3933,26 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                     byte[] fileBytes = Base64.getDecoder().decode(root.path("response").asText());
                                     fos.write(fileBytes);
                                     WindowPhrase.dispose();
-                                    JOptionPane.showMessageDialog(null,"Proses tanda tangan berhasil...");
+                                    fungsi.validasi.showMessage("Proses tanda tangan berhasil...");
                                     Desktop.getDesktop().browse(new File("RPP"+NoRawat.getText().trim().replaceAll("/","")+".pdf").toURI());
                                 } catch (Exception e) {
                                     WindowPhrase.dispose();
-                                    JOptionPane.showMessageDialog(null,"Gagal mengkonversi base64 ke file...");
+                                    fungsi.validasi.showMessage("Gagal mengkonversi base64 ke file...");
                                     System.out.println("Notif : " +e);
                                 }
                             } else {
                                 WindowPhrase.dispose();
-                                JOptionPane.showMessageDialog(null,"Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
+                                fungsi.validasi.showMessage("Code : "+root.path("metadata").path("code").asText()+" Pesan : "+root.path("metadata").path("message").asText());
                             }
                         } catch (IOException a) {
                             WindowPhrase.dispose();
                             System.out.println("Notifikasi : " + a);
-                            JOptionPane.showMessageDialog(null,""+a);
+                            fungsi.validasi.showMessage(""+a);
                         }
                     } catch (Exception e) {
                         WindowPhrase.dispose();
                         System.out.println("Notifikasi : " + e);
-                        JOptionPane.showMessageDialog(null,""+e);
+                        fungsi.validasi.showMessage(""+e);
                     }
                 }
             } catch (Exception e) {
@@ -3992,7 +3992,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private void MnGeneratePDFSertiSignActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnGeneratePDFSertiSignActionPerformed
         R4.setSelected(true);
         if(NoRawat.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"No.Rawat masih kosong...!!!");
+            fungsi.validasi.showMessage("No.Rawat masih kosong...!!!");
             NoRawat.requestFocus();
         }else{
             try{
@@ -6683,7 +6683,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                 append("</tr>");
                                 }else{
                                     esign=false;
-                                    JOptionPane.showMessageDialog(null,"Harus dilakukan oleh Dokter Poli yang menangani pasien...!!!!");
+                                    fungsi.validasi.showMessage("Harus dilakukan oleh Dokter Poli yang menangani pasien...!!!!");
                                 }
                             }else if(rs.getString("status_lanjut").equals("Ranap")){
                                 try{
@@ -6756,7 +6756,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                     );
                                 }else{
                                     sertisign=false;
-                                    JOptionPane.showMessageDialog(null,"Harus dilakukan oleh Dokter Poli yang menangani pasien...!!!!");
+                                    fungsi.validasi.showMessage("Harus dilakukan oleh Dokter Poli yang menangani pasien...!!!!");
                                 }
                             }else if(rs.getString("status_lanjut").equals("Ranap")){
                                 System.out.println("ESign : "+esign+" Sertisign : "+sertisign);
@@ -6805,7 +6805,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                             );
                                         }else{
                                             sertisign=false;
-                                            JOptionPane.showMessageDialog(null,"Harus dilakukan oleh Dokter Poli yang menangani pasien...!!!!");
+                                            fungsi.validasi.showMessage("Harus dilakukan oleh Dokter Poli yang menangani pasien...!!!!");
                                         }
                                     }
                                 } catch (Exception e) {
@@ -39671,12 +39671,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             SatuSehatCekNIK cekID = new SatuSehatCekNIK();
             String idpasien = cekID.tampilIDPasien(Sequel.cariIsi("select pasien.no_ktp from pasien where pasien.no_rkm_medis=?", norm));
             if (idpasien.equals("")) {
-                JOptionPane.showMessageDialog(null, "Pasien belum terdaftar di SATUSEHAT atau NIK pasien belum diisi");
+                fungsi.validasi.showMessage( "Pasien belum terdaftar di SATUSEHAT atau NIK pasien belum diisi");
                 return;
             }
             String idpraktisi = cekID.tampilIDParktisi(Sequel.cariIsi("select pegawai.no_ktp from pegawai where pegawai.nik=?", akses.getkode()));
             if (idpraktisi.equals("")) {
-                JOptionPane.showMessageDialog(null, "Praktisi belum terdaftar di SATUSEHAT atau NIK praktisi belum diisi");
+                fungsi.validasi.showMessage( "Praktisi belum terdaftar di SATUSEHAT atau NIK praktisi belum diisi");
                 return;
             }
             bodySatuSehat = "{" +
@@ -39719,14 +39719,14 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                 cek.setDaemon(true);
                 cekSatuSehat = cek;
                 cek.start();
-                JOptionPane.showMessageDialog(null, "Minta pasien membagikan Kode Akses dari SATUSEHAT Mobile, lalu masukkan di halaman persetujuan.\nRME Nasional akan terbuka otomatis setelah kode diterima");
+                fungsi.validasi.showMessage( "Minta pasien membagikan Kode Akses dari SATUSEHAT Mobile, lalu masukkan di halaman persetujuan.\nRME Nasional akan terbuka otomatis setelah kode diterima");
             }
         } catch (Exception e) {
             NoRMSatuSehat = "";
             System.out.println("Notifikasi Bridging : " + e);
-            JOptionPane.showMessageDialog(null, "Gagal : " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal : " + e.getMessage());
             if (e.getMessage() != null && e.getMessage().contains("belum dibagikan")) {
-                JOptionPane.showMessageDialog(null, "Pasien belum mengaktifkan berbagi resume medis.\n\nMinta pasien:\n"
+                fungsi.validasi.showMessage( "Pasien belum mengaktifkan berbagi resume medis.\n\nMinta pasien:\n"
                         + "1. Membuka aplikasi SATUSEHAT Mobile\n2. Melakukan verifikasi identitas (KYC)\n"
                         + "3. Mengaktifkan 'Bagikan Resume Medis' di pengaturan aplikasi");
             }

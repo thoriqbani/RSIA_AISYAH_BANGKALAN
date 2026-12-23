@@ -2272,7 +2272,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
                 requestJson=api.getRest().exchange(URL, HttpMethod.POST, requestEntity, String.class).getBody();
                 System.out.println(requestJson);
                 root = mapper.readTree(requestJson);
-                JOptionPane.showMessageDialog(null,root.path("detail").asText());
+                fungsi.validasi.showMessage(root.path("detail").asText());
                 if(root.path("status").asText().equals("200")){
                     if(Sequel.menyimpantf("sisrute_rujukan_keluar","?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?","Nomor Rujuk",36,new String[]{
                             TNoRw.getText(),root.path("data").path("RUJUKAN").path("NOMOR").asText(),TNoRM.getText(),TPasien.getText(),NoKTP.getText(),NoKartu.getText(),JK.getText(), 
@@ -2345,7 +2345,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
                     requestJson=api.getRest().exchange(URL, HttpMethod.PUT, requestEntity, String.class).getBody();
                     System.out.println(requestJson);
                     root = mapper.readTree(requestJson);
-                    JOptionPane.showMessageDialog(null,root.path("detail").asText());
+                    fungsi.validasi.showMessage(root.path("detail").asText());
                     if(root.path("status").asText().equals("200")){                    
                         Sequel.meghapus3("sisrute_rujukan_keluar","no_rawat",TNoRw.getText());          
                         Sequel.meghapus3("rujuk","no_rawat",TNoRw.getText());
@@ -2363,10 +2363,10 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau diganti..!!");
+                fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau diganti..!!");
             } 
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
             TabRujukan.setSelectedIndex(0);
         }        
 }//GEN-LAST:event_BtnHapusActionPerformed
@@ -2476,7 +2476,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
                     requestJson=api.getRest().exchange(URL, HttpMethod.PUT, requestEntity, String.class).getBody();
                     System.out.println(requestJson);
                     root = mapper.readTree(requestJson);
-                    JOptionPane.showMessageDialog(null,root.path("detail").asText());
+                    fungsi.validasi.showMessage(root.path("detail").asText());
                     if(root.path("status").asText().equals("200")){
                         if(Sequel.mengedittf("sisrute_rujukan_keluar","no_rawat=?","no_rujuk=?,no_rkm_medis=?,nm_pasien=?,no_ktp=?,no_peserta=?,jk=?,tgl_lahir=?,tmp_lahir=?,alamat=?,no_tlp=?,jns_rujukan=?,tgl_rujuk=?,kd_faskes_tujuan=?,nm_faskes_tujuan=?,kd_alasan=?,alasan_rujuk=?,alasan_lainnya=?,kd_diagnosa=?,diagnosa_rujuk=?,nik_dokter=?,dokter_perujuk=?,nik_petugas=?,petugas_entry=?,anamnesis_pemeriksaan=?,kesadaran=?,tekanan_darah=?,nadi=?,suhu=?,respirasi=?,keadaan_umum=?,tingkat_nyeri=?,alergi=?,laboratorium=?,radiologi=?,terapitindakan=?",36,new String[]{
                             root.path("data").path("RUJUKAN").path("NOMOR").asText(),TNoRM.getText(),TPasien.getText(),NoKTP.getText(),NoKartu.getText(),JK.getText(), 
@@ -2507,7 +2507,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau diganti..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau diganti..!!");
         }             
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -2533,7 +2533,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
         if(TabRujukan.getSelectedIndex()==0){
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
             }else if(tabMode.getRowCount()!=0){
                 try{
@@ -2909,7 +2909,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else if(TabRujukan.getSelectedIndex()==1){
-            JOptionPane.showMessageDialog(null,"Silahkan tampilkan data yang mau dicetak..!!");
+            fungsi.validasi.showMessage("Silahkan tampilkan data yang mau dicetak..!!");
             TabRujukan.setSelectedIndex(0);
         }
 
@@ -3222,7 +3222,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
 
     private void MnSuratRujukanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratRujukanActionPerformed
         if(TPasien.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             Map<String, Object> param = new HashMap<>();
@@ -3315,10 +3315,10 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
 
     private void ppRiwayatBtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppRiwayatBtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, table masih kosong...!!!!");
+            fungsi.validasi.showMessage("Maaf, table masih kosong...!!!!");
             //TNoReg.requestFocus();
         }else if(TNoRw.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
             tbObat.requestFocus();
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -3345,7 +3345,7 @@ public final class SisruteRujukanKeluar extends javax.swing.JDialog {
 
     private void BtnCari1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCari1ActionPerformed
         if(TNoRw.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data rujukan terlebih dahulu");
+            fungsi.validasi.showMessage("Silahkan pilih data rujukan terlebih dahulu");
         }else{
             if(Sequel.cariInteger("select count(kamar_inap.no_rawat) from kamar_inap where kamar_inap.no_rawat=?",TNoRw.getText())>0){
                 setPasien2(TNoRw.getText());

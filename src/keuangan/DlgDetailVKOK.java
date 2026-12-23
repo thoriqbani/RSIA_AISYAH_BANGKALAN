@@ -684,7 +684,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
         switch (TabRawat.getSelectedIndex()) {
             case 0:
                 if(tabModeOperasi.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
                 }else if(tabModeOperasi.getRowCount()!=0){
                     try{
@@ -1215,7 +1215,7 @@ public final class DlgDetailVKOK extends javax.swing.JDialog {
                 }   break;
             case 1:
                 if(tabModeOperasi2.getRowCount()==0){
-                    JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                    fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                     TCari.requestFocus();
                 }else if(tabModeOperasi2.getRowCount()!=0){
                     try{

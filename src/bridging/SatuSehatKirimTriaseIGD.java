@@ -369,7 +369,7 @@ public final class SatuSehatKirimTriaseIGD extends javax.swing.JDialog {
         String orgId = "";
         try { orgId = koneksiDB.IDSATUSEHAT(); } catch (Exception ignored) {}
         if (link == null || link.trim().isEmpty() || orgId == null || orgId.trim().isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Konfigurasi URL/ID SATUSEHAT belum diisi.");
+            fungsi.validasi.showMessage( "Konfigurasi URL/ID SATUSEHAT belum diisi.");
             return;
         }
         ensureTrackingTable();
@@ -423,7 +423,7 @@ public final class SatuSehatKirimTriaseIGD extends javax.swing.JDialog {
         }
 
         if (dipilih == 0) {
-            JOptionPane.showMessageDialog(null, "Silakan centang minimal satu data triase terlebih dahulu.");
+            fungsi.validasi.showMessage( "Silakan centang minimal satu data triase terlebih dahulu.");
             return;
         }
 
@@ -431,7 +431,7 @@ public final class SatuSehatKirimTriaseIGD extends javax.swing.JDialog {
         if (errSummary.length() > 0) {
             msg += "\n\nCatatan:" + errSummary.toString();
         }
-        JOptionPane.showMessageDialog(null, msg);
+        fungsi.validasi.showMessage( msg);
         tampil();
     }
 
@@ -766,7 +766,7 @@ public final class SatuSehatKirimTriaseIGD extends javax.swing.JDialog {
 
     private void cetakTriase() {
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
         } else {
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));

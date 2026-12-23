@@ -1178,7 +1178,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
         if(tbObat.getSelectedRow()!= -1){
             deleteSJP();  
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
         }            
 }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1210,11 +1210,11 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                 if(tbObat.getSelectedRow()!= -1){
                     UpdateSEP();
                 }else{
-                    JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dihapus..!!");
+                    fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau dihapus..!!");
                 } 
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau diganti..!!");
+            fungsi.validasi.showMessage("Silahkan pilih dulu data yang mau diganti..!!");
         } 
 }//GEN-LAST:event_BtnEditActionPerformed
 
@@ -1240,7 +1240,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         BtnCariActionPerformed(evt);
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1677,7 +1677,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
         if(akses.getform().equals("DlgReg")||akses.getform().equals("DlgIGD")||akses.getform().equals("DlgKamarInap")){
             no_peserta=Sequel.cariIsi("select no_peserta from pasien where no_rkm_medis=?",TNoRM.getText());
             if(no_peserta.trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Pasien tidak mempunyai kepesertaan BPJS");
+                fungsi.validasi.showMessage("Pasien tidak mempunyai kepesertaan BPJS");
                 dispose();
             }else{
                 try {
@@ -1706,7 +1706,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                         JK.setText(jkel.replaceAll("P","PEREMPUAN").replaceAll("L","LAKI-LAKI"));
                     }else {
                         emptTeks();
-                        JOptionPane.showMessageDialog(null,root.path("ERRORDESC").asText());                
+                        fungsi.validasi.showMessage(root.path("ERRORDESC").asText());                
                     } 
                 } catch (Exception e) {
                     System.out.println("Notifikasi Peserta : "+e);
@@ -1762,7 +1762,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
             }                
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data SJP yang mau dicetak...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data SJP yang mau dicetak...!!!!");
             BtnBatal.requestFocus();
         }        
     }//GEN-LAST:event_ppSEPBtnPrintActionPerformed
@@ -1773,7 +1773,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
             WindowUpdatePulang.setLocationRelativeTo(internalFrame1);
             WindowUpdatePulang.setVisible(true);
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data SEP yang mau diupdate tanggal pulangnya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data SEP yang mau diupdate tanggal pulangnya...!!!!");
             BtnBatal.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -1816,7 +1816,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
         if(tbObat.getSelectedRow()!= -1){
             
         }else{
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan pilih data SEP yang mau dimapping transaksinya...!!!!");
+            fungsi.validasi.showMessage("Maaf, silahkan pilih data SEP yang mau dimapping transaksinya...!!!!");
             BtnBatal.requestFocus();
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -2102,7 +2102,7 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                         KdJenpel.setText(kamar.getTable().getValueAt(kamar.getTable().getSelectedRow(),3).toString());  
                         KdPoli.requestFocus();
                     }else{
-                        JOptionPane.showMessageDialog(null,"Maaf, status kamar isi. Silahkan cari yang kosong..!!");
+                        fungsi.validasi.showMessage("Maaf, status kamar isi. Silahkan cari yang kosong..!!");
                         KdPoli.requestFocus();
                     }
                 }  
@@ -2463,13 +2463,13 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                      emptTeks();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,root.path("ERRORDESC").asText());
+                fungsi.validasi.showMessage(root.path("ERRORDESC").asText());
                 NoKartu.requestFocus();
             }
         }catch (Exception ex) {
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Inhealth terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Inhealth terputus...!");
             }
         }
     }
@@ -2506,13 +2506,13 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                     runBackground(() ->tampil());
                 }
             }else{
-                JOptionPane.showMessageDialog(null,root.path("ERRORDESC").asText());
+                fungsi.validasi.showMessage(root.path("ERRORDESC").asText());
                 NoKartu.requestFocus();
             }
         }catch (Exception ex) {
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Inhealth terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Inhealth terputus...!");
             }
         }
     }
@@ -2537,12 +2537,12 @@ public final class InhealthDataSJP extends javax.swing.JDialog {
                 runBackground(() ->tampil());
                 emptTeks();
             }else{
-                JOptionPane.showMessageDialog(null,root.path("ERRORDESC").asText());
+                fungsi.validasi.showMessage(root.path("ERRORDESC").asText());
             }
         }catch (Exception ex) {
             System.out.println("Notifikasi Bridging : "+ex);
             if(ex.toString().contains("UnknownHostException")){
-                JOptionPane.showMessageDialog(null,"Koneksi ke server Inhealth terputus...!");
+                fungsi.validasi.showMessage("Koneksi ke server Inhealth terputus...!");
             }
         }
     }

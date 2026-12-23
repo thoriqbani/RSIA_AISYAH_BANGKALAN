@@ -623,7 +623,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                 ResultSet rs=stat.executeQuery("select * from obat_penyakit where kd_penyakit='"+kdpenyakit.getText()+"' and kode_brng='"+kdobat.getText()+"'");
                 rs.last();
                 if(rs.getRow()>=1){
-                    JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan. Ada data yang sama disimpan sebelumnya...!");
+                    fungsi.validasi.showMessage("Maaf, gagal menyimpan. Ada data yang sama disimpan sebelumnya...!");
                 }else if(rs.getRow()==0){
                     //menyimpan-------------------------------------------------
                     Sequel.menyimpan("obat_penyakit","'"+kdpenyakit.getText()+"','"+kdobat.getText()+"','"+TRef.getText()+"'","Data Sama");
@@ -679,7 +679,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -923,7 +923,7 @@ public final class DlgObatPenyakit extends javax.swing.JDialog {
                                      sql+"and referensi like '%"+TCari.getText().trim()+"%' "+
                                      "order by obat_penyakit.kd_penyakit ",param);
                         }else{
-                            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+                            fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
                         }
                         break;
                 }

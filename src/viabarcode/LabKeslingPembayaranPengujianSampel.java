@@ -638,7 +638,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabModeValidasi.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeValidasi.getRowCount()!=0){
             try{
@@ -898,7 +898,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnBayarTagihanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBayarTagihanActionPerformed
         if(tbValidasi.getSelectedRow()!= -1){
             if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan data detail pemeriksaan terlebih dahulu...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan data detail pemeriksaan terlebih dahulu...!!!");
             }else{
                 if(tbValidasi.getValueAt(tbValidasi.getSelectedRow(),11).toString().equals("Belum Bayar")){
                     this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));  
@@ -953,11 +953,11 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     form.setVisible(true);
                     this.setCursor(Cursor.getDefaultCursor());
                 }else{
-                    JOptionPane.showMessageDialog(null,"Sudah dibayar...!");
+                    fungsi.validasi.showMessage("Sudah dibayar...!");
                 }
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data pemeriksaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data pemeriksaan...!!!");
         }
     }//GEN-LAST:event_BtnBayarTagihanActionPerformed
 
@@ -1021,7 +1021,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data pemeriksaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data pemeriksaan...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

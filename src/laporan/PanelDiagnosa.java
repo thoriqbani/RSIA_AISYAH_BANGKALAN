@@ -626,7 +626,7 @@ public class PanelDiagnosa extends widget.panelisi {
 
     private void MnStatusBaruActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnStatusBaruActionPerformed
         if(norawat.equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             Sequel.queryu2("update diagnosa_pasien set status_penyakit='Baru' where no_rawat=? and kd_penyakit=?",2,new String[]{
                 tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString()
@@ -637,7 +637,7 @@ public class PanelDiagnosa extends widget.panelisi {
 
     private void MnStatusLamaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnStatusLamaActionPerformed
         if(norawat.equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
+            fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu pasien...!!!");
         }else{
             Sequel.queryu2("update diagnosa_pasien set status_penyakit='Lama' where no_rawat=? and kd_penyakit=?",2,new String[]{
                 tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),2).toString(),tbDiagnosaPasien.getValueAt(tbDiagnosaPasien.getSelectedRow(),5).toString()
@@ -653,12 +653,12 @@ public class PanelDiagnosa extends widget.panelisi {
                     if(tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString().equals("true")&&tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),7).toString().equals("0")){
                         tbDiagnosa.setValueAt(false,tbDiagnosa.getSelectedRow(),0);
                         tbDiagnosa.setValueAt("",tbDiagnosa.getSelectedRow(),11);
-                        JOptionPane.showMessageDialog(null,"Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
+                        fungsi.validasi.showMessage("Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
                     }else if(tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString().equals("true")&&tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),7).toString().equals("1")){
                         if(tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),8).toString().equals("N")&&tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),11).toString().equals("1")){
                             tbDiagnosa.setValueAt(false,tbDiagnosa.getSelectedRow(),0);
                             tbDiagnosa.setValueAt("",tbDiagnosa.getSelectedRow(),11);
-                            JOptionPane.showMessageDialog(null,"Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi diagnosa utama..!!");
+                            fungsi.validasi.showMessage("Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi diagnosa utama..!!");
                         }
                     }
                 }
@@ -674,12 +674,12 @@ public class PanelDiagnosa extends widget.panelisi {
                     if(tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString().equals("true")&&tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),7).toString().equals("0")){
                         tbDiagnosa.setValueAt(false,tbDiagnosa.getSelectedRow(),0);
                         tbDiagnosa.setValueAt("",tbDiagnosa.getSelectedRow(),11);
-                        JOptionPane.showMessageDialog(null,"Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
+                        fungsi.validasi.showMessage("Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
                     }else if(tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),0).toString().equals("true")&&tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),7).toString().equals("1")){
                         if(tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),8).toString().equals("N")&&tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),11).toString().equals("1")){
                             tbDiagnosa.setValueAt(false,tbDiagnosa.getSelectedRow(),0);
                             tbDiagnosa.setValueAt("",tbDiagnosa.getSelectedRow(),11);
-                            JOptionPane.showMessageDialog(null,"Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi diagnosa utama..!!");
+                            fungsi.validasi.showMessage("Maaf, kode diagnosa "+tbDiagnosa.getValueAt(tbDiagnosa.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi diagnosa utama..!!");
                         }
                     }
                 }
@@ -696,12 +696,12 @@ public class PanelDiagnosa extends widget.panelisi {
                 if(tbDiagnosa.getValueAt(z,0).toString().equals("true")&&tbDiagnosa.getValueAt(z,7).toString().equals("0")){
                     tbDiagnosa.setValueAt(false,z,0);
                     tbDiagnosa.setValueAt("",z,11);
-                    JOptionPane.showMessageDialog(null,"Maaf, kode diagnosa "+tbDiagnosa.getValueAt(z,1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
+                    fungsi.validasi.showMessage("Maaf, kode diagnosa "+tbDiagnosa.getValueAt(z,1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
                 }else if(tbDiagnosa.getValueAt(z,0).toString().equals("true")&&tbDiagnosa.getValueAt(z,7).toString().equals("1")){
                     if(tbDiagnosa.getValueAt(z,8).toString().equals("N")&&tbDiagnosa.getValueAt(z,11).toString().equals("1")){
                         tbDiagnosa.setValueAt(false,z,0);
                         tbDiagnosa.setValueAt("",z,11);
-                        JOptionPane.showMessageDialog(null,"Maaf, kode diagnosa "+tbDiagnosa.getValueAt(z,1).toString()+" Accpdx N. Tidak bisa menjadi diagnosa utama..!!");
+                        fungsi.validasi.showMessage("Maaf, kode diagnosa "+tbDiagnosa.getValueAt(z,1).toString()+" Accpdx N. Tidak bisa menjadi diagnosa utama..!!");
                     }else{
                         i++;
                     }
@@ -721,13 +721,13 @@ public class PanelDiagnosa extends widget.panelisi {
                             tbProsedur.setValueAt(false,tbProsedur.getSelectedRow(),0);
                             tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),7);
                             tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),8);
-                            JOptionPane.showMessageDialog(null,"Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
+                            fungsi.validasi.showMessage("Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
                         }else if(tbProsedur.getValueAt(tbProsedur.getSelectedRow(),4).toString().equals("1")){
                             if(tbProsedur.getValueAt(tbProsedur.getSelectedRow(),5).toString().equals("N")&&tbProsedur.getValueAt(tbProsedur.getSelectedRow(),7).toString().equals("1")){
                                 tbProsedur.setValueAt(false,tbProsedur.getSelectedRow(),0);
                                 tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),7);
                                 tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),8);
-                                JOptionPane.showMessageDialog(null,"Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi prosedur utama..!!");
+                                fungsi.validasi.showMessage("Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi prosedur utama..!!");
                             }
                         }
                     }
@@ -746,13 +746,13 @@ public class PanelDiagnosa extends widget.panelisi {
                             tbProsedur.setValueAt(false,tbProsedur.getSelectedRow(),0);
                             tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),7);
                             tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),8);
-                            JOptionPane.showMessageDialog(null,"Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
+                            fungsi.validasi.showMessage("Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
                         }else if(tbProsedur.getValueAt(tbProsedur.getSelectedRow(),4).toString().equals("1")){
                             if(tbProsedur.getValueAt(tbProsedur.getSelectedRow(),5).toString().equals("N")&&tbProsedur.getValueAt(tbProsedur.getSelectedRow(),7).toString().equals("1")){
                                 tbProsedur.setValueAt(false,tbProsedur.getSelectedRow(),0);
                                 tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),7);
                                 tbProsedur.setValueAt("",tbProsedur.getSelectedRow(),8);
-                                JOptionPane.showMessageDialog(null,"Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi prosedur utama..!!");
+                                fungsi.validasi.showMessage("Maaf, kode prosedur "+tbProsedur.getValueAt(tbProsedur.getSelectedRow(),1).toString()+" Accpdx N. Tidak bisa menjadi prosedur utama..!!");
                             }
                         }
                     }
@@ -774,13 +774,13 @@ public class PanelDiagnosa extends widget.panelisi {
                     tbProsedur.setValueAt(false,z,0);
                     tbProsedur.setValueAt("",z,7);
                     tbProsedur.setValueAt("",z,8);
-                    JOptionPane.showMessageDialog(null,"Maaf, kode prosedur "+tbProsedur.getValueAt(z,1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
+                    fungsi.validasi.showMessage("Maaf, kode prosedur "+tbProsedur.getValueAt(z,1).toString()+" valid code 0. Hanya berfungsi sebagai header..!!");
                 }else if(tbProsedur.getValueAt(z,0).toString().equals("true")&&tbProsedur.getValueAt(z,4).toString().equals("1")){
                     if(tbProsedur.getValueAt(z,5).toString().equals("N")&&tbProsedur.getValueAt(z,7).toString().equals("1")){
                         tbProsedur.setValueAt(false,z,0);
                         tbProsedur.setValueAt("",z,7);
                         tbProsedur.setValueAt("",z,8);
-                        JOptionPane.showMessageDialog(null,"Maaf, kode prosedur "+tbProsedur.getValueAt(z,1).toString()+" Accpdx N. Tidak bisa menjadi prosedur utama..!!");
+                        fungsi.validasi.showMessage("Maaf, kode prosedur "+tbProsedur.getValueAt(z,1).toString()+" Accpdx N. Tidak bisa menjadi prosedur utama..!!");
                     }else{
                         i++;
                     }
@@ -1221,7 +1221,7 @@ public class PanelDiagnosa extends widget.panelisi {
                tbDiagnosa.setValueAt("",i,11);
             }
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada data diagnosa yang sama dimasukkan sebelumnya...!");
+            fungsi.validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada data diagnosa yang sama dimasukkan sebelumnya...!");
         }
 
         try {
@@ -1285,7 +1285,7 @@ public class PanelDiagnosa extends widget.panelisi {
                tbProsedur.setValueAt("",i,8);
             }
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(null,"Maaf, gagal menyimpan data. Kemungkinan ada data prosedur/ICD9 yang sama dimasukkan sebelumnya...!");
+            fungsi.validasi.showMessage("Maaf, gagal menyimpan data. Kemungkinan ada data prosedur/ICD9 yang sama dimasukkan sebelumnya...!");
         }
         pilihTab();
     }
@@ -1320,7 +1320,7 @@ public class PanelDiagnosa extends widget.panelisi {
     public void hapus(){
         if(TabRawat.getSelectedIndex()==1){
             if(TabModeDiagnosaPasien.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             }else{
                 for(i=0;i<tbDiagnosaPasien.getRowCount();i++){ 
                     if(tbDiagnosaPasien.getValueAt(i,0).toString().equals("true")){
@@ -1332,7 +1332,7 @@ public class PanelDiagnosa extends widget.panelisi {
             }                     
         }else if(TabRawat.getSelectedIndex()==2){
             if(TabModeTindakanPasien.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             }else{
                 for(i=0;i<tbTindakanPasien.getRowCount();i++){ 
                     if(tbTindakanPasien.getValueAt(i,0).toString().equals("true")){
@@ -1350,7 +1350,7 @@ public class PanelDiagnosa extends widget.panelisi {
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(TabRawat.getSelectedIndex()==1){
             if(TabModeDiagnosaPasien.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             }else if(TabModeDiagnosaPasien.getRowCount()!=0){
                 try{
                     File g = new File("file2.css");
@@ -1585,7 +1585,7 @@ public class PanelDiagnosa extends widget.panelisi {
             }
         }else if(TabRawat.getSelectedIndex()==2){
             if(TabModeTindakanPasien.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             }else if(TabModeTindakanPasien.getRowCount()!=0){
                 try{
                     File g = new File("file2.css");

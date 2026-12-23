@@ -348,6 +348,8 @@ final class SatuSehatRadiologiHelper {
             "]," +
             "\"status\":\"active\"," +
             "\"intent\":\"order\"," +
+            "\"priority\":\"routine\"," +
+            "\"occurrenceDateTime\":\"" + authoredIso + "\"," +
             "\"category\":[{\"coding\":[{\"system\":\"http://snomed.info/sct\",\"code\":\"363679005\",\"display\":\"Imaging\"}]}]," +
             "\"code\":{\"coding\":[{\"system\":\"" + escapeJson(coding[0]) + "\",\"code\":\"" + escapeJson(coding[1]) + "\",\"display\":\"" + escapeJson(coding[2]) + "\"}],\"text\":\"" + escapeJson(nmPerawatan) + "\"}," +
             "\"subject\":{\"reference\":\"Patient/" + idPatient + "\"}," +
@@ -371,6 +373,7 @@ final class SatuSehatRadiologiHelper {
             "\"subject\":{\"reference\":\"Patient/" + idPatient + "\"}," +
             "\"encounter\":{\"reference\":\"Encounter/" + idEncounter + "\"}," +
             "\"started\":\"" + startedTime + "\"," +
+            "\"description\":\"" + escapeJson(modality + " - " + acsnValue) + "\"," +
             (nz(endpointId).isEmpty() ? "" : "\"endpoint\":[{\"reference\":\"Endpoint/" + nz(endpointId) + "\"}],") +
             "\"numberOfSeries\":1," +
             "\"numberOfInstances\":" + instanceCount + "," +

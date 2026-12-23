@@ -915,7 +915,7 @@ public class DlgPengaturanRekening extends javax.swing.JDialog {
                     Utang_Jasa_PJVerifikasi_Pelayanan_Lab_Kesling.equals("")||Beban_Jasa_Analis_Pelayanan_Lab_Kesling.equals("")||Utang_Jasa_Analis_Pelayanan_Lab_Kesling.equals("")||
                     Beban_KSO_Pelayanan_Lab_Kesling.equals("")||Utang_KSO_Pelayanan_Lab_Kesling.equals("")||Beban_Jasa_Menejemen_Pelayanan_Lab_Kesling.equals("")||
                     Utang_Jasa_Menejemen_Pelayanan_Lab_Kesling.equals("")){
-                    JOptionPane.showMessageDialog(null,"Silahkan lengkapi seluruh data Akun...!!!!");
+                    fungsi.validasi.showMessage("Silahkan lengkapi seluruh data Akun...!!!!");
                     tbPengaturan.requestFocus();
             }else{
                 Sequel.queryu("delete from set_akun_ralan");
@@ -982,7 +982,7 @@ public class DlgPengaturanRekening extends javax.swing.JDialog {
                     Utang_Jasa_Analis_Pelayanan_Lab_Kesling,Beban_KSO_Pelayanan_Lab_Kesling,Utang_KSO_Pelayanan_Lab_Kesling,
                     Beban_Jasa_Menejemen_Pelayanan_Lab_Kesling,Utang_Jasa_Menejemen_Pelayanan_Lab_Kesling
                 });
-                JOptionPane.showMessageDialog(null,"Proses selesai...!!!!");
+                fungsi.validasi.showMessage("Proses selesai...!!!!");
                 runBackground(() ->tampil());
             }
         }else if(TabRawat.getSelectedIndex()==1){
@@ -1181,11 +1181,11 @@ public class DlgPengaturanRekening extends javax.swing.JDialog {
                                (!tbPengaturanRalan.getValueAt(i,29).equals(""))&&(!tbPengaturanRalan.getValueAt(i,30).equals(""))){
                     copyakun="copy";
                     barisdicopy=i;
-                    JOptionPane.showMessageDialog(null,"Silahkan pilih tindakan tujuan..!!"); 
+                    fungsi.validasi.showMessage("Silahkan pilih tindakan tujuan..!!"); 
                 }else{
                     barisdicopy=-1;
                     copyakun="";
-                    JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu data tindakan yang mau dicopy akun rekeningnya...!!!");
+                    fungsi.validasi.showMessage("Maaf, Silahkan anda pilih dulu data tindakan yang mau dicopy akun rekeningnya...!!!");
                     tbPengaturanRalan.requestFocus();
                 }
             }

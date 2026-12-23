@@ -411,7 +411,7 @@ public class DlgRunTeksApotek extends javax.swing.JDialog {
             runBackground(() ->tampil());
             emptTeks();
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu runtext...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu runtext...!!!!");
             TTeks.requestFocus();
         }
     }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -436,10 +436,10 @@ public class DlgRunTeksApotek extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             TTeks.requestFocus();
         }else if(TTeks.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+            fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
         }else if(! TTeks.getText().trim().equals("")){
             Sequel.queryu("delete from runtextapotek ");
             runBackground(() ->tampil());

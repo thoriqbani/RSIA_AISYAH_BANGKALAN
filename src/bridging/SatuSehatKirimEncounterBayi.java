@@ -599,7 +599,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
             }
         }
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang data bayi yang belum memiliki ID Encounter..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang data bayi yang belum memiliki ID Encounter..!!");
             return;
         }
 
@@ -1054,6 +1054,15 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                     "}" +
                                 "]" +
                             "}," +
+                            "\"verificationStatus\": {" +
+                                "\"coding\": [" +
+                                    "{" +
+                                        "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                        "\"code\": \"confirmed\"," +
+                                        "\"display\": \"Confirmed\"" +
+                                    "}" +
+                                "]" +
+                            "}," +
                             "\"category\": [" +
                                 "{" +
                                     "\"coding\": [" +
@@ -1162,6 +1171,15 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                     "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-clinical\"," +
                                     "\"code\": \"active\"," +
                                     "\"display\": \"Active\"" +
+                                "}" +
+                            "]" +
+                        "}," +
+                        "\"verificationStatus\": {" +
+                            "\"coding\": [" +
+                                "{" +
+                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/condition-ver-status\"," +
+                                    "\"code\": \"confirmed\"," +
+                                    "\"display\": \"Confirmed\"" +
                                 "}" +
                             "]" +
                         "}," +
@@ -1429,7 +1447,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
             }
         }
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang data bayi yang sudah memiliki ID Encounter untuk di-update..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang data bayi yang sudah memiliki ID Encounter untuk di-update..!!");
             return;
         }
 
@@ -1505,7 +1523,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {
         if (tabMode.getRowCount() == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
+            fungsi.validasi.showMessage( "Maaf, data sudah habis. Tidak ada data yang bisa anda cetak...!!!!");
             TCari.requestFocus();
             return;
         }

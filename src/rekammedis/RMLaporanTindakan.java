@@ -912,7 +912,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
                         hapus();
                     }
                 }else{
-                    JOptionPane.showMessageDialog(null,"Hanya bisa dihapus oleh psikolog yang bersangkutan..!!");
+                    fungsi.validasi.showMessage("Hanya bisa dihapus oleh psikolog yang bersangkutan..!!");
                 }
             }
         }else{
@@ -953,7 +953,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
                             }
                         }
                     }else{
-                        JOptionPane.showMessageDialog(null,"Hanya bisa diganti oleh psikolog yang bersangkutan..!!");
+                        fungsi.validasi.showMessage("Hanya bisa diganti oleh psikolog yang bersangkutan..!!");
                     }
                 }
             }else{
@@ -983,7 +983,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             BtnBatal.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -1706,7 +1706,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
             NmDokter.setText(Sequel.CariDokter(KdDokter.getText()));
             if(NmDokter.getText().equals("")){
                 KdDokter.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan dokter...!!");
+                fungsi.validasi.showMessage("User login bukan dokter...!!");
             }
         }  
         
@@ -1730,7 +1730,7 @@ public final class RMLaporanTindakan extends javax.swing.JDialog {
             LCount.setText(""+tabMode.getRowCount());
             TabRawat.setSelectedIndex(1);
         }else{
-            JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
+            fungsi.validasi.showMessage("Gagal menghapus..!!");
         }
     }
 

@@ -501,7 +501,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
                 emptTeks();
             }
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Admin Utama ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Admin Utama ...!!!!");
             kddokter.requestFocus();
         }
 }//GEN-LAST:event_BtnSimpanActionPerformed
@@ -526,7 +526,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             kddokter.requestFocus();
         }else{
             Sequel.queryu("delete from set_pjlab");
@@ -581,7 +581,7 @@ public class DlgSetPenjabLab extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data penanggung jawab lab & radiologi tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data penanggung jawab lab & radiologi tidak boleh kosong ...!!!!");
             kddokter.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();

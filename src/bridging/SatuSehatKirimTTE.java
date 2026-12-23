@@ -788,7 +788,7 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
             }
         }
         if (grupPerNoRawat.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Maaf, pilih dulu dokumen yang mau dibuatkan TTE...!!");
+            fungsi.validasi.showMessage( "Maaf, pilih dulu dokumen yang mau dibuatkan TTE...!!");
             return;
         }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -816,11 +816,11 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
             String idPraktisiRequester = cariIdPraktisiAman(kodeDokterRequester);
             String idPraktisiOwner = cariIdPraktisiAman(kodeDokterOwner);
             if (idPraktisiRequester.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Maaf, dokter/petugas pemeriksa dengan kode " + kodeDokterRequester + " belum ada ID Praktisi SatuSehat. Lewati kunjungan " + noRawat + ".");
+                fungsi.validasi.showMessage( "Maaf, dokter/petugas pemeriksa dengan kode " + kodeDokterRequester + " belum ada ID Praktisi SatuSehat. Lewati kunjungan " + noRawat + ".");
                 continue;
             }
             if (idPraktisiOwner.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Maaf, DPJP dengan kode " + kodeDokterOwner + " belum ada ID Praktisi SatuSehat (atau belum ada DPJP tercatat). "
+                fungsi.validasi.showMessage( "Maaf, DPJP dengan kode " + kodeDokterOwner + " belum ada ID Praktisi SatuSehat (atau belum ada DPJP tercatat). "
                         + "Pilih DPJP lewat tombol \"Pilih Dokter DPJP\" dulu untuk kunjungan " + noRawat + ".");
                 continue;
             }
@@ -876,17 +876,17 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
                     }
                     currentTaskId = idTaskJadi;
                     if (!gagalSimpanLokal.isEmpty()) {
-                        JOptionPane.showMessageDialog(null, "PENTING: Bundle untuk kunjungan " + noRawat + " SUDAH berhasil terkirim ke SatuSehat, "
+                        fungsi.validasi.showMessage( "PENTING: Bundle untuk kunjungan " + noRawat + " SUDAH berhasil terkirim ke SatuSehat, "
                                 + "tapi catatan lokal (satu_sehat_tte) gagal disimpan untuk:\n" + String.join("\n", gagalSimpanLokal)
                                 + "\n\nJANGAN klik \"Buat TTE\" lagi untuk dokumen ini di kunjungan ini — akan terkirim dobel ke SatuSehat. "
                                 + "Catat ID Provenance/Task dari console lalu masukkan manual ke tabel satu_sehat_tte.");
                     }
                 } else {
-                    JOptionPane.showMessageDialog(null, "Gagal membaca respons Bundle untuk kunjungan " + noRawat + ". Cek console untuk detail JSON.");
+                    fungsi.validasi.showMessage( "Gagal membaca respons Bundle untuk kunjungan " + noRawat + ". Cek console untuk detail JSON.");
                 }
             } catch (Exception e) {
                 System.out.println("Notifikasi Bundle TTE : " + e);
-                JOptionPane.showMessageDialog(null, "Gagal kirim Bundle TTE untuk kunjungan " + noRawat + " : " + e.getMessage());
+                fungsi.validasi.showMessage( "Gagal kirim Bundle TTE untuk kunjungan " + noRawat + " : " + e.getMessage());
             }
         }
         this.setCursor(Cursor.getDefaultCursor());
@@ -932,12 +932,12 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
     private void BtnTampilkanQRActionPerformed(java.awt.event.ActionEvent evt) {
         int row = tbObat.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Maaf, pilih dulu salah satu baris yang sudah dibuatkan TTE...!!");
+            fungsi.validasi.showMessage( "Maaf, pilih dulu salah satu baris yang sudah dibuatkan TTE...!!");
             return;
         }
         String idTask = getModel().getValueAt(row, 13).toString();
         if (idTask.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Baris ini belum dibuatkan TTE — klik \"Buat TTE\" dulu.");
+            fungsi.validasi.showMessage( "Baris ini belum dibuatkan TTE — klik \"Buat TTE\" dulu.");
             return;
         }
         currentTaskId = idTask;
@@ -953,13 +953,13 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
     private void BtnRefreshStatusActionPerformed(java.awt.event.ActionEvent evt) {
         int row = tbObat.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Maaf, pilih dulu salah satu baris...!!");
+            fungsi.validasi.showMessage( "Maaf, pilih dulu salah satu baris...!!");
             return;
         }
         DefaultTableModel model = getModel();
         String idProvenance = model.getValueAt(row, 12).toString();
         if (idProvenance.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Baris ini belum dibuatkan TTE.");
+            fungsi.validasi.showMessage( "Baris ini belum dibuatkan TTE.");
             return;
         }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1006,10 +1006,10 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
                     : (statusBaru.equals("Rejected") ? "Dokter MENOLAK dokumen ini. Klik Ulangi TTE untuk membuat permintaan tanda tangan baru."
                     : (statusBaru.equals("Diproses") ? "Sedang diproses: dokter sedang meninjau dokumen di SatuSehat Mobile."
                     : "Belum ditandatangani — silakan scan QR dulu di SatuSehat Mobile."));
-            JOptionPane.showMessageDialog(null, pesanStatus);
+            fungsi.validasi.showMessage( pesanStatus);
         } catch (Exception e) {
             System.out.println("Notif refresh status : " + e);
-            JOptionPane.showMessageDialog(null, "Gagal cek status : " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal cek status : " + e.getMessage());
         }
         this.setCursor(Cursor.getDefaultCursor());
     }
@@ -1018,12 +1018,12 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
     private void BtnUlangiTTEActionPerformed(java.awt.event.ActionEvent evt) {
         int row = tbObat.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Maaf, pilih dulu salah satu baris...!!");
+            fungsi.validasi.showMessage( "Maaf, pilih dulu salah satu baris...!!");
             return;
         }
         DefaultTableModel model = getModel();
         if (!"Rejected".equals(String.valueOf(model.getValueAt(row, 11)))) {
-            JOptionPane.showMessageDialog(null, "Ulangi TTE hanya untuk dokumen berstatus Rejected. Klik Refresh Status dulu untuk memastikan statusnya.");
+            fungsi.validasi.showMessage( "Ulangi TTE hanya untuk dokumen berstatus Rejected. Klik Refresh Status dulu untuk memastikan statusnya.");
             return;
         }
         if (JOptionPane.showConfirmDialog(null, "Dokter menolak dokumen ini. Buat permintaan tanda tangan baru?", "Ulangi TTE", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
@@ -1034,11 +1034,11 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
             psDel.setString(2, model.getValueAt(row, 6).toString());
             psDel.executeUpdate();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(null, "Gagal menyiapkan ulang: " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal menyiapkan ulang: " + e.getMessage());
             return;
         }
         tampil();
-        JOptionPane.showMessageDialog(null, "Dokumen kembali ke daftar Belum Dibuat. Pilih lalu klik Buat TTE.");
+        fungsi.validasi.showMessage( "Dokumen kembali ke daftar Belum Dibuat. Pilih lalu klik Buat TTE.");
     }
 
     private void BtnLihatTaskActionPerformed(java.awt.event.ActionEvent evt) {
@@ -1052,12 +1052,12 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
     private void tampilkanJson(String tipe, int kolomId) {
         int row = tbObat.getSelectedRow();
         if (row == -1) {
-            JOptionPane.showMessageDialog(null, "Maaf, pilih dulu salah satu baris...!!");
+            fungsi.validasi.showMessage( "Maaf, pilih dulu salah satu baris...!!");
             return;
         }
         String id = getModel().getValueAt(row, kolomId).toString();
         if (id.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Baris ini belum dibuatkan TTE.");
+            fungsi.validasi.showMessage( "Baris ini belum dibuatkan TTE.");
             return;
         }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
@@ -1070,10 +1070,10 @@ public final class SatuSehatKirimTTE extends javax.swing.JDialog {
             String pretty = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(node);
             JTextArea area = new JTextArea(pretty, 25, 70);
             area.setEditable(false);
-            JOptionPane.showMessageDialog(null, new JScrollPane(area), "::[ " + tipe + " " + id + " ]::", JOptionPane.PLAIN_MESSAGE);
+            fungsi.validasi.showMessage( new JScrollPane(area), "::[ " + tipe + " " + id + " ]::", JOptionPane.PLAIN_MESSAGE);
         } catch (Exception e) {
             System.out.println("Notif tampilkanJson : " + e);
-            JOptionPane.showMessageDialog(null, "Gagal ambil " + tipe + " : " + e.getMessage());
+            fungsi.validasi.showMessage( "Gagal ambil " + tipe + " : " + e.getMessage());
         }
         this.setCursor(Cursor.getDefaultCursor());
     }

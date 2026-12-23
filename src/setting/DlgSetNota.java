@@ -1691,7 +1691,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                     emptTeks();
                 }                
             }else if(tabMode.getRowCount()>0){
-                JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Nota, Kwitansi, Verifikasi Penjualan...!!!!");
+                fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Set Nota, Kwitansi, Verifikasi Penjualan...!!!!");
                 NotaRalan.requestFocus();
             }
         }else if(TabSetting.getSelectedIndex()==1){
@@ -1707,7 +1707,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                     (chkKamar.isSelected()==false)&&(chkRegistrasi.isSelected()==false)&&
                     (chkHarian.isSelected()==false)&&(chkRetur.isSelected()==false)&&
                     (chkResepPulang.isSelected()==false)){
-                JOptionPane.showMessageDialog(null,"Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
+                fungsi.validasi.showMessage("Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
                 chkLaborat.requestFocus();
             }else if(tabMode2.getRowCount()==0){
                 laborat="No";radiologi="No";operasi="No";obat="No";
@@ -1753,7 +1753,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                     emptTeks2();
                 }
             }else if(tabMode2.getRowCount()>0){
-                JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Biaya Service Rawat Inap...!!!!");
+                fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Set Biaya Service Rawat Inap...!!!!");
                 NamaService.requestFocus();
             }
         }else if(TabSetting.getSelectedIndex()==2){
@@ -1769,7 +1769,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                     (chkKamar1.isSelected()==false)&&(chkRegistrasi1.isSelected()==false)&&
                     (chkHarian1.isSelected()==false)&&(chkRetur1.isSelected()==false)&&
                     (chkResepPulang1.isSelected()==false)){
-                JOptionPane.showMessageDialog(null,"Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
+                fungsi.validasi.showMessage("Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
                 chkLaborat.requestFocus();
             }else if(tabMode3.getRowCount()==0){
                 laborat="No";radiologi="No";operasi="No";obat="No";
@@ -1815,7 +1815,7 @@ public class DlgSetNota extends javax.swing.JDialog {
                     emptTeks3();
                 }
             }else if(tabMode3.getRowCount()>0){
-                JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Biaya Service Rawat Inap...!!!!");
+                fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu Set Biaya Service Rawat Inap...!!!!");
                 NamaService.requestFocus();
             }
         }
@@ -1856,10 +1856,10 @@ public class DlgSetNota extends javax.swing.JDialog {
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(TabSetting.getSelectedIndex()==0){
             if(tabMode.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 NotaRalan.requestFocus();
             }else if(NotaRalan.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(!NotaRalan.getText().trim().equals("")){
                 Sequel.queryu("delete from set_nota");
                 runBackground(() ->tampil());
@@ -1867,10 +1867,10 @@ public class DlgSetNota extends javax.swing.JDialog {
             }
         }else if(TabSetting.getSelectedIndex()==1){
             if(tabMode2.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 NamaService.requestFocus();
             }else if(NamaService.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(!NamaService.getText().trim().equals("")){
                 Sequel.queryu("delete from set_service_ranap");
                 runBackground(() ->tampil2());
@@ -1878,10 +1878,10 @@ public class DlgSetNota extends javax.swing.JDialog {
             }
         }else if(TabSetting.getSelectedIndex()==2){
             if(tabMode3.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
                 NamaService1.requestFocus();
             }else if(NamaService1.getText().trim().equals("")){
-                JOptionPane.showMessageDialog(null,"Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
+                fungsi.validasi.showMessage("Maaf, Gagal menghapus. Pilih dulu data yang mau dihapus.\nKlik data pada table untuk memilih...!!!!");
             }else if(!NamaService1.getText().trim().equals("")){
                 Sequel.queryu("delete from set_service_ranap_piutang");
                 runBackground(() ->tampil3());
@@ -1901,7 +1901,7 @@ public class DlgSetNota extends javax.swing.JDialog {
 
     private void BtnKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKeluarActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data jam minimal tidak boleh kosong ...!!!!");
+            fungsi.validasi.showMessage("Maaf, data jam minimal tidak boleh kosong ...!!!!");
             NotaRalan.requestFocus();
         }else if(! (tabMode.getRowCount()==0)) {
             dispose();
@@ -2010,7 +2010,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     (chkKamar.isSelected()==false)&&(chkRegistrasi.isSelected()==false)&&
                     (chkHarian.isSelected()==false)&&(chkRetur.isSelected()==false)&&
                     (chkResepPulang.isSelected()==false)){
-                JOptionPane.showMessageDialog(null,"Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
+                fungsi.validasi.showMessage("Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
                 chkLaborat.requestFocus();
             }else{
                 laborat="No";radiologi="No";operasi="No";obat="No";
@@ -2070,7 +2070,7 @@ private void NotaRalanKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     (chkKamar1.isSelected()==false)&&(chkRegistrasi1.isSelected()==false)&&
                     (chkHarian1.isSelected()==false)&&(chkRetur1.isSelected()==false)&&
                     (chkResepPulang1.isSelected()==false)){
-                JOptionPane.showMessageDialog(null,"Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
+                fungsi.validasi.showMessage("Maaf, Minimal harus ada 1 pilihan biaya yang dipakai ...!!!!");
                 chkLaborat.requestFocus();
             }else{
                 laborat="No";radiologi="No";operasi="No";obat="No";

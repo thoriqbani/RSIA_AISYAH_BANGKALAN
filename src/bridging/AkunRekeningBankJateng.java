@@ -471,7 +471,7 @@ public class AkunRekeningBankJateng extends javax.swing.JDialog {
                 emptTeks();
             }
         }else if(tabMode.getRowCount()>0){
-            JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu akun pengaturan ...!!!!");
+            fungsi.validasi.showMessage("Maaf, Hanya diijinkan satu akun pengaturan ...!!!!");
             TKd.requestFocus();
         }
         

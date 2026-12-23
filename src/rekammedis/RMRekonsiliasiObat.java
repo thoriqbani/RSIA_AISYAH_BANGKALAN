@@ -778,7 +778,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
 
     private void BtnTambahActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnTambahActionPerformed
         if(TNoRM.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Pilih terlebih dahulu pasien yang mau dimasukkan data rekonsiliasinya...");
+            fungsi.validasi.showMessage("Pilih terlebih dahulu pasien yang mau dimasukkan data rekonsiliasinya...");
             BtnTambah.requestFocus();
         }else{
             DlgTambahObatRekonsiliasi.setLocationRelativeTo(internalFrame1);
@@ -1128,7 +1128,7 @@ public final class RMRekonsiliasiObat extends javax.swing.JDialog {
             NmPetugas.setText(Sequel.CariPetugas(KdPetugas.getText()));
             if(NmPetugas.getText().equals("")){
                 KdPetugas.setText("");
-                JOptionPane.showMessageDialog(null,"User login bukan petugas...!!");
+                fungsi.validasi.showMessage("User login bukan petugas...!!");
             }
         } 
     }

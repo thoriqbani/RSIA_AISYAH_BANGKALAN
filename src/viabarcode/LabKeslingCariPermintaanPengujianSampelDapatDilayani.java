@@ -633,7 +633,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabModeTidakDapatDilayani.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabModeTidakDapatDilayani.getRowCount()!=0){
             try{
@@ -857,7 +857,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 LTotal.setText(tabModeTidakDapatDilayani.getRowCount()+"");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data dapat dilayani...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data dapat dilayani...!!!");
         }
     }//GEN-LAST:event_BtnHapusActionPerformed
 
@@ -1041,10 +1041,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                 form.setVisible(true);
                 this.setCursor(Cursor.getDefaultCursor());
             }else if(ChkAccor.isSelected()==false){
-                JOptionPane.showMessageDialog(null,"Silahkan tampilkan detail permintaan...!!!");
+                fungsi.validasi.showMessage("Silahkan tampilkan detail permintaan...!!!");
             }
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data dapat dilayani...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data dapat dilayani...!!!");
         }
     }//GEN-LAST:event_BtnPenugasanActionPerformed
 
@@ -1102,7 +1102,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih data permintaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih data permintaan...!!!");
         }
     }//GEN-LAST:event_ChkAccorActionPerformed
 

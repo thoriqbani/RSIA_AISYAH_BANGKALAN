@@ -1118,7 +1118,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             switch (TabRawat.getSelectedIndex()) {
                 case 0:
                     if(tabMode.getRowCount()==0){
-                        JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                        fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                         TCari.requestFocus();
                     }else if(tabMode.getRowCount()!=0){
                         try{
@@ -1481,7 +1481,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
             }
             this.setCursor(Cursor.getDefaultCursor());
         }else{
-            JOptionPane.showMessageDialog(null,"Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
+            fungsi.validasi.showMessage("Masih proses menampilkan data, harap tunggu terlebih dahulu...!");
         }
     }//GEN-LAST:event_BtnPrintActionPerformed
 
@@ -1573,7 +1573,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                             Sequel.Commit();
                          }else{
                             sukses=false;
-                            JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                            fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                             Sequel.RollBack();
                          }  
                          Sequel.AutoComitTrue();
@@ -1597,7 +1597,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
           }
         } 
     }else{
-        JOptionPane.showMessageDialog(null,"Silahkan pilih No.Faktur Penerimaan...!!!");
+        fungsi.validasi.showMessage("Silahkan pilih No.Faktur Penerimaan...!!!");
     }
           
 }//GEN-LAST:event_ppHapusActionPerformed
@@ -1618,7 +1618,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 this.setCursor(Cursor.getDefaultCursor());
             }   
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Faktur Penerimaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Faktur Penerimaan...!!!");
         }
             
     }//GEN-LAST:event_ppBayarActionPerformed
@@ -1637,7 +1637,7 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                 this.setCursor(Cursor.getDefaultCursor());
             }  
         }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Faktur Penerimaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Faktur Penerimaan...!!!");
         }
             
     }//GEN-LAST:event_ppUbahActionPerformed
@@ -1709,11 +1709,11 @@ private void ppHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
                     panggilPhoto();
                 }
             }else{
-                JOptionPane.showMessageDialog(null,"Silahkan buka Laporan 1...!!!");
+                fungsi.validasi.showMessage("Silahkan buka Laporan 1...!!!");
             }   
         }else{
             ChkAccor.setSelected(false);
-            JOptionPane.showMessageDialog(null,"Silahkan pilih No.Faktur Penerimaan...!!!");
+            fungsi.validasi.showMessage("Silahkan pilih No.Faktur Penerimaan...!!!");
         }   
     }//GEN-LAST:event_ChkAccorActionPerformed
 

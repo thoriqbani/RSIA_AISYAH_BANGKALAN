@@ -266,7 +266,7 @@ public final class BPJSCekReferensiPoliHFIS extends javax.swing.JDialog {
 
     private void BtnPrintActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPrintActionPerformed
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
             try{
@@ -588,7 +588,7 @@ public final class BPJSCekReferensiPoliHFIS extends javax.swing.JDialog {
                     }
                 }
             }else{
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText()); 
+                fungsi.validasi.showMessage(nameNode.path("message").asText()); 
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi : "+ex);

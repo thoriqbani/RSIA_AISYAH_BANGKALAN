@@ -495,7 +495,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
         if(tabPane!=null&&tabPane.getSelectedIndex()>0){
             JTable active = getActiveTable();
             if(active.getRowCount()==0){
-                JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+                fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
                 TCari.requestFocus();
                 return;
             }
@@ -530,7 +530,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
         }
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){            
             try{
@@ -811,7 +811,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                 }
             }
         }
-        if(skipped.length()>0){ JOptionPane.showMessageDialog(null,"Beberapa data tidak terkirim:"+skipped.toString(),"Info",JOptionPane.WARNING_MESSAGE); }
+        if(skipped.length()>0){ fungsi.validasi.showMessage("Beberapa data tidak terkirim:"+skipped.toString(),"Info",JOptionPane.WARNING_MESSAGE); }
     }//GEN-LAST:event_BtnKirimActionPerformed
 
     private void ppPilihSemuaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ppPilihSemuaActionPerformed
@@ -830,7 +830,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
 
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateActionPerformed
         if(tabPane!=null&&tabPane.getSelectedIndex()!=0){
-            JOptionPane.showMessageDialog(null,"Tombol Update hanya berlaku untuk Tab Vaksin Diberikan (Completed).");
+            fungsi.validasi.showMessage("Tombol Update hanya berlaku untuk Tab Vaksin Diberikan (Completed).");
             return;
         }
         StringBuilder skipped = new StringBuilder();
@@ -943,7 +943,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                 }
             }
         }
-        if(skipped.length()>0){ JOptionPane.showMessageDialog(null,"Beberapa data tidak terkirim:"+skipped.toString(),"Info",JOptionPane.WARNING_MESSAGE); }
+        if(skipped.length()>0){ fungsi.validasi.showMessage("Beberapa data tidak terkirim:"+skipped.toString(),"Info",JOptionPane.WARNING_MESSAGE); }
     }//GEN-LAST:event_BtnUpdateActionPerformed
 
     private String cariTglKadaluarsa(String noRawat, String noBatch, String kodeBrng, String noFaktur) {
@@ -1458,7 +1458,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
             }
         }
         if (skipped.length() > 0) {
-            JOptionPane.showMessageDialog(null, "Beberapa data penolakan tidak terkirim:" + skipped.toString(), "Info", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Beberapa data penolakan tidak terkirim:" + skipped.toString(), "Info", JOptionPane.WARNING_MESSAGE);
         }
     }
 
@@ -1525,7 +1525,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
             }
         }
         if (skipped.length() > 0) {
-            JOptionPane.showMessageDialog(null, "Beberapa data observasi KIPI tidak terkirim:" + skipped.toString(), "Info", JOptionPane.WARNING_MESSAGE);
+            fungsi.validasi.showMessage( "Beberapa data observasi KIPI tidak terkirim:" + skipped.toString(), "Info", JOptionPane.WARNING_MESSAGE);
         }
     }
 

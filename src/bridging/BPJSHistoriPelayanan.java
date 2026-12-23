@@ -430,7 +430,7 @@ public final class BPJSHistoriPelayanan extends javax.swing.JDialog {
                             form4.setVisible(true);
                             this.setCursor(Cursor.getDefaultCursor());
                         }else{
-                            JOptionPane.showMessageDialog(null,"Maaf silahkan pilih data terlebih dahulu..!!");
+                            fungsi.validasi.showMessage("Maaf silahkan pilih data terlebih dahulu..!!");
                         }
                         break;
                     case "Via Cek No.Rujukan RS di VClaim":
@@ -444,7 +444,7 @@ public final class BPJSHistoriPelayanan extends javax.swing.JDialog {
                             form5.setVisible(true);
                             this.setCursor(Cursor.getDefaultCursor());
                         }else{
-                            JOptionPane.showMessageDialog(null,"Maaf silahkan pilih data terlebih dahulu..!!");
+                            fungsi.validasi.showMessage("Maaf silahkan pilih data terlebih dahulu..!!");
                         }
                         break;
                     
@@ -527,7 +527,7 @@ public final class BPJSHistoriPelayanan extends javax.swing.JDialog {
                     }
                 }        
             }else {
-                JOptionPane.showMessageDialog(null,nameNode.path("message").asText());                
+                fungsi.validasi.showMessage(nameNode.path("message").asText());                
             }   
         } catch (Exception ex) {
             System.out.println("Notifikasi Peserta : "+ex);

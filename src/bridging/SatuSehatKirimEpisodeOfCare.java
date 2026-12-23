@@ -781,7 +781,7 @@ public final class SatuSehatKirimEpisodeOfCare extends javax.swing.JDialog {
         }
         
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, data yang dipilih kosong atau sudah memiliki ID EpisodeOfCare..!!");
+            fungsi.validasi.showMessage( "Maaf, data yang dipilih kosong atau sudah memiliki ID EpisodeOfCare..!!");
             return;
         }
 
@@ -978,7 +978,7 @@ public final class SatuSehatKirimEpisodeOfCare extends javax.swing.JDialog {
             }
         }
         if (hitungSiap == 0) {
-            JOptionPane.showMessageDialog(null, "Tidak ada data yang berstatus SIAP TUTUP pada tampilan tabel saat ini.");
+            fungsi.validasi.showMessage( "Tidak ada data yang berstatus SIAP TUTUP pada tampilan tabel saat ini.");
         }
     }
 
@@ -1029,7 +1029,7 @@ public final class SatuSehatKirimEpisodeOfCare extends javax.swing.JDialog {
         }
 
         if (jml == 0) {
-            JOptionPane.showMessageDialog(null, "Maaf, silakan centang atau pilih data episode yang mau ditutup..!!");
+            fungsi.validasi.showMessage( "Maaf, silakan centang atau pilih data episode yang mau ditutup..!!");
             return;
         }
 

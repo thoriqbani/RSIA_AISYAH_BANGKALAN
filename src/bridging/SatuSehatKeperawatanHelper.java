@@ -177,6 +177,7 @@ public class SatuSehatKeperawatanHelper {
             if (!idCondition.isEmpty()) {
                 sb.append(",\"addresses\":[{\"reference\":\"Condition/").append(escapeJson(idCondition)).append("\"}]");
             }
+            sb.append(",\"target\":[{\"dueDate\":\"").append(tglOnly).append("\"}]");
             sb.append("}");
 
             String[] res = postFhir(api, mapper, link + "/Goal", sb.toString());
@@ -247,6 +248,7 @@ public class SatuSehatKeperawatanHelper {
             }
             if (!idCondition.isEmpty()) {
                 sb.append("\"condition\":{\"reference\":\"Condition/").append(escapeJson(idCondition)).append("\"},");
+                sb.append("\"reasonReference\":[{\"reference\":\"Condition/").append(escapeJson(idCondition)).append("\"}],");
             }
             sb.append("\"mitigation\":\"").append(escapeJson(mitigation)).append("\"");
             sb.append("}");

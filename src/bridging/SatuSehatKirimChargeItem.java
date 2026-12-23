@@ -364,6 +364,15 @@ public final class SatuSehatKirimChargeItem extends javax.swing.JDialog {
                     if (!occUtc.isEmpty()) {
                         sb.append("\"occurrencePeriod\":{\"start\":\"").append(occUtc).append("\",\"end\":\"").append(occUtc).append("\"},");
                     }
+                    String nikDokter = Sequel.cariIsi(
+                        "select pegawai.no_ktp from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter " +
+                        "inner join pegawai on dokter.kd_dokter=pegawai.nik where reg_periksa.no_rawat=?", noRawat);
+                    if (nikDokter != null && !nikDokter.trim().isEmpty()) {
+                        String idPraktisi = cekViaSatuSehat.tampilIDParktisi(nikDokter.trim());
+                        if (idPraktisi != null && !idPraktisi.trim().isEmpty()) {
+                            sb.append("\"performer\":[{\"actor\":{\"reference\":\"Practitioner/").append(escJson(idPraktisi.trim())).append("\"}}],");
+                        }
+                    }
                     sb.append("\"quantity\":{\"value\":1}");
                     if (!idAccount.isEmpty()) {
                         sb.append(",\"account\":[{\"reference\":\"Account/").append(escJson(idAccount)).append("\"}]");

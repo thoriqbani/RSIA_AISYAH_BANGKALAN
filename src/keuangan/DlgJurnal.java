@@ -578,11 +578,11 @@ public class DlgJurnal extends javax.swing.JDialog {
         }else if(kredit.getText().trim().equals("0")&&debet.getText().trim().equals("0")){
             Valid.textKosong(debet,"Debet atau kredit");
         }else if(Jenis.getSelectedItem().toString().equals("Umum")&&tipe.getText().trim().equals("R")&&balance.getText().trim().equals("K")&&(!debet.getText().equals("0"))){
-            JOptionPane.showMessageDialog(null,"Maaf, Rekening memiliki tipe 'R' dan balance 'K'.\nDebet harus bernilai 0 !!!");
+            fungsi.validasi.showMessage("Maaf, Rekening memiliki tipe 'R' dan balance 'K'.\nDebet harus bernilai 0 !!!");
             debet.setText("0");
             debet.requestFocus();
         }else if(Jenis.getSelectedItem().toString().equals("Umum")&&tipe.getText().trim().equals("R")&&balance.getText().trim().equals("D")&&(!kredit.getText().equals("0"))){
-            JOptionPane.showMessageDialog(null,"Maaf, Rekening memiliki tipe 'R' dan balance 'D'.\nKredit harus bernilai 0 !!!");
+            fungsi.validasi.showMessage("Maaf, Rekening memiliki tipe 'R' dan balance 'D'.\nKredit harus bernilai 0 !!!");
             kredit.setText("0");
             kredit.requestFocus();
         }else{
@@ -602,7 +602,7 @@ public class DlgJurnal extends javax.swing.JDialog {
 
     private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusActionPerformed
         if(nmrek.getText().trim().equals("")){
-            JOptionPane.showMessageDialog(null,"Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
+            fungsi.validasi.showMessage("Maaf, Pilih dulu data yang akan Anda hapus dengan menklik data pada tabel...!!!");
             tbDokter.requestFocus();
         }else{
             tabMode.removeRow(tbDokter.getSelectedRow());
@@ -710,10 +710,10 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
         }else if(Ktg.getText().trim().equals("")){
             Valid.textKosong(Ktg,"Keterangan");
         }else if(tabMode.getRowCount()==0){
-            JOptionPane.showMessageDialog(null,"Maaf, data sudah habis...!!!!");
+            fungsi.validasi.showMessage("Maaf, data sudah habis...!!!!");
             kdrek.requestFocus();
         }else if(ttldebet!=ttlkredit){
-            JOptionPane.showMessageDialog(null,"Maaf, Antara total debet dan total kredit harus balance...!!!!");
+            fungsi.validasi.showMessage("Maaf, Antara total debet dan total kredit harus balance...!!!!");
             kdrek.requestFocus();
         }else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"Eeiiiiiits, udah bener belum data yang mau disimpan..??","Konfirmasi",JOptionPane.YES_NO_OPTION);
@@ -746,7 +746,7 @@ private void KdKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TKdKey
                     Sequel.Commit();
                     BtnBatalActionPerformed(null);
                 }else{
-                    JOptionPane.showMessageDialog(null,"Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
+                    fungsi.validasi.showMessage("Terjadi kesalahan saat pemrosesan data, transaksi dibatalkan.\nPeriksa kembali data sebelum melanjutkan menyimpan..!!");
                     Sequel.RollBack();
                 }
 
