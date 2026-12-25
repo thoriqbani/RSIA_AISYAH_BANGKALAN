@@ -5282,8 +5282,8 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
         if(KdImunisasi.getText().trim().equals("")||NmImunisasi.getText().trim().equals("")){
             Valid.textKosong(BtnImunisasi,"Imunisasi");
         }else{
-            if(Sequel.menyimpantf("riwayat_imunisasi","?,?,?","Riwayat Imunisasi",3,new String[]{
-                    TNoRM.getText(),KdImunisasi.getText(),ImunisasiKe.getSelectedItem().toString()
+            if(Sequel.menyimpantf("riwayat_imunisasi(no_rkm_medis,kode_imunisasi,no_imunisasi,no_rawat,tgl_imunisasi,jam_imunisasi,status_kirim,user,sumber)","?,?,?,?,CURDATE(),CURTIME(),0,?,'ANAMNESIS'","Riwayat Imunisasi",5,new String[]{
+                    TNoRM.getText(),KdImunisasi.getText(),ImunisasiKe.getSelectedItem().toString(),TNoRw.getText(),akses.getkode()
                 })==true){
                 KdImunisasi.setText("");
                 NmImunisasi.setText("");
@@ -5348,7 +5348,7 @@ public final class RMPenilaianAwalKeperawatanBayiAnak extends javax.swing.JDialo
     }//GEN-LAST:event_ImunisasiKeKeyPressed
 
     private void BtnHapusImunisasiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnHapusImunisasiActionPerformed
-        Sequel.queryu2("delete from riwayat_imunisasi where no_rkm_medis=? and kode_imunisasi=? and no_imunisasi=?",3,new String[]{TNoRM.getText(),KdImunisasi.getText(),ImunisasiKe.getSelectedItem().toString()});
+        Sequel.queryu2("delete from riwayat_imunisasi where no_rkm_medis=? and kode_imunisasi=? and no_imunisasi=? and sumber='ANAMNESIS'",3,new String[]{TNoRM.getText(),KdImunisasi.getText(),ImunisasiKe.getSelectedItem().toString()});
         DlgRiwayatImunisasi.dispose();
         runBackground(() ->tampilImunisasi());
     }//GEN-LAST:event_BtnHapusImunisasiActionPerformed

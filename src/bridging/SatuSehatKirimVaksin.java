@@ -787,7 +787,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                             String noFak = tbObat.getValueAt(i,28).toString();
                             if(noFak.startsWith("RIWAYAT|")){
                                 String[] p = noFak.split("\\|");
-                                if(p.length>=3&&Sequel.mengedittf2("riwayat_imunisasi","no_rawat=? and kode_imunisasi=? and no_imunisasi=?","satusehat_id=?,status_kirim=1",4,new String[]{
+                                if(p.length>=3&&Sequel.mengedittf2("riwayat_imunisasi","no_rawat=? and kode_imunisasi=? and no_imunisasi=? and ifnull(sumber,'TINDAKAN')='TINDAKAN'","satusehat_id=?,status_kirim=1",4,new String[]{
                                     response.asText(),tbObat.getValueAt(i,2).toString(),p[1],p[2]
                                 })==true){
                                     tbObat.setValueAt(response.asText(),i,27);
@@ -965,7 +965,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
         if (tgl.isEmpty() || tgl.equals("0000-00-00")) {
             tgl = Sequel.cariIsi(
                 "SELECT ifnull(date_format(tgl_expired,'%Y-%m-%d'),'') FROM riwayat_imunisasi " +
-                "WHERE no_rawat='" + noRawat.trim() + "' and trim(no_lot)='" + noBatch.trim() + "' limit 1"
+                "WHERE no_rawat='" + noRawat.trim() + "' and trim(no_lot)='" + noBatch.trim() + "' and ifnull(sumber,'TINDAKAN')='TINDAKAN' limit 1"
             );
         }
         return tgl;
@@ -1195,6 +1195,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                    "left join (select no_rawat,no_rkm_medis_ibu from penilaian_bayi_baru_lahir group by no_rawat) pbb on pbb.no_rawat=reg_periksa.no_rawat "+
                    "left join pasien as ibupasien on ibupasien.no_rkm_medis=pbb.no_rkm_medis_ibu "+
                    "where riwayat_imunisasi.no_rawat<>'' and riwayat_imunisasi.tgl_imunisasi is not null "+
+                   "and ifnull(riwayat_imunisasi.sumber,'TINDAKAN')='TINDAKAN' "+
                    "and riwayat_imunisasi.tgl_imunisasi between ? and ? "+
                    (TCari.getText().equals("")?"":"and (reg_periksa.no_rawat like ? or reg_periksa.no_rkm_medis like ? or "+
                    "pasien.nm_pasien like ? or pasien.no_ktp like ? or master_imunisasi.nama_imunisasi like ?)")

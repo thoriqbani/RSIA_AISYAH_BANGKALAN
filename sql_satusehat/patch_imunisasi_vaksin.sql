@@ -99,6 +99,24 @@ PREPARE st FROM @s; EXECUTE st; DEALLOCATE PREPARE st;
 SET @idx=(SELECT IF(COUNT(*)=0,'ALTER TABLE riwayat_imunisasi ADD KEY idx_sumber (sumber)','SELECT 1') FROM information_schema.statistics WHERE table_schema=DATABASE() AND table_name='riwayat_imunisasi' AND index_name='idx_sumber');
 PREPARE st_idx FROM @idx; EXECUTE st_idx; DEALLOCATE PREPARE st_idx;
 
+-- Backfill data historis yang diinput lewat popup Riwayat Imunisasi di Pengkajian Awal Keperawatan Bayi/Anak
+UPDATE riwayat_imunisasi
+SET sumber = 'ANAMNESIS'
+WHERE sumber = 'TINDAKAN'
+  AND status_kirim = 0
+  AND dosis_volume IS NULL
+  AND (dosis_satuan IS NULL OR dosis_satuan = '')
+  AND (rute IS NULL OR rute = '')
+  AND (lokasi_suntik IS NULL OR lokasi_suntik = '')
+  AND (no_lot IS NULL OR no_lot = '')
+  AND tgl_expired IS NULL
+  AND (produsen IS NULL OR produsen = '')
+  AND berat_badan IS NULL
+  AND tb IS NULL
+  AND panjang_badan IS NULL
+  AND (kd_dokter IS NULL OR kd_dokter = '')
+  AND (kd_perawat IS NULL OR kd_perawat = '');
+
 -- 3. Tabel penolakan vaksin & observasi pasca-vaksin / KIPI
 CREATE TABLE IF NOT EXISTS `imunisasi_penolakan` (
   `no_rawat` varchar(20) NOT NULL,
