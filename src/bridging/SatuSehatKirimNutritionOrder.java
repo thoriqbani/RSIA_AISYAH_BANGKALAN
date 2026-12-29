@@ -427,9 +427,10 @@ public final class SatuSehatKirimNutritionOrder extends javax.swing.JDialog {
         for(i=0;i<tbDiet.getRowCount();i++){
             if(tbDiet.getValueAt(i,0).toString().equals("true")){
                 String noRawat=tbDiet.getValueAt(i,2).toString();
+                String noRmPasien=tbDiet.getValueAt(i,3).toString();
                 String noKtpPasien=tbDiet.getValueAt(i,5).toString();
                 String idEncounter=tbDiet.getValueAt(i,6).toString();
-                if(noKtpPasien.equals("")||idEncounter.equals("")){
+                if(idEncounter.equals("")){
                     continue;
                 }
                 String tanggal=tbDiet.getValueAt(i,1).toString();
@@ -440,7 +441,8 @@ public final class SatuSehatKirimNutritionOrder extends javax.swing.JDialog {
                 String ktpDokter=tbDiet.getValueAt(i,9).toString();
                 String idExisting=tbDiet.getValueAt(i,10).toString();
                 try {
-                    idpasien=cekViaSatuSehat.tampilIDPasien(noKtpPasien);
+                    idpasien=cekViaSatuSehat.resolvePatientIHS(noRawat,noRmPasien,noKtpPasien,namaPasien);
+                    if(idpasien==null||idpasien.trim().isEmpty()) continue;
                     idpraktisi=(ktpDokter.equals("")||ktpDokter.equals("-"))?"":cekViaSatuSehat.tampilIDParktisi(ktpDokter);
                     try{
                         headers = new HttpHeaders();

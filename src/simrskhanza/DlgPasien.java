@@ -36,6 +36,7 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Desktop;
 import java.io.BufferedWriter;
@@ -50,7 +51,10 @@ import java.awt.event.WindowEvent;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.util.Date;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -58,6 +62,7 @@ import java.sql.PreparedStatement;
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -3705,6 +3710,179 @@ private void tbPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_
         }
 }//GEN-LAST:event_tbPasienKeyPressed
 
+private boolean cekDuplikatIdentitasPasien(String noRmKecuali){
+    String nik=TKtp.getText().trim();
+    String noPeserta=TNoPeserta.getText().trim();
+    String nama=TNm.getText().trim();
+    String tglLahir=Valid.SetTgl(DTPLahir.getSelectedItem()+"");
+    String jk=CmbJk.getSelectedItem().toString().substring(0,1).toUpperCase();
+    String ibu=NmIbu.getText().trim();
+
+    boolean hasNik=nik.length()>=8&&!nik.equals("-")&&!nik.matches("0+");
+    boolean hasPeserta=noPeserta.length()>=8&&!noPeserta.equals("-")&&!noPeserta.matches("0+");
+    boolean hasNama=nama.length()>=3&&!nama.equals("-");
+    boolean hasTgl=!tglLahir.equals("")&&!tglLahir.equals("0000-00-00");
+    boolean hasIbu=ibu.length()>=3&&!ibu.equals("-");
+
+    // 1. Cek konsistensi 16 digit NIK terhadap Tanggal Lahir & Jenis Kelamin
+    if(nik.matches("\\d{16}")&&hasTgl&&tglLahir.length()==10){
+        try{
+            int nikDd=Integer.parseInt(nik.substring(6,8));
+            int nikMm=Integer.parseInt(nik.substring(8,10));
+            int nikYy=Integer.parseInt(nik.substring(10,12));
+            String nikJk=(nikDd>40)?"P":"L";
+            int nikTgl=(nikDd>40)?(nikDd-40):nikDd;
+            int formDd=Integer.parseInt(tglLahir.substring(8,10));
+            int formMm=Integer.parseInt(tglLahir.substring(5,7));
+            int formYy=Integer.parseInt(tglLahir.substring(2,4));
+            StringBuilder mismatch=new StringBuilder();
+            if(nikTgl!=formDd||nikMm!=formMm||nikYy!=formYy){
+                mismatch.append(String.format("- Tanggal di NIK: %02d-%02d-%02d | Input Tgl Lahir: %02d-%02d-%02d\n",nikTgl,nikMm,nikYy,formDd,formMm,formYy));
+            }
+            if(!nikJk.equals(jk)){
+                mismatch.append("- Jenis kelamin di NIK: ").append(nikJk).append(" | Input JK: ").append(jk).append("\n");
+            }
+            if(mismatch.length()>0){
+                int pilih=JOptionPane.showConfirmDialog(rootPane,
+                    "PERINGATAN: Digit NIK tidak konsisten dengan data yang diinput!\n\n"+
+                    mismatch.toString()+
+                    "\nPastikan e-KTP fisik benar-benar milik pasien ini & tidak salah ketik.\n"+
+                    "Tetap lanjutkan simpan data?",
+                    "Cek Konsistensi NIK",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+                if(pilih!=JOptionPane.YES_OPTION){
+                    TKtp.requestFocus();
+                    return false;
+                }
+            }
+        }catch(Exception ex){
+            System.out.println("Notifikasi Cek Digit NIK : "+ex);
+        }
+    }
+
+    // 2. Bangun query pencarian duplikat lintas identifier (NIK, No.BPJS, Nama, Tgl Lahir + Ibu)
+    List<String> conds=new ArrayList<>();
+    List<String> params=new ArrayList<>();
+    if(hasNik){
+        conds.add("pasien.no_ktp=?");
+        params.add(nik);
+    }
+    if(hasPeserta){
+        conds.add("pasien.no_peserta=?");
+        params.add(noPeserta);
+    }
+    if(hasNama){
+        conds.add("pasien.nm_pasien=?");
+        params.add(nama);
+    }
+    if(hasTgl&&hasIbu){
+        conds.add("(pasien.tgl_lahir=? and pasien.nm_ibu=?)");
+        params.add(tglLahir);
+        params.add(ibu);
+    }
+    if(conds.isEmpty()) return true;
+
+    String sql="select pasien.no_rkm_medis,pasien.nm_pasien,pasien.no_ktp,pasien.no_peserta,"+
+               "pasien.tgl_lahir,pasien.jk,pasien.nm_ibu,pasien.no_tlp,"+
+               "concat_ws(', ',nullif(pasien.alamat,''),kelurahan.nm_kel,kecamatan.nm_kec,kabupaten.nm_kab) as alamat_lengkap "+
+               "from pasien "+
+               "left join kelurahan on pasien.kd_kel=kelurahan.kd_kel "+
+               "left join kecamatan on pasien.kd_kec=kecamatan.kd_kec "+
+               "left join kabupaten on pasien.kd_kab=kabupaten.kd_kab "+
+               "where pasien.no_rkm_medis<>? and ("+String.join(" or ",conds)+") "+
+               "limit 25";
+
+    DefaultTableModel mdl=new DefaultTableModel(null,new Object[]{
+        "Kecocokan","No.RM","Nama Pasien","NIK","No.Peserta","Tgl.Lahir","JK","Nama Ibu","Alamat","No.HP"
+    }){
+        @Override public boolean isCellEditable(int r,int c){return false;}
+    };
+
+    boolean adaBlokirKeras=false;
+    PreparedStatement psCek=null;
+    ResultSet rsCek=null;
+    try{
+        psCek=koneksi.prepareStatement(sql);
+        psCek.setString(1,noRmKecuali==null?"":noRmKecuali);
+        for(int idx=0;idx<params.size();idx++){
+            psCek.setString(idx+2,params.get(idx));
+        }
+        rsCek=psCek.executeQuery();
+        while(rsCek.next()){
+            String rRm=rsCek.getString("no_rkm_medis")==null?"":rsCek.getString("no_rkm_medis").trim();
+            String rNama=rsCek.getString("nm_pasien")==null?"":rsCek.getString("nm_pasien").trim();
+            String rNik=rsCek.getString("no_ktp")==null?"":rsCek.getString("no_ktp").trim();
+            String rPeserta=rsCek.getString("no_peserta")==null?"":rsCek.getString("no_peserta").trim();
+            String rTgl=rsCek.getString("tgl_lahir")==null?"":rsCek.getString("tgl_lahir").trim();
+            String rJk=rsCek.getString("jk")==null?"":rsCek.getString("jk").trim();
+            String rIbu=rsCek.getString("nm_ibu")==null?"":rsCek.getString("nm_ibu").trim();
+            String rAlamat=rsCek.getString("alamat_lengkap")==null?"":rsCek.getString("alamat_lengkap").trim();
+            String rTelp=rsCek.getString("no_tlp")==null?"":rsCek.getString("no_tlp").trim();
+
+            List<String> alasan=new ArrayList<>();
+            boolean kerasRow=false;
+            if(hasNik&&rNik.equalsIgnoreCase(nik)){
+                alasan.add("NIK SAMA");
+                kerasRow=true;
+            }
+            if(hasPeserta&&rPeserta.equalsIgnoreCase(noPeserta)){
+                alasan.add("NO.BPJS SAMA");
+                kerasRow=true;
+            }
+            if(hasNama&&rNama.equalsIgnoreCase(nama)){
+                if(hasTgl&&rTgl.equals(tglLahir)){
+                    alasan.add("NAMA+TGL LAHIR SAMA");
+                }else{
+                    alasan.add("NAMA SAMA");
+                }
+            }
+            if(hasTgl&&hasIbu&&rTgl.equals(tglLahir)&&rIbu.equalsIgnoreCase(ibu)&&!(hasNama&&rNama.equalsIgnoreCase(nama))){
+                alasan.add("TGL LAHIR+IBU SAMA");
+            }
+            if(kerasRow) adaBlokirKeras=true;
+
+            mdl.addRow(new Object[]{
+                String.join("; ",alasan),rRm,rNama,rNik,rPeserta,rTgl,rJk,rIbu,rAlamat,rTelp
+            });
+        }
+    }catch(Exception ex){
+        System.out.println("Notifikasi Cek Duplikat Pasien : "+ex);
+        JOptionPane.showMessageDialog(rootPane,"Gagal mengecek duplikat identitas pasien.\nSilakan cek koneksi database.","Error",JOptionPane.ERROR_MESSAGE);
+        return false;
+    }finally{
+        try{
+            if(rsCek!=null) rsCek.close();
+            if(psCek!=null) psCek.close();
+        }catch(Exception ex){}
+    }
+
+    if(mdl.getRowCount()==0) return true;
+
+    JTable tbl=new JTable(mdl);
+    tbl.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+    int[] widths={145,70,150,120,105,80,35,120,220,100};
+    for(int idx=0;idx<widths.length;idx++){
+        tbl.getColumnModel().getColumn(idx).setPreferredWidth(widths[idx]);
+    }
+    JScrollPane sp=new JScrollPane(tbl);
+    sp.setPreferredSize(new Dimension(920,220));
+
+    JPanel panel=new JPanel(new BorderLayout(0,8));
+    if(adaBlokirKeras){
+        panel.add(new JLabel("<html><b>DIBLOKIR: NIK atau No. Kartu BPJS sudah terdaftar pada No.RM lain!</b><br>"+
+            "Periksa ulang e-KTP/Kartu BPJS pasien. Gunakan No.RM yang sudah ada atau perbaiki salah ketik.</html>"),BorderLayout.NORTH);
+        panel.add(sp,BorderLayout.CENTER);
+        JOptionPane.showMessageDialog(rootPane,panel,"Duplikat Identitas Pasien (Blokir Keras)",JOptionPane.ERROR_MESSAGE);
+        return false;
+    }else{
+        panel.add(new JLabel("<html><b>PERINGATAN: Ditemukan pasien lain dengan Nama / Tgl.Lahir / Ibu yang sama!</b><br>"+
+            "Bandingkan NIK, Tgl.Lahir, Nama Ibu, Alamat & No.HP di bawah dengan e-KTP fisik pasien.<br>"+
+            "Apakah yakin ini pasien BERBEDA dan tetap lanjutkan simpan?</html>"),BorderLayout.NORTH);
+        panel.add(sp,BorderLayout.CENTER);
+        int pilih=JOptionPane.showConfirmDialog(rootPane,panel,"Peringatan Kemungkinan Pasien Kembar / Duplikat",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+        return pilih==JOptionPane.YES_OPTION;
+    }
+}
+
 private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
         if(TNo.getText().trim().equals("")){
             Valid.textKosong(TNo,"No.Rekam Medis");
@@ -3775,6 +3953,9 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
         }else if((chkPolri.isSelected()==true)&&nmjabatanpolri.getText().trim().equals("")){
             Valid.textKosong(nmjabatanpolri,"Jabatan POLRI");
         }else{
+            if(!cekDuplikatIdentitasPasien("")){
+                return;
+            }
             if(Kelurahan.isEditable()==true){
                 Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0",Kelurahan.getText()});
                 kdkel=Sequel.CariKodeKelurahan(Kelurahan.getText());
@@ -4121,6 +4302,9 @@ private void BtnEditActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST
         }else if((chkPolri.isSelected()==true)&&nmjabatanpolri.getText().trim().equals("")){
             Valid.textKosong(nmjabatanpolri,"Jabatan POLRI");
         }else{
+            if(!cekDuplikatIdentitasPasien(Kd2.getText().trim())){
+                return;
+            }
             if(Kelurahan.isEditable()==true){
                 Sequel.queryu4("insert ignore into kelurahan values(?,?)",2,new String[]{"0",Kelurahan.getText()});
                 kdkel=Sequel.CariKodeKelurahan(Kelurahan.getText());

@@ -102,6 +102,7 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     private JsonNode nameNode;
     private JsonNode response;
     private boolean statusantrean=true;
+    private String lastWarnApprovedKey="";
     private Calendar cal = Calendar.getInstance();
     private int day = cal.get(Calendar.DAY_OF_WEEK);
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -2896,7 +2897,17 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             Valid.textKosong(btnKecamatan,"Kecamatan");
         }else if (KdDPJP.getText().trim().equals("")||NmDPJP.getText().trim().equals("")) {
             Valid.textKosong(KdDPJP, "DPJP");
-        }else{  
+        }else{
+            String noKartuCek=NoKartu.getText().trim();
+            if(!normBPJS(cekViaBPJSKartu.noKartu).equals(noKartuCek)||!cekViaBPJSKartu.informasi.equals("OK")){
+                cekViaBPJSKartu.tampil(noKartuCek);
+            }
+            if(!cekViaBPJSKartu.informasi.equals("OK")){
+                return;
+            }
+            if(!validasiIdentitasPasienBPJS()){
+                return;
+            }
             if(JenisPelayanan.getSelectedIndex()==0){
                 insertSEP();
             }else if(JenisPelayanan.getSelectedIndex()==1){
@@ -4346,6 +4357,10 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
                 cekViaBPJSKartu.tampil(no_peserta);
                 if(cekViaBPJSKartu.informasi.equals("OK")){
                     if(cekViaBPJSKartu.statusPesertaketerangan.startsWith("AKTIF")){
+                        if(!validasiIdentitasPasienBPJS()){
+                            dispose();
+                            return;
+                        }
                         TPasien.setText(cekViaBPJSKartu.nama);
                         TglLahir.setText(cekViaBPJSKartu.tglLahir);
                         NIK.setText(cekViaBPJSKartu.nik);
@@ -7760,6 +7775,128 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
     }
     
     
+    private String normBPJS(String s){
+        if(s==null) return "";
+        String t=s.trim();
+        return t.equalsIgnoreCase("null")?"":t;
+    }
+
+    private String normNamaBPJS(String s){
+        return normBPJS(s).toUpperCase().replaceAll("[^A-Z0-9 ]"," ").replaceAll("\\s+"," ").trim();
+    }
+
+    private String normAngkaBPJS(String s){
+        return normBPJS(s).replaceAll("[^0-9]","");
+    }
+
+    private boolean validasiIdentitasPasienBPJS(){
+        String noRm=TNoRM.getText().trim();
+        if(noRm.equals("")) return true;
+
+        String dbNama="",dbNik="",dbNoPeserta="",dbTglLahir="",dbJk="",dbTelp="";
+        try{
+            ps=koneksi.prepareStatement(
+                "select pasien.nm_pasien,pasien.no_ktp,pasien.no_peserta,pasien.tgl_lahir,pasien.jk,pasien.no_tlp "+
+                "from pasien where pasien.no_rkm_medis=?");
+            try{
+                ps.setString(1,noRm);
+                rs=ps.executeQuery();
+                if(rs.next()){
+                    dbNama=normBPJS(rs.getString("nm_pasien"));
+                    dbNik=normBPJS(rs.getString("no_ktp"));
+                    dbNoPeserta=normBPJS(rs.getString("no_peserta"));
+                    dbTglLahir=normBPJS(rs.getString("tgl_lahir"));
+                    dbJk=normBPJS(rs.getString("jk"));
+                    dbTelp=normBPJS(rs.getString("no_tlp"));
+                }else{
+                    return true;
+                }
+            }finally{
+                if(rs!=null) rs.close();
+                if(ps!=null) ps.close();
+            }
+        }catch(Exception e){
+            System.out.println("Notifikasi Validasi Identitas BPJS : "+e);
+            JOptionPane.showMessageDialog(rootPane,"Gagal membaca data pasien lokal untuk validasi identitas BPJS.\nSilakan cek koneksi database.","Error",JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        String vcNama=normBPJS(cekViaBPJSKartu.nama);
+        String vcNik=normBPJS(cekViaBPJSKartu.nik);
+        String vcNoKartu=normBPJS(cekViaBPJSKartu.noKartu);
+        if(vcNoKartu.equals("")) vcNoKartu=normBPJS(NoKartu.getText());
+        String vcTglLahir=normBPJS(cekViaBPJSKartu.tglLahir);
+        String vcJk=normBPJS(cekViaBPJSKartu.sex).toUpperCase();
+        String vcNoMR=normBPJS(cekViaBPJSKartu.mrnoMR);
+        String vcTelp=normBPJS(cekViaBPJSKartu.mrnoTelepon);
+
+        StringBuilder keras=new StringBuilder();
+        StringBuilder lunak=new StringBuilder();
+
+        if(!dbNoPeserta.equals("")&&!vcNoKartu.equals("")&&!dbNoPeserta.equals(vcNoKartu)){
+            keras.append("- No. Kartu : SIMRS=").append(dbNoPeserta).append(" | VClaim=").append(vcNoKartu).append("\n");
+        }
+        if(!dbNik.equals("")&&!dbNik.equals("-")&&!dbNik.equals("0")&&!vcNik.equals("")){
+            if(!dbNik.equals(vcNik)){
+                keras.append("- NIK       : SIMRS=").append(dbNik).append(" | VClaim=").append(vcNik).append("\n");
+            }
+        }else if((dbNik.equals("")||dbNik.equals("-")||dbNik.equals("0"))&&!vcNik.equals("")){
+            lunak.append("- NIK di SIMRS masih kosong/belum lengkap (VClaim=").append(vcNik).append(")\n");
+        }
+        if(!dbTglLahir.equals("")&&!dbTglLahir.equals("0000-00-00")&&!vcTglLahir.equals("")&&!dbTglLahir.equals(vcTglLahir)){
+            keras.append("- Tgl Lahir : SIMRS=").append(dbTglLahir).append(" | VClaim=").append(vcTglLahir).append("\n");
+        }
+        if(!dbJk.equals("")&&!vcJk.equals("")&&!dbJk.toUpperCase().equals(vcJk)){
+            keras.append("- JK        : SIMRS=").append(dbJk).append(" | VClaim=").append(vcJk).append("\n");
+        }
+
+        if(!dbNama.equals("")&&!vcNama.equals("")&&!normNamaBPJS(dbNama).equals(normNamaBPJS(vcNama))){
+            lunak.append("- Nama      : SIMRS=").append(dbNama).append(" | VClaim=").append(vcNama).append("\n");
+        }
+        String rmLokalNorm=normAngkaBPJS(noRm).replaceFirst("^0+(?!$)","");
+        String rmVclaimNorm=normAngkaBPJS(vcNoMR).replaceFirst("^0+(?!$)","");
+        if(!rmVclaimNorm.equals("")&&!rmVclaimNorm.equals("0")&&!rmLokalNorm.equals(rmVclaimNorm)){
+            lunak.append("- No. RM    : SIMRS=").append(noRm).append(" | VClaim(mr.noMR)=").append(vcNoMR).append("\n");
+        }
+        String telpLokalNorm=normAngkaBPJS(dbTelp);
+        String telpVclaimNorm=normAngkaBPJS(vcTelp);
+        if(!telpLokalNorm.equals("")&&!telpVclaimNorm.equals("")&&!telpLokalNorm.equals(telpVclaimNorm)){
+            lunak.append("- No. Telp  : SIMRS=").append(dbTelp).append(" | VClaim=").append(vcTelp).append("\n");
+        }
+
+        if(keras.length()>0){
+            StringBuilder msg=new StringBuilder();
+            msg.append("VALIDASI IDENTITAS GAGAL - PEMBUATAN SEP DIBLOKIR!\n\n");
+            msg.append("No.RM: ").append(noRm).append(" | Nama SIMRS: ").append(dbNama).append("\n");
+            msg.append("Data SIMRS TIDAK COCOK dengan VClaim BPJS:\n");
+            msg.append(keras);
+            if(lunak.length()>0){
+                msg.append("\nPerbedaan tambahan:\n").append(lunak);
+            }
+            msg.append("\nRisiko: KTP/Kartu BPJS tertukar & klaim ditolak.\n");
+            msg.append("Periksa ulang e-KTP/biometrik pasien dan perbaiki data di menu Pasien sebelum membuat SEP.");
+            JOptionPane.showMessageDialog(rootPane,msg.toString(),"Peringatan Keras Identitas BPJS",JOptionPane.ERROR_MESSAGE);
+            return false;
+        }
+
+        if(lunak.length()>0){
+            String approveKey=noRm+"|"+vcNoKartu;
+            if(!approveKey.equals(lastWarnApprovedKey)){
+                StringBuilder msg=new StringBuilder();
+                msg.append("PERINGATAN: Ditemukan perbedaan data SIMRS vs VClaim BPJS:\n\n");
+                msg.append(lunak);
+                msg.append("\nPastikan pasien benar-benar orang yang sama (cek tgl lahir, alamat, foto e-KTP, & fingerprint).\n");
+                msg.append("Tetap lanjutkan pembuatan SEP?");
+                int pilih=JOptionPane.showConfirmDialog(rootPane,msg.toString(),"Konfirmasi Identitas Pasien",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
+                if(pilih!=JOptionPane.YES_OPTION){
+                    return false;
+                }
+                lastWarnApprovedKey=approveKey;
+            }
+        }
+        return true;
+    }
+
     private void insertSEP(){
         try {
             tglkkl="0000-00-00";

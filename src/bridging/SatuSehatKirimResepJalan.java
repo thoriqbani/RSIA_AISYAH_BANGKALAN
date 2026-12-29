@@ -404,11 +404,6 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                     continue;
                 }
 
-                if (ktpPasien.equals("")) {
-                    fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nNo. KTP Pasien (" + nmPasien + ") kosong.");
-                    continue;
-                }
-
                 if (ktpDokter.equals("")) {
                     fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nNo. KTP Dokter (" + nmDokter + ") kosong di data pegawai/dokter.");
                     continue;
@@ -416,7 +411,7 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
 
                 try {
                     iddokter = cekViaSatuSehat.tampilIDParktisi(ktpDokter);
-                    idpasien = cekViaSatuSehat.tampilIDPasien(ktpPasien);
+                    idpasien = cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i, 1).toString(), tbObat.getValueAt(i, 2).toString(), ktpPasien, nmPasien);
 
                     if (iddokter == null || iddokter.trim().equals("")) {
                         fungsi.validasi.showMessage( "Gagal kirim resep " + noResep + "!\nID Praktisi Dokter (" + nmDokter + ", KTP: " + ktpDokter + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK dokter valid dan terdaftar di SATUSEHAT Kemkes.");
@@ -485,11 +480,6 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
                     continue;
                 }
 
-                if (ktpPasien.equals("")) {
-                    fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nNo. KTP Pasien (" + nmPasien + ") kosong.");
-                    continue;
-                }
-
                 if (ktpDokter.equals("")) {
                     fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nNo. KTP Dokter (" + nmDokter + ") kosong di data pegawai/dokter.");
                     continue;
@@ -497,7 +487,7 @@ public final class SatuSehatKirimResepJalan extends javax.swing.JDialog {
 
                 try {
                     iddokter = cekViaSatuSehat.tampilIDParktisi(ktpDokter);
-                    idpasien = cekViaSatuSehat.tampilIDPasien(ktpPasien);
+                    idpasien = cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i, 1).toString(), tbObat.getValueAt(i, 2).toString(), ktpPasien, nmPasien);
 
                     if (iddokter == null || iddokter.trim().equals("")) {
                         fungsi.validasi.showMessage( "Gagal update resep " + noResep + "!\nID Praktisi Dokter (" + nmDokter + ", KTP: " + ktpDokter + ") tidak ditemukan di SATUSEHAT.\nPastikan NIK dokter valid dan terdaftar di SATUSEHAT Kemkes.");

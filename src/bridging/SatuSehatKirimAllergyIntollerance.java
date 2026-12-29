@@ -520,7 +520,7 @@ public final class SatuSehatKirimAllergyIntollerance extends javax.swing.JDialog
 //                                rs.getString("id_lokasi_satusehat"), rs.getString("stts"), rs.getString("status_lanjut"), rs.getString("tgl_perawatan"), rs.getString("id_encounter"), rs.getString("category"),
 //                                rs.getString("allergy_code"), rs.getString("system"), rs.getString("display"), rs.getString("note"), rs.getString("id_allergy")
                     iddokter = cekViaSatuSehat.tampilIDParktisi(tbKamar.getValueAt(i, 7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tbKamar.getValueAt(i, 4).toString());
+                    idpasien = cekViaSatuSehat.resolvePatientIHS(tbKamar.getValueAt(i, 1).toString(), tbKamar.getValueAt(i, 2).toString(), tbKamar.getValueAt(i, 4).toString(), tbKamar.getValueAt(i, 3).toString()); if (idpasien == null || idpasien.trim().isEmpty()) continue;
                     try {
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);

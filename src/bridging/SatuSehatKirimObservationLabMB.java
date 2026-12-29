@@ -704,7 +704,6 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
             List<Integer> rowIndices = new ArrayList<>();
             for (i = 0; i < tbObat.getRowCount(); i++) {
                 if (tbObat.getValueAt(i, 0).toString().equals("true") && 
-                    (!tbObat.getValueAt(i, 4).toString().equals("")) && 
                     (!tbObat.getValueAt(i, 16).toString().equals(""))) {
                     
                     String idObs = (tbObat.getValueAt(i, 18) == null) ? "" : tbObat.getValueAt(i, 18).toString().trim();
@@ -752,7 +751,12 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
         
         for (int row : batchRows) {
             try {
-                idpasien = cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(row, 4).toString());
+                idpasien = cekViaSatuSehat.resolvePatientIHS(
+                    tbObat.getValueAt(row, 1).toString(),
+                    tbObat.getValueAt(row, 2).toString(),
+                    tbObat.getValueAt(row, 4).toString(),
+                    tbObat.getValueAt(row, 3).toString()
+                );
                 iddokter = cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(row, 16).toString());
                 
                 if (idpasien.equals("") || iddokter.equals("")) {
@@ -853,7 +857,12 @@ public final class SatuSehatKirimObservationLabMB extends javax.swing.JDialog {
 
     private void kirimSingle(int row, boolean isUpdate) {
         try {
-            idpasien = cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(row, 4).toString());
+            idpasien = cekViaSatuSehat.resolvePatientIHS(
+                tbObat.getValueAt(row, 1).toString(),
+                tbObat.getValueAt(row, 2).toString(),
+                tbObat.getValueAt(row, 4).toString(),
+                tbObat.getValueAt(row, 3).toString()
+            );
             iddokter = cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(row, 16).toString());
             
             if (idpasien.equals("") || iddokter.equals("")) {

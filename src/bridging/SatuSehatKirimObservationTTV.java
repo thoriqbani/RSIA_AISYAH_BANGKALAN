@@ -2159,10 +2159,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
         for(int tabIdx=0; tabIdx<10; tabIdx++){
         if(tabIdx==0){
             for(i=0;i<tbSuhu.getRowCount();i++){
-                if(tbSuhu.getValueAt(i,0).toString().equals("true")&&(!tbSuhu.getValueAt(i,5).toString().equals(""))&&(!tbSuhu.getValueAt(i,12).toString().equals(""))&&tbSuhu.getValueAt(i,15).toString().equals("")){
+                if(tbSuhu.getValueAt(i,0).toString().equals("true")&&(!tbSuhu.getValueAt(i,12).toString().equals(""))&&tbSuhu.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbSuhu.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbSuhu.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbSuhu.getValueAt(i,2).toString(),tbSuhu.getValueAt(i,3).toString(),tbSuhu.getValueAt(i,5).toString(),tbSuhu.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbSuhu.getValueAt(i,13).toString(), tbSuhu.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2237,10 +2237,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==1){
             for(i=0;i<tbRespirasi.getRowCount();i++){
-                if(tbRespirasi.getValueAt(i,0).toString().equals("true")&&(!tbRespirasi.getValueAt(i,5).toString().equals(""))&&(!tbRespirasi.getValueAt(i,12).toString().equals(""))&&tbRespirasi.getValueAt(i,15).toString().equals("")){
+                if(tbRespirasi.getValueAt(i,0).toString().equals("true")&&(!tbRespirasi.getValueAt(i,12).toString().equals(""))&&tbRespirasi.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbRespirasi.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbRespirasi.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbRespirasi.getValueAt(i,2).toString(),tbRespirasi.getValueAt(i,3).toString(),tbRespirasi.getValueAt(i,5).toString(),tbRespirasi.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbRespirasi.getValueAt(i,13).toString(), tbRespirasi.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2315,10 +2315,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==2){
             for(i=0;i<tbNadi.getRowCount();i++){
-                if(tbNadi.getValueAt(i,0).toString().equals("true")&&(!tbNadi.getValueAt(i,5).toString().equals(""))&&(!tbNadi.getValueAt(i,12).toString().equals(""))&&tbNadi.getValueAt(i,15).toString().equals("")){
+                if(tbNadi.getValueAt(i,0).toString().equals("true")&&(!tbNadi.getValueAt(i,12).toString().equals(""))&&tbNadi.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbNadi.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbNadi.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbNadi.getValueAt(i,2).toString(),tbNadi.getValueAt(i,3).toString(),tbNadi.getValueAt(i,5).toString(),tbNadi.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbNadi.getValueAt(i,13).toString(), tbNadi.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2393,10 +2393,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==3){
             for(i=0;i<tbSpO2.getRowCount();i++){
-                if(tbSpO2.getValueAt(i,0).toString().equals("true")&&(!tbSpO2.getValueAt(i,5).toString().equals(""))&&(!tbSpO2.getValueAt(i,12).toString().equals(""))&&tbSpO2.getValueAt(i,15).toString().equals("")){
+                if(tbSpO2.getValueAt(i,0).toString().equals("true")&&(!tbSpO2.getValueAt(i,12).toString().equals(""))&&tbSpO2.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbSpO2.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbSpO2.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbSpO2.getValueAt(i,2).toString(),tbSpO2.getValueAt(i,3).toString(),tbSpO2.getValueAt(i,5).toString(),tbSpO2.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbSpO2.getValueAt(i,13).toString(), tbSpO2.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2471,10 +2471,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==4){
             for(i=0;i<tbGCS.getRowCount();i++){
-                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!tbGCS.getValueAt(i,5).toString().equals(""))&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&tbGCS.getValueAt(i,15).toString().equals("")){
+                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&tbGCS.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbGCS.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbGCS.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbGCS.getValueAt(i,2).toString(),tbGCS.getValueAt(i,3).toString(),tbGCS.getValueAt(i,5).toString(),tbGCS.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbGCS.getValueAt(i,13).toString(), tbGCS.getValueAt(i,14).toString());
                             String valGcsClean = cleanGCSValue(tbGCS.getValueAt(i,10).toString());
@@ -2549,10 +2549,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==5){
             for(i=0;i<tbKesadaran.getRowCount();i++){
-                if(tbKesadaran.getValueAt(i,0).toString().equals("true")&&(!tbKesadaran.getValueAt(i,5).toString().equals(""))&&(!tbKesadaran.getValueAt(i,12).toString().equals(""))&&tbKesadaran.getValueAt(i,15).toString().equals("")){
+                if(tbKesadaran.getValueAt(i,0).toString().equals("true")&&(!tbKesadaran.getValueAt(i,12).toString().equals(""))&&tbKesadaran.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbKesadaran.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbKesadaran.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbKesadaran.getValueAt(i,2).toString(),tbKesadaran.getValueAt(i,3).toString(),tbKesadaran.getValueAt(i,5).toString(),tbKesadaran.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbKesadaran.getValueAt(i,13).toString(), tbKesadaran.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2624,10 +2624,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==6){
             for(i=0;i<tbTensi.getRowCount();i++){
-                if(tbTensi.getValueAt(i,0).toString().equals("true")&&(!tbTensi.getValueAt(i,5).toString().equals(""))&&(!tbTensi.getValueAt(i,12).toString().equals(""))&&tbTensi.getValueAt(i,15).toString().equals("")){
+                if(tbTensi.getValueAt(i,0).toString().equals("true")&&(!tbTensi.getValueAt(i,12).toString().equals(""))&&tbTensi.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbTensi.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbTensi.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbTensi.getValueAt(i,2).toString(),tbTensi.getValueAt(i,3).toString(),tbTensi.getValueAt(i,5).toString(),tbTensi.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         arrSplit = tbTensi.getValueAt(i,10).toString().split("/");
                         sistole="0";
                         try {
@@ -2750,10 +2750,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==7){
             for(i=0;i<tbTB.getRowCount();i++){
-                if(tbTB.getValueAt(i,0).toString().equals("true")&&(!tbTB.getValueAt(i,5).toString().equals(""))&&(!tbTB.getValueAt(i,12).toString().equals(""))&&tbTB.getValueAt(i,15).toString().equals("")){
+                if(tbTB.getValueAt(i,0).toString().equals("true")&&(!tbTB.getValueAt(i,12).toString().equals(""))&&tbTB.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbTB.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbTB.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbTB.getValueAt(i,2).toString(),tbTB.getValueAt(i,3).toString(),tbTB.getValueAt(i,5).toString(),tbTB.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbTB.getValueAt(i,13).toString(), tbTB.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2828,10 +2828,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==8){
             for(i=0;i<tbBB.getRowCount();i++){
-                if(tbBB.getValueAt(i,0).toString().equals("true")&&(!tbBB.getValueAt(i,5).toString().equals(""))&&(!tbBB.getValueAt(i,12).toString().equals(""))&&tbBB.getValueAt(i,15).toString().equals("")){
+                if(tbBB.getValueAt(i,0).toString().equals("true")&&(!tbBB.getValueAt(i,12).toString().equals(""))&&tbBB.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbBB.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbBB.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbBB.getValueAt(i,2).toString(),tbBB.getValueAt(i,3).toString(),tbBB.getValueAt(i,5).toString(),tbBB.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbBB.getValueAt(i,13).toString(), tbBB.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -2957,10 +2957,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==9){
             for(i=0;i<tbLP.getRowCount();i++){
-                if(tbLP.getValueAt(i,0).toString().equals("true")&&(!tbLP.getValueAt(i,5).toString().equals(""))&&(!tbLP.getValueAt(i,12).toString().equals(""))&&tbLP.getValueAt(i,15).toString().equals("")){
+                if(tbLP.getValueAt(i,0).toString().equals("true")&&(!tbLP.getValueAt(i,12).toString().equals(""))&&tbLP.getValueAt(i,15).toString().equals("")){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbLP.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbLP.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbLP.getValueAt(i,2).toString(),tbLP.getValueAt(i,3).toString(),tbLP.getValueAt(i,5).toString(),tbLP.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbLP.getValueAt(i,13).toString(), tbLP.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3081,10 +3081,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
         for(int tabIdx=0;tabIdx<10;tabIdx++){
         if(tabIdx==0){
             for(i=0;i<tbSuhu.getRowCount();i++){
-                if(tbSuhu.getValueAt(i,0).toString().equals("true")&&(!tbSuhu.getValueAt(i,5).toString().equals(""))&&(!tbSuhu.getValueAt(i,12).toString().equals(""))&&(!tbSuhu.getValueAt(i,15).toString().equals(""))){
+                if(tbSuhu.getValueAt(i,0).toString().equals("true")&&(!tbSuhu.getValueAt(i,12).toString().equals(""))&&(!tbSuhu.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbSuhu.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbSuhu.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbSuhu.getValueAt(i,2).toString(),tbSuhu.getValueAt(i,3).toString(),tbSuhu.getValueAt(i,5).toString(),tbSuhu.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbSuhu.getValueAt(i,13).toString(), tbSuhu.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3151,10 +3151,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==1){
             for(i=0;i<tbRespirasi.getRowCount();i++){
-                if(tbRespirasi.getValueAt(i,0).toString().equals("true")&&(!tbRespirasi.getValueAt(i,5).toString().equals(""))&&(!tbRespirasi.getValueAt(i,12).toString().equals(""))&&(!tbRespirasi.getValueAt(i,15).toString().equals(""))){
+                if(tbRespirasi.getValueAt(i,0).toString().equals("true")&&(!tbRespirasi.getValueAt(i,12).toString().equals(""))&&(!tbRespirasi.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbRespirasi.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbRespirasi.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbRespirasi.getValueAt(i,2).toString(),tbRespirasi.getValueAt(i,3).toString(),tbRespirasi.getValueAt(i,5).toString(),tbRespirasi.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbRespirasi.getValueAt(i,13).toString(), tbRespirasi.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3221,10 +3221,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==2){
             for(i=0;i<tbNadi.getRowCount();i++){
-                if(tbNadi.getValueAt(i,0).toString().equals("true")&&(!tbNadi.getValueAt(i,5).toString().equals(""))&&(!tbNadi.getValueAt(i,12).toString().equals(""))&&(!tbNadi.getValueAt(i,15).toString().equals(""))){
+                if(tbNadi.getValueAt(i,0).toString().equals("true")&&(!tbNadi.getValueAt(i,12).toString().equals(""))&&(!tbNadi.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbNadi.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbNadi.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbNadi.getValueAt(i,2).toString(),tbNadi.getValueAt(i,3).toString(),tbNadi.getValueAt(i,5).toString(),tbNadi.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbNadi.getValueAt(i,13).toString(), tbNadi.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3291,10 +3291,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==3){
             for(i=0;i<tbSpO2.getRowCount();i++){
-                if(tbSpO2.getValueAt(i,0).toString().equals("true")&&(!tbSpO2.getValueAt(i,5).toString().equals(""))&&(!tbSpO2.getValueAt(i,12).toString().equals(""))&&(!tbSpO2.getValueAt(i,15).toString().equals(""))){
+                if(tbSpO2.getValueAt(i,0).toString().equals("true")&&(!tbSpO2.getValueAt(i,12).toString().equals(""))&&(!tbSpO2.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbSpO2.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbSpO2.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbSpO2.getValueAt(i,2).toString(),tbSpO2.getValueAt(i,3).toString(),tbSpO2.getValueAt(i,5).toString(),tbSpO2.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbSpO2.getValueAt(i,13).toString(), tbSpO2.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3361,10 +3361,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==4){
             for(i=0;i<tbGCS.getRowCount();i++){
-                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!tbGCS.getValueAt(i,5).toString().equals(""))&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&(!tbGCS.getValueAt(i,15).toString().equals(""))){
+                if(tbGCS.getValueAt(i,0).toString().equals("true")&&(!tbGCS.getValueAt(i,12).toString().equals(""))&&(!tbGCS.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbGCS.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbGCS.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbGCS.getValueAt(i,2).toString(),tbGCS.getValueAt(i,3).toString(),tbGCS.getValueAt(i,5).toString(),tbGCS.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String valGcsClean = cleanGCSValue(tbGCS.getValueAt(i,10).toString());
                             String effDT = clampEffectiveDateTime(tbGCS.getValueAt(i,13).toString(), tbGCS.getValueAt(i,14).toString());
@@ -3431,10 +3431,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==5){
             for(i=0;i<tbKesadaran.getRowCount();i++){
-                if(tbKesadaran.getValueAt(i,0).toString().equals("true")&&(!tbKesadaran.getValueAt(i,5).toString().equals(""))&&(!tbKesadaran.getValueAt(i,12).toString().equals(""))&&(!tbKesadaran.getValueAt(i,15).toString().equals(""))){
+                if(tbKesadaran.getValueAt(i,0).toString().equals("true")&&(!tbKesadaran.getValueAt(i,12).toString().equals(""))&&(!tbKesadaran.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbKesadaran.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbKesadaran.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbKesadaran.getValueAt(i,2).toString(),tbKesadaran.getValueAt(i,3).toString(),tbKesadaran.getValueAt(i,5).toString(),tbKesadaran.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbKesadaran.getValueAt(i,13).toString(), tbKesadaran.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3498,10 +3498,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==6){
             for(i=0;i<tbTensi.getRowCount();i++){
-                if(tbTensi.getValueAt(i,0).toString().equals("true")&&(!tbTensi.getValueAt(i,5).toString().equals(""))&&(!tbTensi.getValueAt(i,12).toString().equals(""))&&(!tbTensi.getValueAt(i,15).toString().equals(""))){
+                if(tbTensi.getValueAt(i,0).toString().equals("true")&&(!tbTensi.getValueAt(i,12).toString().equals(""))&&(!tbTensi.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbTensi.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbTensi.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbTensi.getValueAt(i,2).toString(),tbTensi.getValueAt(i,3).toString(),tbTensi.getValueAt(i,5).toString(),tbTensi.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         arrSplit = tbTensi.getValueAt(i,10).toString().split("/");
                         sistole="0";
                         try {
@@ -3616,10 +3616,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==7){
             for(i=0;i<tbTB.getRowCount();i++){
-                if(tbTB.getValueAt(i,0).toString().equals("true")&&(!tbTB.getValueAt(i,5).toString().equals(""))&&(!tbTB.getValueAt(i,12).toString().equals(""))&&(!tbTB.getValueAt(i,15).toString().equals(""))){
+                if(tbTB.getValueAt(i,0).toString().equals("true")&&(!tbTB.getValueAt(i,12).toString().equals(""))&&(!tbTB.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbTB.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbTB.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbTB.getValueAt(i,2).toString(),tbTB.getValueAt(i,3).toString(),tbTB.getValueAt(i,5).toString(),tbTB.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbTB.getValueAt(i,13).toString(), tbTB.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3686,10 +3686,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==8){
             for(i=0;i<tbBB.getRowCount();i++){
-                if(tbBB.getValueAt(i,0).toString().equals("true")&&(!tbBB.getValueAt(i,5).toString().equals(""))&&(!tbBB.getValueAt(i,12).toString().equals(""))&&(!tbBB.getValueAt(i,15).toString().equals(""))){
+                if(tbBB.getValueAt(i,0).toString().equals("true")&&(!tbBB.getValueAt(i,12).toString().equals(""))&&(!tbBB.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbBB.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbBB.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbBB.getValueAt(i,2).toString(),tbBB.getValueAt(i,3).toString(),tbBB.getValueAt(i,5).toString(),tbBB.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbBB.getValueAt(i,13).toString(), tbBB.getValueAt(i,14).toString());
                             headers = new HttpHeaders();
@@ -3807,10 +3807,10 @@ public final class SatuSehatKirimObservationTTV extends javax.swing.JDialog {
             }
         }else if(tabIdx==9){
             for(i=0;i<tbLP.getRowCount();i++){
-                if(tbLP.getValueAt(i,0).toString().equals("true")&&(!tbLP.getValueAt(i,5).toString().equals(""))&&(!tbLP.getValueAt(i,12).toString().equals(""))&&(!tbLP.getValueAt(i,15).toString().equals(""))){
+                if(tbLP.getValueAt(i,0).toString().equals("true")&&(!tbLP.getValueAt(i,12).toString().equals(""))&&(!tbLP.getValueAt(i,15).toString().equals(""))){
                     try {
                         iddokter=cekViaSatuSehat.tampilIDParktisi(tbLP.getValueAt(i,12).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbLP.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbLP.getValueAt(i,2).toString(),tbLP.getValueAt(i,3).toString(),tbLP.getValueAt(i,5).toString(),tbLP.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             String effDT = clampEffectiveDateTime(tbLP.getValueAt(i,13).toString(), tbLP.getValueAt(i,14).toString());
                             headers = new HttpHeaders();

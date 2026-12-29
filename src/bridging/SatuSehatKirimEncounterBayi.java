@@ -426,36 +426,55 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
             String sql = 
                 "SELECT " +
                 "pb.no_rkm_medis, " +
-                "p.nm_pasien as nm_bayi, " +
-                "p.jk, " +
-                "p.tgl_lahir, " +
-                "ifnull(pb.jam_lahir, '00:00:00') as jam_lahir, " +
-                "coalesce(nullif(rp.no_rawat, ''), nullif(pbb.no_rawat, ''), nullif(rg.no_rawat2, ''), '-') as no_rawat_bayi, " +
-                "coalesce(nullif(rg.no_rawat, ''), nullif(pbb_ibu.no_rawat, ''), nullif(rp_ibu.no_rawat, ''), '') as no_rawat_ibu, " +
-                "coalesce(nullif(bim.nik_ibu, ''), nullif(ibu_bim.no_ktp, ''), nullif(ibu_pbb.no_ktp, ''), nullif(ibu.no_ktp, ''), '') as nik_ibu, " +
-                "coalesce(nullif(ibu_bim.nm_pasien, ''), nullif(ibu_pbb.nm_pasien, ''), nullif(bim.nama_ibu, ''), nullif(ibu.nm_pasien, ''), nullif(p.nm_ibu, ''), '') as nm_ibu, " +
-                "coalesce(nullif(sbl.ihs_bayi, ''), nullif(sbl_rm.ihs_bayi, ''), '') as ihs_bayi, " +
-                "coalesce(nullif(pb.penolong, ''), nullif(pbb.kd_dokter, ''), nullif(rp.kd_dokter, ''), '') as kd_dokter, " +
-                "coalesce(nullif(d.nm_dokter, ''), nullif(peg.nama, ''), '') as nm_dokter, " +
-                "ifnull(peg.no_ktp, '') as no_ktp_dokter, " +
-                "coalesce(nullif(ki.kd_kamar, ''), nullif(ki_ibu.kd_kamar, ''), '') as kd_kamar, " +
-                "coalesce(nullif(b.nm_bangsal, ''), nullif(b_ibu.nm_bangsal, ''), nullif(pol.nm_poli, ''), 'Ruang Perinatologi') as nm_ruang, " +
-                "coalesce(nullif(map_kamar.id_lokasi_satusehat, ''), nullif(map_kamar_ibu.id_lokasi_satusehat, ''), nullif(map_poli.id_lokasi_satusehat, ''), '') as id_lokasi_satusehat, " +
-                "concat(coalesce(nullif(ki.tgl_keluar, '0000-00-00'), nullif(ki_ibu.tgl_keluar, '0000-00-00'), p.tgl_lahir), 'T', coalesce(nullif(ki.jam_keluar, '00:00:00'), nullif(ki_ibu.jam_keluar, '00:00:00'), ifnull(pb.jam_lahir, '00:00:00')), '+07:00') as tgl_selesai, " +
-                "coalesce(nullif(se_bayi.id_encounter, ''), nullif(se_rm.id_encounter, ''), '') as id_encounter_bayi, " +
-                "ifnull(se_ibu.id_encounter, '') as id_encounter_ibu, " +
-                "ifnull(eoc.id_episodeofcare, '') as id_episodeofcare " +
+                "MAX(p.nm_pasien) as nm_bayi, " +
+                "MAX(p.jk) as jk, " +
+                "MAX(p.tgl_lahir) as tgl_lahir, " +
+                "MAX(ifnull(pb.jam_lahir, '00:00:00')) as jam_lahir, " +
+                "MAX(coalesce(nullif(rp.no_rawat, ''), nullif(pbb.no_rawat, ''), nullif(rg.no_rawat2, ''), '-')) as no_rawat_bayi, " +
+                "MAX(coalesce(nullif(rg.no_rawat, ''), nullif(pbb_ibu.no_rawat, ''), nullif(rp_ibu.no_rawat, ''), '')) as no_rawat_ibu, " +
+                "MAX(coalesce(nullif(bim.nik_ibu, ''), nullif(ibu_bim.no_ktp, ''), nullif(ibu_pbb.no_ktp, ''), nullif(ibu_pmrn.no_ktp, ''), nullif(ibu.no_ktp, ''), '')) as nik_ibu, " +
+                "MAX(coalesce(nullif(ibu_bim.nm_pasien, ''), nullif(ibu_pbb.nm_pasien, ''), nullif(ibu_pmrn.nm_pasien, ''), nullif(bim.nama_ibu, ''), nullif(ibu.nm_pasien, ''), nullif(p.nm_ibu, ''), '')) as nm_ibu, " +
+                "MAX(coalesce(nullif(sbl.ihs_bayi, ''), nullif(sbl_rm.ihs_bayi, ''), '')) as ihs_bayi, " +
+                "MAX(coalesce(nullif(pb.penolong, ''), nullif(pbb.kd_dokter, ''), nullif(rp.kd_dokter, ''), '')) as kd_dokter, " +
+                "MAX(coalesce(nullif(d.nm_dokter, ''), nullif(peg.nama, ''), '')) as nm_dokter, " +
+                "MAX(ifnull(peg.no_ktp, '')) as no_ktp_dokter, " +
+                "MAX(coalesce(nullif(ki.kd_kamar, ''), nullif(ki_ibu.kd_kamar, ''), '')) as kd_kamar, " +
+                "MAX(coalesce(nullif(b.nm_bangsal, ''), nullif(b_ibu.nm_bangsal, ''), nullif(pol.nm_poli, ''), 'Ruang Perinatologi')) as nm_ruang, " +
+                "MAX(coalesce(nullif(map_kamar.id_lokasi_satusehat, ''), nullif(map_kamar_ibu.id_lokasi_satusehat, ''), nullif(map_poli.id_lokasi_satusehat, ''), '')) as id_lokasi_satusehat, " +
+                "MAX(ifnull((select concat(kp.tgl_keluar,'T',kp.jam_keluar,'+07:00') from kamar_inap kp where kp.no_rawat=coalesce(nullif(ki.no_rawat,''),nullif(rg.no_rawat,'')) " +
+                "and kp.stts_pulang not in ('-','Pindah Kamar') and kp.tgl_keluar<>'0000-00-00' order by kp.tgl_keluar desc,kp.jam_keluar desc limit 1),'')) as tgl_selesai, " +
+                "MAX(coalesce(nullif(se_bayi.id_encounter, ''), nullif(se_rm.id_encounter, ''), '')) as id_encounter_bayi, " +
+                "MAX(ifnull(se_ibu.id_encounter, '')) as id_encounter_ibu, " +
+                "MAX(ifnull(eoc.id_episodeofcare, '')) as id_episodeofcare " +
                 "FROM pasien_bayi pb " +
                 "INNER JOIN pasien p ON p.no_rkm_medis = pb.no_rkm_medis " +
-                "LEFT JOIN (SELECT no_rkm_medis, max(no_rawat) as no_rawat, max(kd_dokter) as kd_dokter, max(kd_poli) as kd_poli FROM reg_periksa GROUP BY no_rkm_medis) rp ON rp.no_rkm_medis = pb.no_rkm_medis " +
+                "LEFT JOIN reg_periksa rp ON rp.no_rawat = (" +
+                "  SELECT r2.no_rawat FROM reg_periksa r2 " +
+                "  WHERE r2.no_rkm_medis = pb.no_rkm_medis " +
+                "  ORDER BY " +
+                "    (EXISTS (SELECT 1 FROM penilaian_bayi_baru_lahir pb2 WHERE pb2.no_rawat = r2.no_rawat)) DESC, " +
+                "    (EXISTS (SELECT 1 FROM kamar_inap ki2 WHERE ki2.no_rawat = r2.no_rawat)) DESC, " +
+                "    ABS(DATEDIFF(r2.tgl_registrasi, p.tgl_lahir)) ASC, " +
+                "    r2.tgl_registrasi ASC, r2.jam_reg ASC, r2.no_rawat ASC LIMIT 1" +
+                ") " +
                 "LEFT JOIN bayi_ibu_mapping bim ON bim.no_rkm_medis_bayi = pb.no_rkm_medis " +
                 "LEFT JOIN penilaian_bayi_baru_lahir pbb ON (pbb.no_rawat = rp.no_rawat) " +
+                "LEFT JOIN penilaian_medis_ranap_neonatus pmrn ON (pmrn.no_rawat = rp.no_rawat) " +
                 "LEFT JOIN ranap_gabung rg ON rg.no_rawat2 = rp.no_rawat " +
                 "LEFT JOIN pasien ibu_bim ON ibu_bim.no_rkm_medis = bim.no_rkm_medis_ibu " +
                 "LEFT JOIN pasien ibu_pbb ON ibu_pbb.no_rkm_medis = pbb.no_rkm_medis_ibu " +
-                "LEFT JOIN pasien ibu ON ibu.nm_pasien = p.nm_ibu AND ibu.nm_pasien <> '' AND ibu.nm_pasien IS NOT NULL " +
-                "LEFT JOIN (SELECT no_rkm_medis, max(no_rawat) as no_rawat FROM reg_periksa GROUP BY no_rkm_medis) rp_ibu ON rp_ibu.no_rkm_medis = coalesce(nullif(bim.no_rkm_medis_ibu, ''), nullif(pbb.no_rkm_medis_ibu, ''), nullif(ibu.no_rkm_medis, '')) " +
-                "LEFT JOIN penilaian_bayi_baru_lahir pbb_ibu ON pbb_ibu.no_rkm_medis_ibu = coalesce(nullif(bim.no_rkm_medis_ibu, ''), nullif(pbb.no_rkm_medis_ibu, ''), nullif(ibu.no_rkm_medis, '')) " +
+                "LEFT JOIN pasien ibu_pmrn ON ibu_pmrn.no_rkm_medis = pmrn.no_rkm_medis_ibu " +
+                "LEFT JOIN pasien ibu ON ibu.jk='P' AND ibu.no_ktp REGEXP '^[0-9]{16}$' AND ibu.nm_pasien = p.nm_ibu AND ibu.nm_pasien <> '' AND ibu.nm_pasien IS NOT NULL " +
+                "LEFT JOIN reg_periksa rp_ibu ON rp_ibu.no_rawat = (" +
+                "  SELECT r3.no_rawat FROM reg_periksa r3 " +
+                "  WHERE r3.no_rkm_medis = coalesce(nullif(bim.no_rkm_medis_ibu, ''), nullif(pbb.no_rkm_medis_ibu, ''), nullif(pmrn.no_rkm_medis_ibu, ''), nullif(ibu.no_rkm_medis, '')) " +
+                "  ORDER BY " +
+                "    (CASE WHEN ABS(DATEDIFF(r3.tgl_registrasi, p.tgl_lahir)) <= 7 THEN 0 ELSE 1 END) ASC, " +
+                "    (EXISTS (SELECT 1 FROM kamar_inap ki3 WHERE ki3.no_rawat = r3.no_rawat)) DESC, " +
+                "    ABS(DATEDIFF(r3.tgl_registrasi, p.tgl_lahir)) ASC, " +
+                "    r3.tgl_registrasi DESC, r3.no_rawat DESC LIMIT 1" +
+                ") " +
+                "LEFT JOIN penilaian_bayi_baru_lahir pbb_ibu ON pbb_ibu.no_rkm_medis_ibu = coalesce(nullif(bim.no_rkm_medis_ibu, ''), nullif(pbb.no_rkm_medis_ibu, ''), nullif(pmrn.no_rkm_medis_ibu, ''), nullif(ibu.no_rkm_medis, '')) " +
                 "LEFT JOIN satu_sehat_bayi_baru_lahir sbl ON sbl.no_rawat = rp.no_rawat " +
                 "LEFT JOIN satu_sehat_bayi_baru_lahir sbl_rm ON sbl_rm.no_rawat = pb.no_rkm_medis " +
                 "LEFT JOIN dokter d ON d.kd_dokter = coalesce(nullif(pb.penolong, ''), nullif(pbb.kd_dokter, ''), nullif(rp.kd_dokter, '')) " +
@@ -479,11 +498,11 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                 (cmbStatus.getSelectedItem().toString().equals("Sudah Kirim") ? "AND (coalesce(nullif(se_bayi.id_encounter, ''), nullif(se_rm.id_encounter, ''), '') <> '') " : "") +
                 (TCari.getText().trim().isEmpty() ? "" : 
                     "AND (pb.no_rkm_medis like ? or p.nm_pasien like ? or rp.no_rawat like ? or " +
-                    "coalesce(nullif(bim.nik_ibu, ''), nullif(ibu_bim.no_ktp, ''), nullif(ibu_pbb.no_ktp, ''), nullif(ibu.no_ktp, ''), '') like ? or " +
-                    "coalesce(nullif(ibu_bim.nm_pasien, ''), nullif(ibu_pbb.nm_pasien, ''), nullif(bim.nama_ibu, ''), nullif(ibu.nm_pasien, ''), nullif(p.nm_ibu, ''), '') like ? or " +
+                    "coalesce(nullif(bim.nik_ibu, ''), nullif(ibu_bim.no_ktp, ''), nullif(ibu_pbb.no_ktp, ''), nullif(ibu_pmrn.no_ktp, ''), nullif(ibu.no_ktp, ''), '') like ? or " +
+                    "coalesce(nullif(ibu_bim.nm_pasien, ''), nullif(ibu_pbb.nm_pasien, ''), nullif(ibu_pmrn.nm_pasien, ''), nullif(bim.nama_ibu, ''), nullif(ibu.nm_pasien, ''), nullif(p.nm_ibu, ''), '') like ? or " +
                     "coalesce(nullif(d.nm_dokter, ''), nullif(peg.nama, ''), '') like ?) ") +
                 "GROUP BY pb.no_rkm_medis " +
-                "ORDER BY p.tgl_lahir DESC, pb.jam_lahir DESC, pb.no_rkm_medis DESC";
+                "ORDER BY MAX(p.tgl_lahir) DESC, MAX(pb.jam_lahir) DESC, pb.no_rkm_medis DESC";
 
             ps = koneksi.prepareStatement(sql);
             try {
@@ -509,29 +528,12 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                     String startIso = tglLahir + "T" + jamLahir + "+07:00";
 
                     String tglSelesaiIso = rs.getString("tgl_selesai");
-                    if (tglSelesaiIso == null || tglSelesaiIso.trim().isEmpty() || tglSelesaiIso.contains("0000-00-00")) {
-                        try {
-                            Date dateStart = formatInput.parse(tglLahir + " " + jamLahir);
-                            Calendar cal = Calendar.getInstance();
-                            cal.setTime(dateStart);
-                            cal.add(Calendar.HOUR, 48); // default neonate stay 2 days
-                            tglSelesaiIso = formatOutput.format(cal.getTime());
-                        } catch (Exception e) {
-                            tglSelesaiIso = startIso;
-                        }
-                    }
+                    if (tglSelesaiIso == null || tglSelesaiIso.contains("0000-00-00")) tglSelesaiIso = ""; // belum pulang: jangan dibuatkan jam pulang
 
-                    // Fallback Location jika belum mapping kamar
+                    // Jangan pakai fallback lokasi sembarang (LIMIT 1); jika belum dipetakan akan dilewati saat kirim
                     String idLokasi = rs.getString("id_lokasi_satusehat");
                     String nmRuang = rs.getString("nm_ruang");
-                    if (idLokasi == null || idLokasi.trim().isEmpty()) {
-                        String defLokasi = Sequel.cariIsi("select id_lokasi_satusehat from satu_sehat_mapping_lokasi_ranap limit 1");
-                        if (defLokasi != null && !defLokasi.isEmpty()) {
-                            idLokasi = defLokasi;
-                        } else {
-                            idLokasi = "";
-                        }
-                    }
+                    if (idLokasi == null) idLokasi = "";
 
                     tabMode.addRow(new Object[]{
                         false,
@@ -635,7 +637,9 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                 ihsBayi = Sequel.cariIsi("select ihs_bayi from satu_sehat_bayi_baru_lahir where no_rawat=? or no_rawat=?", noRawatBayi, noRkmBayi);
                             }
                             if (ihsBayi.isEmpty() && !nikIbu.isEmpty()) {
-                                ihsBayi = cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu);
+                                String tglLahirBayi = tglStartIso.length() >= 10 ? tglStartIso.substring(0, 10) : "";
+                                String genderBayi = "P".equalsIgnoreCase(String.valueOf(tbObat.getValueAt(i, 5)).trim()) ? "female" : "male";
+                                ihsBayi = cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu, tglLahirBayi, genderBayi);
                                 if (!ihsBayi.isEmpty()) {
                                     Sequel.queryu2tf("replace into satu_sehat_bayi_baru_lahir(no_rawat,ihs_bayi,tgl_kirim) values(?,?,now())", 2, new String[]{keySimpan, ihsBayi});
                                     final String finalIhs = ihsBayi;
@@ -661,9 +665,6 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                             }
 
                             // 3. Lokasi
-                            if (idLokasi.isEmpty()) {
-                                idLokasi = Sequel.cariIsi("select id_lokasi_satusehat from satu_sehat_mapping_lokasi_ranap limit 1");
-                            }
                             if (idLokasi == null || idLokasi.isEmpty()) {
                                 System.out.println("Encounter Bayi " + noRkmBayi + " dilewati: ID Lokasi Satu Sehat belum dipetakan.");
                                 continue;
@@ -710,7 +711,8 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                 : "";
 
                             boolean hasRawatBayi = !noRawatBayi.equals("-") && !noRawatBayi.trim().isEmpty();
-                            String partBayi = hasRawatBayi
+                            boolean isRanapBayi = isInpatientBayi(noRawatBayi);
+                            String partBayi = hasRawatBayi && isRanapBayi
                                     ? SatuSehatRanapHelper.buildRanapParticipantsJson(koneksi, cekViaSatuSehat, noRawatBayi, idDokterVal, tbObat.getValueAt(i, 10).toString())
                                     : "[" +
                                         "{" +
@@ -731,14 +733,16 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                             "}" +
                                         "}" +
                                       "]";
-                            String locBayi = hasRawatBayi
+                            String locBayi = hasRawatBayi && isRanapBayi
                                     ? SatuSehatRanapHelper.buildRanapLocationsJson(koneksi, noRawatBayi, idLokasi, nmRuang, tglStartIso, "", false)
                                     : "[" +
                                         "{" +
                                             "\"location\": {" +
                                                 "\"reference\": \"Location/" + idLokasi + "\"," +
                                                 "\"display\": \"" + nmRuang.replaceAll("\"", "'") + "\"" +
-                                            "}" +
+                                            "}," +
+                                            "\"period\": {\"start\": \"" + SatuSehatFhirClient.esc(tglStartIso) + "\"}," +
+                                            buildDefaultServiceClassExt(isRanapBayi) +
                                         "}" +
                                       "]";
 
@@ -746,9 +750,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                 "\"resourceType\": \"Encounter\"," +
                                 "\"status\": \"arrived\"," +
                                 "\"class\": {" +
-                                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                                    "\"code\": \"IMP\"," +
-                                    "\"display\": \"inpatient encounter\"" +
+                                    buildEncounterClassJson(isRanapBayi) +
                                 "}," +
                                 "\"serviceType\": {" +
                                     "\"coding\": [{" +
@@ -763,15 +765,15 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                                 "}," +
                                 "\"participant\": " + partBayi + "," +
                                 "\"period\": {" +
-                                    "\"start\": \"" + tglStartIso + "\"" +
+                                    "\"start\": \"" + SatuSehatFhirClient.esc(tglStartIso) + "\"" +
                                 "}," +
                                 "\"location\": " + locBayi + "," +
                                 "\"statusHistory\": [" +
                                     "{" +
                                         "\"status\": \"arrived\"," +
                                         "\"period\": {" +
-                                            "\"start\": \"" + tglStartIso + "\"," +
-                                            "\"end\": \"" + tglEndIso + "\"" +
+                                            "\"start\": \"" + SatuSehatFhirClient.esc(tglStartIso) + "\"" +
+                                            (tglEndIso.trim().isEmpty() ? "" : ",\"end\": \"" + SatuSehatFhirClient.esc(tglEndIso) + "\"") +
                                         "}" +
                                     "}" +
                                 "]," +
@@ -807,7 +809,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
 
                             if (!response.asText().isEmpty()) {
                                 String idEncounterBayi = response.asText();
-                                Sequel.menyimpantf2("satu_sehat_encounter", "?,?", "No.Rawat", 2, new String[]{keySimpan, idEncounterBayi});
+                                Sequel.menyimpantf2("satu_sehat_encounter (no_rawat,id_encounter)", "?,?", "No.Rawat", 2, new String[]{keySimpan, idEncounterBayi});
                                 final String finalEncBayi = idEncounterBayi;
                                 SwingUtilities.invokeLater(() -> {
                                     tbObat.setValueAt(finalEncBayi, i, 17);
@@ -816,12 +818,9 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
 
                                 LogSatuSehat.catat(keySimpan, "Encounter-Bayi", "POST", json, idEncounterBayi, json, "Sukses", "");
 
-                                // Lanjutkan kirim status in-progress, dan finished jika sudah pulang
+                                // Lanjutkan kirim status in-progress, dan finished jika benar-benar sudah pulang (mendukung ranap_gabung)
                                 kirimEncounterMasukRuang(idEncounterBayi, i, episodeId, idEncounterIbu);
-                                boolean hasKamarBayi = hasRawatBayi && Sequel.cariInteger("select count(1) from kamar_inap where no_rawat=?", noRawatBayi) > 0;
-                                boolean bolehFinishedBayi = hasKamarBayi
-                                        ? SatuSehatRanapHelper.isRanapBolehFinished(koneksi, noRawatBayi)
-                                        : true;
+                                boolean bolehFinishedBayi = bolehFinishedEncounterBayi(noRawatBayi, tglEndIso);
                                 if (bolehFinishedBayi) {
                                     kirimEncounterSelesai(idEncounterBayi, i, episodeId, idEncounterIbu);
                                 }
@@ -882,7 +881,8 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                 : "";
 
             boolean hasRawatBayiProg = !noRawatBayi.equals("-") && !noRawatBayi.trim().isEmpty();
-            String partBayiProg = hasRawatBayiProg
+            boolean isRanapBayiProg = isInpatientBayi(noRawatBayi);
+            String partBayiProg = hasRawatBayiProg && isRanapBayiProg
                     ? SatuSehatRanapHelper.buildRanapParticipantsJson(koneksi, cekViaSatuSehat, noRawatBayi, idDokterVal, tbObat.getValueAt(row, 10).toString())
                     : "[" +
                         "{" +
@@ -903,7 +903,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                             "}" +
                         "}" +
                       "]";
-            String locBayiProg = hasRawatBayiProg
+            String locBayiProg = hasRawatBayiProg && isRanapBayiProg
                     ? SatuSehatRanapHelper.buildRanapLocationsJson(koneksi, noRawatBayi, idLokasi, nmRuang, inProgressStart, "", false)
                     : "[" +
                         "{" +
@@ -913,7 +913,8 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                             "}," +
                             "\"period\": {" +
                                 "\"start\": \"" + inProgressStart + "\"" +
-                            "}" +
+                            "}," +
+                            buildDefaultServiceClassExt(isRanapBayiProg) +
                         "}" +
                       "]";
 
@@ -928,9 +929,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                 "]," +
                 "\"status\": \"in-progress\"," +
                 "\"class\": {" +
-                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                    "\"code\": \"IMP\"," +
-                    "\"display\": \"inpatient encounter\"" +
+                    buildEncounterClassJson(isRanapBayiProg) +
                 "}," +
                 "\"serviceType\": {" +
                     "\"coding\": [{" +
@@ -945,14 +944,14 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                 "}," +
                 "\"participant\": " + partBayiProg + "," +
                 "\"period\": {" +
-                    "\"start\": \"" + tbObat.getValueAt(row, 1).toString() + "\"" +
+                    "\"start\": \"" + SatuSehatFhirClient.esc(tbObat.getValueAt(row, 1).toString()) + "\"" +
                 "}," +
                 "\"location\": " + locBayiProg + "," +
                 "\"statusHistory\": [" +
                     "{" +
                         "\"status\": \"arrived\"," +
                         "\"period\": {" +
-                            "\"start\": \"" + tbObat.getValueAt(row, 1).toString() + "\"," +
+                            "\"start\": \"" + SatuSehatFhirClient.esc(tbObat.getValueAt(row, 1).toString()) + "\"," +
                             "\"end\": \"" + inProgressStart + "\"" +
                         "}" +
                     "}," +
@@ -1001,10 +1000,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
 
             String endUtc = tbObat.getValueAt(row, 14).toString().trim();
             if (endUtc.isEmpty() || endUtc.contains("0000-00-00")) {
-                Calendar calEnd = Calendar.getInstance();
-                calEnd.setTime(dateStart);
-                calEnd.add(Calendar.HOUR, 48);
-                endUtc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss+07:00").format(calEnd.getTime());
+                return;
             }
 
             HttpHeaders headersVal = new HttpHeaders();
@@ -1158,9 +1154,11 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                 System.out.println("Error ambil Condition bayi: " + ex);
             }
 
-            // 3. Jika belum memiliki Condition, buat Condition default bayi baru lahir (Z38.0)
+            // 3. Jika belum memiliki Condition, buat Condition default bayi baru lahir (Z38.0) HANYA jika tunggal & lahir di RS
             if (diagnosisJson.length() == 0 && !ihsBayi.isEmpty()) {
-                try {
+                if (!bolehAutoDiagnosisZ380(noRawatBayi, noRkmBayi)) {
+                    System.out.println("Auto-diagnosis Z38.0 dilewati untuk Bayi " + keySimpan + " (indikasi kembar atau bukan lahir di RS). Lengkapi koding ICD-10 manual.");
+                } else try {
                     String defKdPenyakit = "Z38.0";
                     String defNmPenyakit = "Single liveborn infant, born in hospital";
                     String jsonDefaultCondition = "{" +
@@ -1210,7 +1208,9 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                         "\"encounter\": {" +
                             "\"reference\": \"Encounter/" + encounterId + "\"," +
                             "\"display\": \"Diagnosa Bayi Baru Lahir\"" +
-                        "}" +
+                        "}," +
+                        "\"onsetDateTime\": \"" + SatuSehatFhirClient.esc(tbObat.getValueAt(row, 1).toString()) + "\"," +
+                        "\"recordedDate\": \"" + SatuSehatFhirClient.esc(tbObat.getValueAt(row, 1).toString()) + "\"" +
                     "}";
 
                     HttpEntity reqCond = new HttpEntity(jsonDefaultCondition, headersVal);
@@ -1263,7 +1263,8 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
             String hospitalizationJson = buildHospitalizationBayiJson(noRawatBayi, noRkmBayi);
 
             boolean hasRawatBayiFin = !noRawatBayi.equals("-") && !noRawatBayi.trim().isEmpty();
-            String partBayiFin = hasRawatBayiFin
+            boolean isRanapBayiFin = isInpatientBayi(noRawatBayi);
+            String partBayiFin = hasRawatBayiFin && isRanapBayiFin
                     ? SatuSehatRanapHelper.buildRanapParticipantsJson(koneksi, cekViaSatuSehat, noRawatBayi, idDokterVal, tbObat.getValueAt(row, 10).toString())
                     : "[" +
                         "{" +
@@ -1284,7 +1285,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                             "}" +
                         "}" +
                       "]";
-            String locBayiFin = hasRawatBayiFin
+            String locBayiFin = hasRawatBayiFin && isRanapBayiFin
                     ? SatuSehatRanapHelper.buildRanapLocationsJson(koneksi, noRawatBayi, idLokasi, nmRuang, inProgressStart, endUtc, true)
                     : "[" +
                         "{" +
@@ -1295,9 +1296,11 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                             "\"period\": {" +
                                 "\"start\": \"" + inProgressStart + "\"," +
                                 "\"end\": \"" + endUtc + "\"" +
-                            "}" +
+                            "}," +
+                            buildDefaultServiceClassExt(isRanapBayiFin) +
                         "}" +
                       "]";
+            String lengthJson = buildEncounterLengthJson(tbObat.getValueAt(row, 1).toString(), endUtc);
 
             String jsonVal = "{" +
                 "\"resourceType\": \"Encounter\"," +
@@ -1310,9 +1313,7 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                 "]," +
                 "\"status\": \"finished\"," +
                 "\"class\": {" +
-                    "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\"," +
-                    "\"code\": \"IMP\"," +
-                    "\"display\": \"inpatient encounter\"" +
+                    buildEncounterClassJson(isRanapBayiFin) +
                 "}," +
                 "\"serviceType\": {" +
                     "\"coding\": [{" +
@@ -1330,15 +1331,16 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                     diagnosisJson.toString() +
                 "]," +
                 "\"period\": {" +
-                    "\"start\": \"" + tbObat.getValueAt(row, 1).toString() + "\"," +
+                    "\"start\": \"" + SatuSehatFhirClient.esc(tbObat.getValueAt(row, 1).toString()) + "\"," +
                     "\"end\": \"" + endUtc + "\"" +
                 "}," +
+                lengthJson +
                 "\"location\": " + locBayiFin + "," +
                 "\"statusHistory\": [" +
                     "{" +
                         "\"status\": \"arrived\"," +
                         "\"period\": {" +
-                            "\"start\": \"" + tbObat.getValueAt(row, 1).toString() + "\"," +
+                            "\"start\": \"" + SatuSehatFhirClient.esc(tbObat.getValueAt(row, 1).toString()) + "\"," +
                             "\"end\": \"" + inProgressStart + "\"" +
                         "}" +
                     "}," +
@@ -1386,11 +1388,123 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
         }
     }
 
+    private boolean isInpatientBayi(String noRawatBayi) {
+        if (noRawatBayi == null || noRawatBayi.trim().isEmpty() || "-".equals(noRawatBayi.trim())) {
+            return true;
+        }
+        String nr = noRawatBayi.trim();
+        try {
+            if (Sequel.cariInteger("select count(1) from kamar_inap where no_rawat=?", nr) > 0) {
+                return true;
+            }
+            if (Sequel.cariInteger("select count(1) from ranap_gabung where no_rawat2=?", nr) > 0) {
+                return true;
+            }
+            String stts = Sequel.cariIsi("select status_lanjut from reg_periksa where no_rawat=? limit 1", nr);
+            if ("Ralan".equalsIgnoreCase(stts == null ? "" : stts.trim())) {
+                return false;
+            }
+        } catch (Exception ignored) {}
+        return true;
+    }
+
+    private boolean bolehFinishedEncounterBayi(String noRawatBayi, String tglEndIso) {
+        if (tglEndIso == null || tglEndIso.trim().isEmpty() || tglEndIso.contains("0000-00-00")) {
+            return false;
+        }
+        boolean hasRawatBayi = noRawatBayi != null && !"-".equals(noRawatBayi.trim()) && !noRawatBayi.trim().isEmpty();
+        if (!hasRawatBayi) {
+            return false;
+        }
+        if (Sequel.cariInteger("select count(1) from kamar_inap where no_rawat=?", noRawatBayi) > 0) {
+            return SatuSehatRanapHelper.isRanapBolehFinished(koneksi, noRawatBayi);
+        }
+        String noRawatIbu = Sequel.cariIsi("select no_rawat from ranap_gabung where no_rawat2=? limit 1", noRawatBayi);
+        if (noRawatIbu != null && !noRawatIbu.trim().isEmpty()) {
+            return SatuSehatRanapHelper.isRanapBolehFinished(koneksi, noRawatIbu);
+        }
+        return true;
+    }
+
+    private String buildEncounterClassJson(boolean isRanap) {
+        if (isRanap) {
+            return "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\",\"code\": \"IMP\",\"display\": \"inpatient encounter\"";
+        }
+        return "\"system\": \"http://terminology.hl7.org/CodeSystem/v3-ActCode\",\"code\": \"AMB\",\"display\": \"ambulatory\"";
+    }
+
+    private String buildDefaultServiceClassExt(boolean isRanap) {
+        String sys = isRanap
+            ? "http://terminology.kemkes.go.id/CodeSystem/locationServiceClass-Inpatient"
+            : "http://terminology.kemkes.go.id/CodeSystem/locationServiceClass-Outpatient";
+        return "\"extension\":[{\"url\":\"https://fhir.kemkes.go.id/r4/StructureDefinition/ServiceClass\",\"extension\":["
+            + "{\"url\":\"value\",\"valueCodeableConcept\":{\"coding\":[{\"system\":\"" + sys + "\",\"code\":\"reguler\",\"display\":\"Kelas Reguler\"}]}},"
+            + "{\"url\":\"upgradeClassIndicator\",\"valueCodeableConcept\":{\"coding\":[{\"system\":\"http://terminology.kemkes.go.id/CodeSystem/locationUpgradeClass\",\"code\":\"kelas-tetap\",\"display\":\"Kelas Tetap Perawatan\"}]}}"
+            + "]}]";
+    }
+
+    private boolean bolehAutoDiagnosisZ380(String noRawatBayi, String noRkmBayi) {
+        String nr = (noRawatBayi == null || "-".equals(noRawatBayi.trim())) ? "" : noRawatBayi.trim();
+        String rm = noRkmBayi == null ? "" : noRkmBayi.trim();
+        if (nr.isEmpty() && rm.isEmpty()) return false;
+        boolean lahirDiRs = false;
+        String teksKembar = "";
+        try {
+            if (!nr.isEmpty()) {
+                if (Sequel.cariInteger("select count(1) from ranap_gabung where no_rawat2=?", nr) > 0) lahirDiRs = true;
+                if (!lahirDiRs && Sequel.cariInteger("select count(1) from penilaian_bayi_baru_lahir where no_rawat=?", nr) > 0) lahirDiRs = true;
+                if (!lahirDiRs && Sequel.cariInteger("select count(1) from penilaian_medis_ranap_neonatus where no_rawat=? and trim(ifnull(no_rkm_medis_ibu,''))<>''", nr) > 0) lahirDiRs = true;
+                try (PreparedStatement psK = koneksi.prepareStatement(
+                        "select concat_ws(' ', ifnull(kehamilan,''), ifnull(keterangan_kehamilan,'')) from penilaian_bayi_baru_lahir where no_rawat=? limit 1")) {
+                    psK.setString(1, nr);
+                    try (ResultSet rsK = psK.executeQuery()) {
+                        if (rsK.next() && rsK.getString(1) != null) teksKembar += " " + rsK.getString(1);
+                    }
+                }
+            }
+            if (!rm.isEmpty()) {
+                try (PreparedStatement psPb = koneksi.prepareStatement(
+                        "select ifnull(keterangan,'') from pasien_bayi where no_rkm_medis=? limit 1")) {
+                    psPb.setString(1, rm);
+                    try (ResultSet rsPb = psPb.executeQuery()) {
+                        if (rsPb.next() && rsPb.getString(1) != null) teksKembar += " " + rsPb.getString(1);
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        if (!lahirDiRs) return false;
+        String low = teksKembar.toLowerCase();
+        if (low.contains("kembar") || low.contains("gemelli") || low.contains("gemeli")
+                || low.contains("triplet") || low.contains("ganda")) {
+            return false;
+        }
+        return true;
+    }
+
+    private String buildEncounterLengthJson(String startIso, String endIso) {
+        try {
+            java.time.OffsetDateTime s = java.time.OffsetDateTime.parse(startIso.trim());
+            java.time.OffsetDateTime e = java.time.OffsetDateTime.parse(endIso.trim());
+            long hours = java.time.Duration.between(s, e).toHours();
+            if (hours > 0) {
+                return "\"length\":{\"value\":" + hours + ",\"unit\":\"h\",\"system\":\"http://unitsofmeasure.org\",\"code\":\"h\"},";
+            }
+        } catch (Exception ignored) {}
+        return "";
+    }
+
     private String buildHospitalizationBayiJson(String noRawatBayi, String noRkmBayi) {
         if (noRawatBayi == null || noRawatBayi.equals("-") || noRawatBayi.trim().isEmpty()) {
             return "";
         }
-        String sttsPulang = episodeHelper.getStatusPulangRanap(noRawatBayi);
+        String noRawatPulang = noRawatBayi;
+        if (Sequel.cariInteger("select count(1) from kamar_inap where no_rawat=?", noRawatBayi) == 0) {
+            String noRawatIbu = Sequel.cariIsi("select no_rawat from ranap_gabung where no_rawat2=? limit 1", noRawatBayi);
+            if (noRawatIbu != null && !noRawatIbu.trim().isEmpty()) {
+                noRawatPulang = noRawatIbu;
+            }
+        }
+        String sttsPulang = episodeHelper.getStatusPulangRanap(noRawatPulang);
         String code = "";
         String display = "";
         if (episodeHelper.isPasienMeninggal(noRawatBayi, noRkmBayi, "")) {
@@ -1474,10 +1588,12 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                         String nmBayi = tbObat.getValueAt(i, 4).toString();
                         String tglStartIso = tbObat.getValueAt(i, 1).toString();
 
+                        boolean episodeBaruDibuat = false;
                         if (episodeId == null || episodeId.isEmpty()) {
                             try {
                                 episodeId = episodeHelper.getOrCreateEpisodeOfCareNeonate(keySimpan, ihsBayi, nmBayi, tglStartIso);
                                 if (episodeId != null && !episodeId.isEmpty()) {
+                                    episodeBaruDibuat = true;
                                     final String finalEp = episodeId;
                                     SwingUtilities.invokeLater(() -> tbObat.setValueAt(finalEp, i, 15));
                                 }
@@ -1487,17 +1603,20 @@ public final class SatuSehatKirimEncounterBayi extends javax.swing.JDialog {
                         }
                         if (episodeId == null) episodeId = "";
 
+                        if (tbObat.getValueAt(i, 13).toString().trim().isEmpty()) {
+                            System.out.println("Update Encounter Bayi " + noRkmBayi + " dilewati: ID Lokasi Satu Sehat belum dipetakan.");
+                            continue;
+                        }
+
                         boolean hasRawatBayiUpd = !noRawatBayi.equals("-") && !noRawatBayi.trim().isEmpty();
-                        if (hasRawatBayiUpd && !SatuSehatRanapHelper.isEncounterSyncNeeded(koneksi, noRawatBayi)) {
+                        if (hasRawatBayiUpd && !episodeBaruDibuat && !SatuSehatRanapHelper.isEncounterSyncNeeded(koneksi, noRawatBayi)) {
                             SatuSehatRanapHelper.syncLocationBedStatusRanap(koneksi, api, link, noRawatBayi);
                             SwingUtilities.invokeLater(() -> tbObat.setValueAt(false, i, 0));
                             continue;
                         }
 
-                        boolean hasKamarBayiUpd = hasRawatBayiUpd && Sequel.cariInteger("select count(1) from kamar_inap where no_rawat=?", noRawatBayi) > 0;
-                        boolean bolehFinishedUpd = hasKamarBayiUpd
-                                ? SatuSehatRanapHelper.isRanapBolehFinished(koneksi, noRawatBayi)
-                                : true;
+                        String tglEndIsoUpd = tbObat.getValueAt(i, 14) == null ? "" : tbObat.getValueAt(i, 14).toString().trim();
+                        boolean bolehFinishedUpd = bolehFinishedEncounterBayi(noRawatBayi, tglEndIsoUpd);
                         if (!bolehFinishedUpd) {
                             kirimEncounterMasukRuang(encounterId, i, episodeId, idEncounterIbu);
                         } else {

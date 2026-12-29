@@ -312,7 +312,7 @@ public final class SatuSehatKirimObatKronis extends javax.swing.JDialog {
                     continue;
                 }
                 try {
-                    String idPasien = cekViaSatuSehat.tampilIDPasien(nikPasien.trim());
+                    String idPasien = cekViaSatuSehat.resolvePatientIHS(noRawat, tbObat.getValueAt(i, 4).toString(), nikPasien.trim(), tbObat.getValueAt(i, 5).toString());
                     if (idPasien == null || idPasien.trim().isEmpty() || link.equals("")) continue;
 
                     String kodeBrng = Sequel.cariIsi("select kode_brng from databarang where nama_brng=? limit 1", namaBrng);

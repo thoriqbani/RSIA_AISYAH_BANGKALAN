@@ -586,12 +586,20 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
         
         for (int row = 0; row < tbObat.getRowCount(); row++) {
             if (tbObat.getValueAt(row, 0).toString().equals("true") && 
-                !tbObat.getValueAt(row, 5).toString().equals("") && 
                 !tbObat.getValueAt(row, 9).toString().equals("") && 
                 tbObat.getValueAt(row, 12).toString().equals("")) {
                 
                 try {
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(row, 5).toString());
+                    idpasien = cekViaSatuSehat.resolvePatientIHS(
+                        tbObat.getValueAt(row, 2).toString(),
+                        tbObat.getValueAt(row, 3).toString(),
+                        tbObat.getValueAt(row, 5).toString(),
+                        tbObat.getValueAt(row, 4).toString()
+                    );
+                    if (idpasien == null || idpasien.trim().isEmpty()) {
+                        System.out.println("Condition dilewati " + tbObat.getValueAt(row, 2) + ": IHS pasien tidak ditemukan.");
+                        continue;
+                    }
                     String kd_penyakit_satusehat = tbObat.getValueAt(row, 10).toString().trim().replace(" ", "").toUpperCase();
                     if (kd_penyakit_satusehat.startsWith("O09")) {
                         kd_penyakit_satusehat = kd_penyakit_satusehat.replaceFirst("O09", "Z35");
@@ -759,12 +767,20 @@ public final class SatuSehatKirimCondition extends javax.swing.JDialog {
         
         for (int row = 0; row < tbObat.getRowCount(); row++) {
             if (tbObat.getValueAt(row, 0).toString().equals("true") && 
-                !tbObat.getValueAt(row, 5).toString().equals("") && 
                 !tbObat.getValueAt(row, 9).toString().equals("") && 
                 !tbObat.getValueAt(row, 12).toString().equals("")) {
                 
                 try {
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(row, 5).toString());
+                    idpasien = cekViaSatuSehat.resolvePatientIHS(
+                        tbObat.getValueAt(row, 2).toString(),
+                        tbObat.getValueAt(row, 3).toString(),
+                        tbObat.getValueAt(row, 5).toString(),
+                        tbObat.getValueAt(row, 4).toString()
+                    );
+                    if (idpasien == null || idpasien.trim().isEmpty()) {
+                        System.out.println("Update Condition dilewati " + tbObat.getValueAt(row, 2) + ": IHS pasien tidak ditemukan.");
+                        continue;
+                    }
                     String kd_penyakit_satusehat = tbObat.getValueAt(row, 10).toString().trim().replace(" ", "").toUpperCase();
                     if (kd_penyakit_satusehat.startsWith("O09")) {
                         kd_penyakit_satusehat = kd_penyakit_satusehat.replaceFirst("O09", "Z35");

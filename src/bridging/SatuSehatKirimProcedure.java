@@ -592,7 +592,7 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
 
     private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimActionPerformed
         for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,12).toString().equals("")){
+            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,12).toString().equals("")){
                 try {
                     String noRawat = tbObat.getValueAt(i, 2).toString();
                     String kodeICD9 = tbObat.getValueAt(i, 10).toString();
@@ -634,7 +634,7 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
                         continue;
                     }
 
-                    idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
+                    idpasien=cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),tbObat.getValueAt(i,5).toString(),tbObat.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -732,9 +732,9 @@ public final class SatuSehatKirimProcedure extends javax.swing.JDialog {
 
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateActionPerformed
         for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,12).toString().equals(""))){
+            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,12).toString().equals(""))){
                 try {
-                    idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
+                    idpasien=cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),tbObat.getValueAt(i,5).toString(),tbObat.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);

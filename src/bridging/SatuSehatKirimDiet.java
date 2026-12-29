@@ -719,10 +719,10 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimActionPerformed
         if(TabRawat.getSelectedIndex()==0){
             for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
+            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
                 try {
                     idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
-                    idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
+                    idpasien=cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),tbObat.getValueAt(i,5).toString(),tbObat.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -823,7 +823,7 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
 //                                rs.getString("id_lokasi_satusehat"), rs.getString("stts"), rs.getString("status_lanjut"), rs.getString("tgl_perawatan"), rs.getString("id_encounter"), rs.getString("category"),
 //                                rs.getString("allergy_code"), rs.getString("system"), rs.getString("display"), rs.getString("note"), rs.getString("id_allergy")
                     iddokter = cekViaSatuSehat.tampilIDParktisi(tbKamar.getValueAt(i, 7).toString());
-                    idpasien = cekViaSatuSehat.tampilIDPasien(tbKamar.getValueAt(i, 4).toString());
+                    idpasien = cekViaSatuSehat.resolvePatientIHS(tbKamar.getValueAt(i, 1).toString(), tbKamar.getValueAt(i, 2).toString(), tbKamar.getValueAt(i, 4).toString(), tbKamar.getValueAt(i, 3).toString()); if (idpasien == null || idpasien.trim().isEmpty()) continue;
                     try {
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);
@@ -927,10 +927,10 @@ public final class SatuSehatKirimDiet extends javax.swing.JDialog {
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateActionPerformed
         if(TabRawat.getSelectedIndex()==0){
                    for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
+            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
                 try {
                     idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
-                    idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
+                    idpasien=cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),tbObat.getValueAt(i,5).toString(),tbObat.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                     try{
                         headers = new HttpHeaders();
                         headers.setContentType(MediaType.APPLICATION_JSON);

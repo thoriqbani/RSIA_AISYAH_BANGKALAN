@@ -651,7 +651,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
 
     private void BtnKirimActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimActionPerformed
         for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
+            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&tbObat.getValueAt(i,11).toString().equals("")){
                 FileReader myObj=null;
                 try {
                     String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", "");
@@ -662,7 +662,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                     if(mapped!=null){
                         String category=mapped[0],coding_system=mapped[1],coding_code=mapped[2],coding_display=mapped[3],text=mapped[4];
                         idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),tbObat.getValueAt(i,5).toString(),tbObat.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);
@@ -767,7 +767,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
 
     private void BtnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnUpdateActionPerformed
         for(i=0;i<tbObat.getRowCount();i++){
-            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,5).toString().equals(""))&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
+            if(tbObat.getValueAt(i,0).toString().equals("true")&&(!tbObat.getValueAt(i,6).toString().equals(""))&&(!tbObat.getValueAt(i,9).toString().equals(""))&&(!tbObat.getValueAt(i,11).toString().equals(""))){
                 FileReader myObj=null;
                 try {
                     String dicari=tbObat.getValueAt(i,7).toString().replaceAll("(\r\n|\r|\n|\n\r)","").replaceAll("\t", "");
@@ -778,7 +778,7 @@ public final class SatuSehatKirimAllergyIntolerance extends javax.swing.JDialog 
                     if(mapped!=null){
                         String category=mapped[0],coding_system=mapped[1],coding_code=mapped[2],coding_display=mapped[3],text=mapped[4];
                         idpraktisi=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,9).toString());
-                        idpasien=cekViaSatuSehat.tampilIDPasien(tbObat.getValueAt(i,5).toString());
+                        idpasien=cekViaSatuSehat.resolvePatientIHS(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),tbObat.getValueAt(i,5).toString(),tbObat.getValueAt(i,4).toString()); if(idpasien==null||idpasien.trim().isEmpty()) continue;
                         try{
                             headers = new HttpHeaders();
                             headers.setContentType(MediaType.APPLICATION_JSON);

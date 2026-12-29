@@ -1213,9 +1213,9 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
             String noKtpPasien = safeStr(tbObat.getValueAt(i, 5));
             String noKtpPraktisi = safeStr(tbObat.getValueAt(i, 7));
             String idEncounter = safeStr(tbObat.getValueAt(i, 8));
-            if (noKtpPasien.isEmpty() || noKtpPraktisi.isEmpty() || idEncounter.isEmpty()) {
+            if (noKtpPraktisi.isEmpty() || idEncounter.isEmpty()) {
                 skipIdentitas++;
-                System.out.println("Skip [" + safeStr(tbObat.getValueAt(i, 2)) + "/" + safeStr(tbObat.getValueAt(i, 11)) + "]: KTP pasien/praktisi atau ID Encounter kosong");
+                System.out.println("Skip [" + safeStr(tbObat.getValueAt(i, 2)) + "/" + safeStr(tbObat.getValueAt(i, 11)) + "]: KTP praktisi atau ID Encounter kosong");
                 continue;
             }
 
@@ -1231,7 +1231,7 @@ public final class SatuSehatKirimMedicationDispense extends javax.swing.JDialog 
             }
 
             try {
-                idpasien = safeStr(cekViaSatuSehat.tampilIDPasien(noKtpPasien));
+                idpasien = safeStr(cekViaSatuSehat.resolvePatientIHS(safeStr(tbObat.getValueAt(i, 2)), safeStr(tbObat.getValueAt(i, 3)), noKtpPasien, safeStr(tbObat.getValueAt(i, 4))));
                 iddokter = safeStr(cekViaSatuSehat.tampilIDParktisi(noKtpPraktisi));
                 if (idpasien.isEmpty() || iddokter.isEmpty()) {
                     skipIdentitas++;

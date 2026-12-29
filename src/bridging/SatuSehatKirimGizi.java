@@ -363,6 +363,7 @@ public final class SatuSehatKirimGizi extends JDialog {
             try {
                 for (int row : selected) {
                     String noRawat = val(row, COL_NO_RAWAT);
+                    String noRm = val(row, COL_NO_RM);
                     String ktpPasien = val(row, COL_KTP_PASIEN);
                     String idEnc = val(row, COL_ID_ENCOUNTER);
                     String nmPasien = val(row, COL_NM_PASIEN);
@@ -371,11 +372,11 @@ public final class SatuSehatKirimGizi extends JDialog {
                     String ktpDokter = val(row, COL_KTP_PETUGAS);
                     String nmDokter = val(row, COL_NM_PETUGAS);
 
-                    if (ktpPasien.isEmpty() || idEnc.isEmpty()) {
+                    if (idEnc.isEmpty()) {
                         skipNoEnc++;
                         continue;
                     }
-                    String idPasien = cekViaSatuSehat.tampilIDPasien(ktpPasien);
+                    String idPasien = cekViaSatuSehat.resolvePatientIHS(noRawat, noRm, ktpPasien, nmPasien);
                     if (idPasien == null || idPasien.trim().isEmpty()) {
                         skipNoEnc++;
                         continue;

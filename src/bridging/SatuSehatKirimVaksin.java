@@ -689,9 +689,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     if(tbObat.getValueAt(i,23).toString().trim().equals("")){ skipped.append("\n- ").append(tbObat.getValueAt(i,4)).append(" (").append(tbObat.getValueAt(i,2)).append("): ID Lokasi SatuSehat belum dimapping"); continue; }
                     String nikPasien=tbObat.getValueAt(i,5).toString();
                     String nikIbu=tbObat.getValueAt(i,29).toString();
-                    idpasien="";
-                    if(!nikPasien.equals("")){ idpasien=cekViaSatuSehat.tampilIDPasien(nikPasien); }
-                    if(idpasien.equals("")&&!nikIbu.equals("")){ idpasien=cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu); }
+                    idpasien=resolvePatientIHSWithBayi(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),nikPasien,tbObat.getValueAt(i,4).toString(),nikIbu);
                     if(idpasien.equals("")){ skipped.append("\n- ").append(tbObat.getValueAt(i,4)).append(" (").append(tbObat.getValueAt(i,2)).append("): IHS pasien tidak ditemukan"); continue; }
                     iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,26).toString());
                     if(iddokter.equals("")){ skipped.append("\n- ").append(tbObat.getValueAt(i,4)).append(" (").append(tbObat.getValueAt(i,2)).append("): IHS dokter tidak ditemukan"); continue; }
@@ -839,9 +837,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                 try {
                     String nikPasien=tbObat.getValueAt(i,5).toString();
                     String nikIbu=tbObat.getValueAt(i,29).toString();
-                    idpasien="";
-                    if(!nikPasien.equals("")){ idpasien=cekViaSatuSehat.tampilIDPasien(nikPasien); }
-                    if(idpasien.equals("")&&!nikIbu.equals("")){ idpasien=cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu); }
+                    idpasien=resolvePatientIHSWithBayi(tbObat.getValueAt(i,2).toString(),tbObat.getValueAt(i,3).toString(),nikPasien,tbObat.getValueAt(i,4).toString(),nikIbu);
                     if(idpasien.equals("")){ skipped.append("\n- ").append(tbObat.getValueAt(i,4)).append(" (").append(tbObat.getValueAt(i,2)).append("): IHS pasien tidak ditemukan"); continue; }
                     iddokter=cekViaSatuSehat.tampilIDParktisi(tbObat.getValueAt(i,26).toString());
                     if(iddokter.equals("")){ skipped.append("\n- ").append(tbObat.getValueAt(i,4)).append(" (").append(tbObat.getValueAt(i,2)).append("): IHS dokter tidak ditemukan"); continue; }
@@ -1391,6 +1387,27 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
         LCount.setText(String.valueOf(tabModeObservasi.getRowCount()));
     }
 
+    private String resolvePatientIHSWithBayi(String noRawat, String noRm, String nikPasien, String nmPasien, String nikIbu) {
+        String id = cekViaSatuSehat.resolvePatientIHS(noRawat, noRm, nikPasien, nmPasien);
+        if ((id == null || id.trim().isEmpty()) && nikIbu != null && !nikIbu.trim().isEmpty()) {
+            String tglLahirBayi = "", genderBayi = "";
+            if (noRm != null && !noRm.trim().isEmpty()) {
+                try (PreparedStatement pst = koneksi.prepareStatement("SELECT tgl_lahir, jk FROM pasien WHERE no_rkm_medis=? LIMIT 1")) {
+                    pst.setString(1, noRm.trim());
+                    try (ResultSet rst = pst.executeQuery()) {
+                        if (rst.next()) {
+                            tglLahirBayi = rst.getString("tgl_lahir") == null ? "" : rst.getString("tgl_lahir").trim();
+                            String jk = rst.getString("jk") == null ? "" : rst.getString("jk").trim();
+                            genderBayi = jk.equalsIgnoreCase("P") ? "female" : (jk.equalsIgnoreCase("L") ? "male" : "");
+                        }
+                    }
+                } catch (Exception ignored) {}
+            }
+            id = cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu.trim(), tglLahirBayi, genderBayi);
+        }
+        return id == null ? "" : id.trim();
+    }
+
     private void kirimPenolakanVaksin() {
         StringBuilder skipped = new StringBuilder();
         for (int r = 0; r < tbPenolakan.getRowCount(); r++) {
@@ -1408,8 +1425,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     }
                     String nikPasien = tbPenolakan.getValueAt(r, 5).toString();
                     String nikIbu = tbPenolakan.getValueAt(r, 20).toString();
-                    idpasien = !nikPasien.isEmpty() ? cekViaSatuSehat.tampilIDPasien(nikPasien) : "";
-                    if (idpasien.isEmpty() && !nikIbu.isEmpty()) idpasien = cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu);
+                    idpasien = resolvePatientIHSWithBayi(tbPenolakan.getValueAt(r, 2).toString(), tbPenolakan.getValueAt(r, 3).toString(), nikPasien, tbPenolakan.getValueAt(r, 4).toString(), nikIbu);
                     if (idpasien.isEmpty()) {
                         skipped.append("\n- ").append(tbPenolakan.getValueAt(r, 4)).append(": IHS pasien tidak ditemukan");
                         continue;
@@ -1475,8 +1491,7 @@ public final class SatuSehatKirimVaksin extends javax.swing.JDialog {
                     }
                     String nikPasien = tbObservasi.getValueAt(r, 6).toString();
                     String nikIbu = tbObservasi.getValueAt(r, 16).toString();
-                    idpasien = !nikPasien.isEmpty() ? cekViaSatuSehat.tampilIDPasien(nikPasien) : "";
-                    if (idpasien.isEmpty() && !nikIbu.isEmpty()) idpasien = cekViaSatuSehat.tampilIDPasienByNikIbu(nikIbu);
+                    idpasien = resolvePatientIHSWithBayi(tbObservasi.getValueAt(r, 3).toString(), tbObservasi.getValueAt(r, 4).toString(), nikPasien, tbObservasi.getValueAt(r, 5).toString(), nikIbu);
                     if (idpasien.isEmpty()) {
                         skipped.append("\n- ").append(tbObservasi.getValueAt(r, 5)).append(": IHS pasien tidak ditemukan");
                         continue;
